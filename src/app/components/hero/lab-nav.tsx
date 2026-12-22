@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
-import DungeonDot from '../components/dungeon-dot'
+import DungeonDot from '../dungeon-dot'
 
 /* Same destinations, order and labels as LightHeader. */
 export const NAV = [

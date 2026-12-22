@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Podium, launch film</title>
+<style>
+/* The product's own stand-in faces for Atlassian Sans and Mono: Plus Jakarta Sans and JetBrains Mono, both OFL. */
+@font-face { font-family: Jakarta; src: url(jakarta-latin.woff2); font-weight: 200 800; }
+@font-face { font-family: Mono; src: url(jetbrains-mono-latin.woff2); font-weight: 400 700; }
+:root { --lime: #c4ee7c; --accent: #0b7043; --red: #c9372c; --green: #4c6b1f; --ink: #15171a; --mid: #626871; --line: #e9ebee; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #ddd; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff; color: var(--ink); font-family: Jakarta; font-weight: 600; letter-spacing: -.035em; word-spacing: .07em; -webkit-font-smoothing: antialiased; }
+.scene, #bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene { visibility: hidden; }
+#bg { object-fit: cover; }
+.accent { color: var(--accent); }
+.line { display: block; overflow: hidden; padding: .08em .08em .24em; margin: -.08em -.08em -.24em; white-space: nowrap; }
+.w { display: inline-block; }
+.big { font-size: 180px; font-weight: 700; letter-spacing: -.06em; line-height: 1.06; }
+.mid { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
+.white { position: absolute; background: #fff; border-radius: 36px; box-shadow: 0 50px 100px -30px rgba(20,70,60,.4), 0 4px 14px rgba(20,70,60,.08); }
+.mono { font-family: Mono; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+
+.chip { left: 50%; top: 50%; padding: 30px 38px; border-radius: 28px; font-size: 36px; line-height: 1.25; white-space: nowrap; }
+#lime { position: absolute; inset: 0; background: var(--lime); visibility: hidden; }
+#logo .row { display: flex; justify-content: center; align-items: center; gap: 44px; }
+#logo svg { width: 190px; height: 190px; }
+#logo .big { font-size: 240px; }
+#logo p { margin-top: 26px; font-size: 48px; letter-spacing: -.03em; }
+
+#title { position: absolute; font-size: 58px; font-weight: 700; letter-spacing: -.045em; line-height: 72px; }
+#live { position: absolute; display: grid; place-items: center; font-size: 30px; font-weight: 700; letter-spacing: .02em; color: var(--green); }
+.q { display: flex; align-items: center; gap: 38px; padding: 0 44px 0 30px; border-radius: 32px; font-size: 42px; line-height: 1.22; }
+.vote { flex: none; width: 104px; height: 116px; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #f1f2f4; font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.vote svg { width: 32px; height: 32px; }
+.vote.on { background: var(--accent); color: #fff; }
+svg.i { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+#panel { overflow: hidden; visibility: hidden; }
+.layer { position: absolute; inset: 0; visibility: hidden; }
+.asked { position: absolute; left: 84px; right: 84px; top: 74px; font-size: 40px; color: var(--mid); white-space: nowrap; }
+.head { position: absolute; left: 84px; top: 140px; font-size: 110px; font-weight: 700; letter-spacing: -.058em; line-height: 1.08; }
+#wave { position: absolute; left: 84px; right: 84px; bottom: 196px; height: 270px; display: flex; align-items: center; justify-content: space-between; }
+#wave u { width: 11px; height: 100%; border-radius: 11px; background: var(--red); }
+#rec { position: absolute; left: 84px; right: 84px; bottom: 66px; display: flex; align-items: center; gap: 26px; font-size: 42px; }
+#rec span:first-child { width: 88px; height: 88px; border-radius: 99px; background: var(--red); color: #fff; display: grid; place-items: center; }
+#rec svg { width: 44px; height: 44px; }
+#rec .mono { margin-left: auto; font-size: 58px; color: var(--red); }
+#steps { position: absolute; left: 84px; right: 84px; top: 322px; bottom: 66px; display: flex; flex-direction: column; justify-content: space-between; }
+.step { display: flex; align-items: center; gap: 30px; font-size: 48px; }
+.step em { margin-left: auto; font-style: normal; font-size: 38px; font-weight: 500; color: var(--mid); }
+.step s { position: relative; width: 62px; height: 62px; border-radius: 99px; border: 5px solid #dcdfe4; }
+.step s b { position: absolute; inset: -5px; border-radius: 99px; background: var(--accent); color: #fff; display: grid; place-items: center; }
+.step svg { width: 36px; height: 36px; stroke-width: 3.4; }
+#done .q { position: absolute; left: 34px; right: 40px; top: 44px; height: 170px; padding: 0 0 0 20px; font-size: 54px; font-weight: 700; letter-spacing: -.045em; line-height: 1.15; }
+#answer { position: absolute; padding: 48px 54px; border-radius: 26px; font-size: 60px; line-height: 1.3; letter-spacing: -.045em; }
+#answer p { font-weight: 600; }
+#answer small { position: absolute; left: 54px; bottom: 42px; font-size: 32px; font-weight: 500; letter-spacing: -.025em; color: var(--green); }
+
+#end .big { font-size: 270px; line-height: 1; }
+#end .mark { position: absolute; left: 0; right: 0; top: 110px; display: flex; justify-content: center; align-items: center; gap: 18px; font-size: 48px; font-weight: 700; }
+#end .mark svg { width: 62px; height: 62px; }
+#cta { position: absolute; display: grid; place-items: center; border-radius: 34px; background: var(--ink); color: #fff; font-size: 40px; }
+#cursor { position: absolute; z-index: 3; left: 0; top: 0; width: 74px; visibility: hidden; filter: drop-shadow(0 8px 12px rgba(10,50,40,.35)); }
+
+/* the panel cut */
+.sq #stage { width: 1296px; height: 1152px; }
+.sq .head { font-size: 98px; top: 146px; } .sq #s1 .big { font-size: 136px; } .sq #s2 .big { font-size: 128px; }
+.sq #logo .big { font-size: 212px; } .sq #logo svg { width: 168px; height: 168px; } .sq #logo .row { gap: 36px; }
+.sq .q { font-size: 40px; } .sq .chip { font-size: 32px; padding: 26px 32px; }
+.sq #done .q { font-size: 50px; }
+.sq #end .big { font-size: 230px; } .sq #end .mark { top: 176px; }
+</style></head><body>
+<div id="stage">
+  <canvas id="bg" width="480" height="270"></canvas>
+  <div class="scene" id="s1"><div class="mid big"><span class="line" data-t="A full townhall."></span><span class="line" data-t="*One microphone.*"></span></div></div>
+  <div class="scene" id="s2"><div id="chips"></div><div class="mid big"><span class="line" data-t="Everyone has"></span><span class="line" data-t="a question."></span></div></div>
+
+  <div class="scene" id="s4"><div id="title"><span class="line" data-t="Developer townhall"></span></div><div id="queue"></div></div>
+  <div class="white" id="panel">
+    <div class="layer" id="speak"><div class="asked">Will existing installations keep running?</div>
+      <div class="head"><span class="line" data-t="Answer it *out loud.*"></span></div><div id="wave"></div>
+      <div id="rec"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg></span><span>Recording</span><span class="mono" id="time">00:00</span></div></div>
+    <div class="layer" id="write"><div class="asked">Will existing installations keep running?</div>
+      <div class="head"><span class="line" data-t="Podium *writes it down.*"></span></div><div id="steps"></div></div>
+    <div class="layer" id="done"><div class="q"><div class="vote on"><svg class="i" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>47</div><span>Will existing installations keep running?</span></div></div>
+  </div>
+
+  <div id="lime"></div>
+  <div class="scene" id="live-wrap"><div id="live">LIVE</div></div>
+  <div class="scene" id="answer-wrap"><div id="answer"><p></p><small>Spoken by Priya Raghunathan, transcribed and tidied</small></div></div>
+  <div class="scene" id="logo"><div class="mid"><div class="row"><span class="mk"></span><div class="big"><span class="line" data-t="Podium"></span></div></div><p><span class="line" data-t="Townhall Q&A, inside Confluence."></span></p></div></div>
+  <div class="scene" id="end"><div class="mark"><span class="mk" style="display:flex"></span>Podium</div><div class="mid big" style="margin-top:-24px"><span class="line" data-t="Ask the"></span><span class="line" data-t="room."></span></div><div id="cta">On the Atlassian Marketplace</div></div>
+  <svg id="cursor" viewBox="0 0 24 28"><path d="M2 1.5 L2 22 L7.4 17 L11 25.5 L15 23.8 L11.4 15.6 L18.8 15 Z" fill="#15171a" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+</div>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+/* Two cuts of one film. Add #square to the address for the panel cut. Names, votes and questions are the product's seeded demo data, shortened to fit. */
+const SQ = location.hash.includes('square')
+document.documentElement.classList.toggle('sq', SQ)
+const W = SQ ? 1296 : 1920, H = SQ ? 1152 : 1080
+// left, top, width, height
+const R = SQ ? {
+  title: [116, 122, 760, 72], live: [1060, 126, 128, 64], slot: i => [108, 232 + i * 204, 1080, 182],
+  speak: [78, 106, 1140, 940], done: [78, 176, 1140, 800], answer: [118, 422, 1060, 514], cta: [338, 852, 620, 108],
+} : {
+  title: [378, 92, 900, 72], live: [1414, 96, 128, 64], slot: i => [370, 200 + i * 200, 1180, 178],
+  speak: [300, 90, 1320, 900], done: [300, 150, 1320, 780], answer: [340, 396, 1240, 494], cta: [650, 868, 620, 108],
+}
+const rect = ([left, top, width, height]) => ({ left, top, width, height })
+const mid = ([l, t, w, h]) => [l + w / 2, t + h / 2]
+const inset = ([l, t, w, h], r) => `inset(${t}px ${W - l - w}px ${H - t - h}px ${l}px round ${r}px)`
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
+const UP = '<svg class="i" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>'
+// the app's own mark, from its source, recoloured to the film's ink and lime
+const MARK = '<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#15171a"/><path d="M9 22V10h5.6a3.9 3.9 0 0 1 0 7.8H12V22H9Zm3-6.6h2.4a1.6 1.6 0 0 0 0-3.2H12v3.2Z" fill="#fff"/><rect x="19" y="17" width="4.6" height="4.6" rx="1.3" fill="#c4ee7c"/></svg>'
+$$('.mk').forEach(e => { e.innerHTML = MARK })
+$$('[data-t]').forEach(l => {
+  let on = false
+  l.innerHTML = l.dataset.t.split(' ').map(w => {
+    if (w.startsWith('*')) on = true
+    const h = `<span class="w${on ? ' accent' : ''}">${w.replaceAll('*', '')}</span>`
+    if (w.endsWith('*')) on = false
+    return h
+  }).join(' ')
+})
+for (const id of ['title', 'live', 'answer', 'cta']) gsap.set('#' + id, rect(R[id]))
+
+// x and y are fractions of the frame, from the centre
+const CHIPS = [['Is there a paid tier planned?', -.24, -.36, -5], ['Will existing installations keep running?', .19, -.27, 3], ['Can UI Kit be styled beyond the tokens?', -.2, .3, 4], ['What is the actual review turnaround?', .2, .36, -4], ['Can triggers run more often?', .28, -.42, 6], ['Do we offload to external storage?', -.27, .43, -3]]
+$('#chips').innerHTML = CHIPS.map(([q]) => `<div class="white chip">${q}</div>`).join('')
+
+// question, votes at the start, votes at the end, slot at the start
+const QS = [['Will existing installations keep running?', 12, 47, 3], ['Can a scheduled trigger run more often than every five minutes?', 36, 38, 0], ['Can UI Kit components be styled beyond the tokens?', 30, 31, 1], ['What is the actual review turnaround for a listing update?', 27, 29, 2]]
+$('#queue').innerHTML = QS.map(([q, v]) => `<div class="white q"><div class="vote">${UP}<span>${v}</span></div><span>${q}</span></div>`).join('')
+const cards = $$('#queue .q')
+cards.forEach((c, i) => gsap.set(c, rect(R.slot(QS[i][3]))))
+cards[0].style.zIndex = 2
+
+const BARS = 64
+$('#wave').innerHTML = '<u></u>'.repeat(BARS)
+const bars = $$('#wave u')
+const STEPS = [['Captured', '1m 12s of audio'], ['Uploaded', '4 chunks'], ['Transcribed', 'Whisper'], ['Tidied up', 'GPT-4o-mini'], ['Written back', 'under the question']]
+$('#steps').innerHTML = STEPS.map(([a, b]) => `<div class="step"><s><b><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></b></s><span>${a}</span><em>${b}</em></div>`).join('')
+$('#answer p').innerHTML = 'Existing installations keep serving until the deprecation date. After that, the vendor has to redeploy against nodejs22.x.'.split(' ').map(w => `<span class="a">${w}</span>`).join(' ')
+
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out', duration: .8 } })
+const show = (id, at, out) => { tl.set(id, { visibility: 'visible' }, at); if (out) tl.set(id, { visibility: 'hidden' }, out) }
+const rise = (sel, at, stagger = .09, d = .8) => tl.fromTo(sel, { yPercent: 122, rotate: 5 }, { yPercent: 0, rotate: 0, duration: d, stagger }, at)
+const drop = (sel, at, stagger = .025) => tl.to(sel, { yPercent: -122, duration: .32, stagger, ease: 'power3.in' }, at)
+
+/* 0 - 2: the problem */
+show('#s1', 0, 2.05)
+rise('#s1 .line:nth-child(1) .w', .08, .1); rise('#s1 .line:nth-child(2) .w', .62, .14)
+tl.fromTo('#s1 .mid', { scale: 1 }, { scale: 1.05, duration: 2, ease: 'none' }, 0)
+drop('#s1 .w', 1.6)
+
+/* 2 - 4: everybody at once, then all of it into one point */
+show('#s2', 1.9, 4.1)
+rise('#s2 .w', 1.95, .07)
+$$('.chip').forEach((c, i) => {
+  const [, x, y, r] = CHIPS[i]
+  tl.fromTo(c, { xPercent: -50, yPercent: -50, x: x * W * 2.1, y: y * H * 2.1, rotate: r * 5, scale: .7, opacity: 0 }, { x: x * W, y: y * H, rotate: r, scale: 1, opacity: 1, duration: .75, ease: 'back.out(1.3)' }, 2.15 + i * .13)
+  tl.to(c, { x: 0, y: 0, rotate: 0, scale: 0, duration: .42, ease: 'power3.in' }, 3.42 + i * .025)
+})
+drop('#s2 .w', 3.4)
+tl.set('#lime', { visibility: 'visible' }, 3.68)
+tl.fromTo('#lime', { clipPath: `circle(0px at ${W / 2}px ${H / 2}px)` }, { clipPath: `circle(1300px at ${W / 2}px ${H / 2}px)`, duration: .42, ease: 'power3.in' }, 3.68)
+
+/* 4 - 6: the name */
+show('#logo', 4, 6)
+tl.fromTo('#logo .mk svg', { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, duration: .75, ease: 'back.out(1.6)' }, 4.02)
+rise('#logo .big .w', 4.12, .08, .9); rise('#logo p .w', 4.4, .05)
+tl.fromTo('#logo .mid', { scale: 1.05 }, { scale: 1, duration: 1.9, ease: 'power2.out' }, 4)
+drop('#logo .w', 5.5, .02)
+tl.to('#logo .mk svg', { scale: 0, duration: .3, ease: 'power3.in' }, 5.5)
+
+/* 6 - 9: the lime becomes the LIVE badge, and votes sort the queue */
+show('#s4', 5.8, 9.5); show('#live-wrap', 6.25, 9.05)
+tl.fromTo('#lime', { clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: inset(R.live, 16), duration: .62, ease: 'expo.inOut', immediateRender: false }, 5.8)
+tl.fromTo('#live', { opacity: 0 }, { opacity: 1, duration: .2 }, 6.3)
+rise('#title .w', 6.1, .07)
+cards.forEach((c, i) => tl.fromTo(c, { y: 700, opacity: 0 }, { y: 0, opacity: 1, duration: .85 }, 6.15 + QS[i][3] * .08))
+const V = [R.slot(3)[0] + 82, mid(R.slot(3))[1]]
+tl.set('#cursor', { visibility: 'visible', x: W * .7, y: H + 40 }, 6.4)
+tl.to('#cursor', { x: V[0], y: V[1] + 12, duration: .65, ease: 'power3.inOut' }, 6.6)
+tl.to('#cursor', { scale: .8, duration: .08 }, 7.24).to('#cursor', { scale: 1, duration: .3 }, 7.32)
+tl.set(cards[0].firstChild, { className: 'vote on' }, 7.26)
+tl.fromTo(cards[0].firstChild, { scale: 1 }, { scale: .88, duration: .08, ease: 'power2.in' }, 7.24).to(cards[0].firstChild, { scale: 1, duration: .5, ease: 'back.out(3)' }, 7.32)
+tl.to('#cursor', { x: W * .82, y: H + 80, duration: .6, ease: 'power2.in' }, 7.5)
+QS.forEach(([, a, b], i) => tl.fromTo({ n: a }, { n: a }, { n: b, duration: 1.25, ease: i ? 'none' : 'power1.inOut', onUpdate() { cards[i].querySelector('.vote span').textContent = Math.round(this.targets()[0].n) } }, 7.36))
+// it passes each question as its count does
+tl.to(cards[0], { scale: 1.035, duration: .3 }, 7.5)
+;[[3, 2, 7.86], [2, 1, 7.98], [1, 0, 8.2]].forEach(([other, slot, at]) => {
+  tl.to(cards[0], { top: R.slot(slot)[1], duration: .36, ease: 'power3.out', overwrite: false }, at)
+  tl.to(cards[other], { top: R.slot(slot + 1)[1], duration: .45, ease: 'power3.out' }, at)
+})
+
+/* 9 - 12: the winning question opens, and somebody answers it aloud */
+const S0 = R.slot(0), start = [S0[0] - S0[2] * .0175, S0[1] - S0[3] * .0175, S0[2] * 1.035, S0[3] * 1.035]
+tl.to([cards[1], cards[2], cards[3], '#title', '#live-wrap', '#lime'], { opacity: 0, duration: .25, ease: 'power2.in' }, 8.82)
+tl.set('#panel', { visibility: 'visible' }, 9)
+tl.fromTo('#panel', rect(start), { ...rect(R.speak), duration: .7, ease: 'expo.inOut' }, 9)
+tl.to(cards[0], { opacity: 0, duration: .12, ease: 'none' }, 9)
+tl.set('#lime', { visibility: 'hidden' }, 9.1)
+tl.set('#speak', { visibility: 'inherit' }, 9.12).set('#speak', { visibility: 'hidden' }, 12.3)
+tl.fromTo('#speak .asked', { opacity: 0 }, { opacity: 1, duration: .25 }, 9.14)
+rise('#speak .head .w', 9.3, .08)
+tl.fromTo('#rec', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .6 }, 9.5)
+const mic = { v: 0 }
+tl.fromTo(mic, { v: 0 }, { v: 1, duration: .7, ease: 'power2.out' }, 9.4).to(mic, { v: 0, duration: .4, ease: 'power3.in' }, 11.72)
+tl.fromTo({ n: 0 }, { n: 0 }, { n: 72, duration: 2.1, ease: 'none', onUpdate() { const n = Math.round(this.targets()[0].n); $('#time').textContent = `0${n / 60 | 0}:${String(n % 60).padStart(2, '0')}` } }, 9.6)
+drop('#speak .head .w', 11.8)
+tl.to('#rec', { opacity: 0, y: 30, duration: .25, ease: 'power2.in' }, 11.88)
+
+/* 12 - 14.5: the pipeline, one tick to a beat */
+tl.set('#write', { visibility: 'inherit' }, 12.08).set('#write', { visibility: 'hidden' }, 14.75)
+rise('#write .head .w', 12.08, .06)
+$$('.step').forEach((s, i) => {
+  tl.fromTo(s, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: .55 }, 12.08 + i * .06)
+  tl.fromTo(s.querySelector('b'), { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(2.4)' }, 12.5 + i * .375)
+})
+tl.to('#write', { opacity: 0, duration: .2, ease: 'none' }, 14.42)
+
+/* 14.5 - 17: the spoken answer, in writing */
+tl.to('#panel', { ...rect(R.done), duration: .55, ease: 'expo.inOut' }, 14.42)
+tl.set('#done', { visibility: 'inherit' }, 14.62)
+tl.fromTo('#done', { opacity: 0 }, { opacity: 1, duration: .25, ease: 'none' }, 14.62)
+show('#answer-wrap', 14.7, 17.1)
+const A = R.answer
+tl.set('#lime', { visibility: 'visible', opacity: 1 }, 14.7)
+tl.fromTo('#lime', { clipPath: inset([A[0], A[1], 0, A[3]], 26) }, { clipPath: inset(A, 26), duration: .6, ease: 'expo.inOut', immediateRender: false }, 14.7)
+tl.fromTo('.a', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .3, stagger: .058, ease: 'power2.out' }, 15.02)
+tl.fromTo('#answer small', { opacity: 0 }, { opacity: 1, duration: .3 }, 16.05)
+tl.to('#answer', { opacity: 0, duration: .2, ease: 'none' }, 16.66)
+
+/* 17 - 20: the answer fills the screen */
+tl.fromTo('#lime', { clipPath: inset(A, 26) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: .5, ease: 'expo.inOut', immediateRender: false }, 16.62)
+tl.set('#panel', { visibility: 'hidden' }, 17.14)
+show('#end', 17.05)
+rise('#end .big .w', 17.1, .1, 1)
+tl.fromTo('#end .mark', { opacity: 0, y: -30 }, { opacity: 1, y: 0 }, 17.55)
+tl.fromTo('#cta', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .7, ease: 'back.out(1.5)' }, 17.95)
+tl.to({}, { duration: .01 }, 19.99)
+
+/* the same liquid gradient the portfolio uses, driven by the film's clock */
+const c = $('#bg'), gl = c.getContext('webgl', { preserveDrawingBuffer: true }), pr = gl.createProgram()
+for (const [k, s] of [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, `precision highp float;uniform float t;uniform vec3 c[5];
+void main(){vec2 p=(gl_FragCoord.xy/vec2(480.,270.)-.5)*vec2(1.78,1.)*1.5+6.1;
+for(float i=1.;i<5.;i++){p.x+=.52/i*sin(i*1.5*p.y+t*1.1+6.1*i);p.y+=.46/i*cos(i*1.3*p.x-t*.85+6.1);}
+float a=.5+.5*sin(p.x*1.5+p.y*.6),b=.5+.5*sin(p.y*1.7-p.x*.5+1.7),d=.5+.5*sin((p.x+p.y)*1.2+3.9);
+vec3 o=mix(c[0],c[1],smoothstep(.1,.9,a));o=mix(o,c[2],smoothstep(.35,1.,b)*.9);o=mix(o,c[3],smoothstep(.55,1.,d)*.85);o=mix(o,c[4],smoothstep(.72,1.,a*b+.18)*.9);gl_FragColor=vec4(o,1.);}`]]) {
+  const sh = gl.createShader(k); gl.shaderSource(sh, s); gl.compileShader(sh); gl.attachShader(pr, sh)
+}
+gl.linkProgram(pr); gl.useProgram(pr)
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+const pl = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0)
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
+gl.uniform3fv(gl.getUniformLocation(pr, 'c'), ['#A5E3B4', '#C9F0C6', '#E6F7BE', '#D2F09A', '#F9FDEE'].flatMap(rgb))
+const ut = gl.getUniformLocation(pr, 't')
+
+window.DURATION = 20
+window.seek = t => {
+  tl.time(t)
+  bars.forEach((b, i) => { // syllables travelling along the row
+    const x = i * .34 - t * 9, v = Math.abs(Math.sin(x) * .6 + Math.sin(x * 2.3 + 1) * .4) * (.45 + .55 * Math.abs(Math.sin(i * .11 - t * 1.7)))
+    b.style.transform = `scaleY(${.035 + mic.v * v})`; b.style.opacity = Math.min(1, mic.v * 4)
+  })
+  gl.uniform1f(ut, t); gl.drawArrays(gl.TRIANGLES, 0, 3)
+}
+seek(0)
+window.ready = Promise.all(['600 40px Jakarta', '500 40px Mono'].map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => true)
+// Open this file in a browser to preview it in real time.
+if (!location.hash.includes('render')) { const s = performance.now(); (function f() { seek(((performance.now() - s) / 1000) % DURATION); requestAnimationFrame(f) })() }
+</script></body></html>

@@ -4,9 +4,9 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import DungeonDot from '../../components/dungeon-dot'
-import { NAV } from '../lab-nav'
-import LiquidGradient from '../liquid-gradient'
-import { PROJECTS } from '../projects'
+import { NAV } from '../../components/hero/lab-nav'
+import LiquidGradient from '../../components/hero/liquid-gradient'
+import { PROJECTS } from '../../components/hero/projects'
 import s from './gallery.module.css'
 
 const FILTERS = ['All', 'Data', 'Software'] as const

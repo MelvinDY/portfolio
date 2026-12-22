@@ -1,4 +1,4 @@
-/* Shared by the hero versions. Everything is scoped under .lab. */
+/* Shared by the home hero and the /lab versions. Everything is scoped under .lab. */
 .lab {
   --sf: -apple-system, "SF Pro Display", var(--font-lab), system-ui, sans-serif;
   --paper: #f7f7f7; --ink: #1d1d1f; --mid: #6e6e73; --accent: #C13E00;
@@ -6,7 +6,7 @@
   font-family: var(--sf); font-optical-sizing: auto; color: var(--ink); -webkit-font-smoothing: antialiased;
 }
 .lab :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-body:has(.lab) .te-cursor { display: none !important; }
+body:has(.lab-switch) .te-cursor { display: none !important; }
 
 /* liquid gradient: canvas plus a fine printed grain */
 .lab-liquid { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
@@ -35,6 +35,7 @@ body:has(.lab) .te-cursor { display: none !important; }
 
 /* buttons */
 .lab-cta { display: flex; align-items: center; gap: 24px; font-size: 16px; font-weight: 500; }
+.lab .lab-btn { color: #fff; } /* outranks .te-home a */
 .lab-btn { padding: 11px 21px; border-radius: 99px; background: var(--ink); color: #fff; white-space: nowrap; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
 .lab-btn:hover { transform: scale(1.03); }
 .lab-btn:active { transform: scale(.97); }
@@ -48,7 +49,7 @@ body:has(.lab) .te-cursor { display: none !important; }
 @media (min-width: 834px) { .lab-switch { top: 16px; bottom: auto; } }
 @media (max-width: 833px) {
   .lab-switch { left: auto; right: 12px; translate: none; }
-  body:has(.lab) .cmdk-trigger { display: none; } /* review only: the switcher needs the corner */
+  body:has(.lab-switch) .cmdk-trigger { display: none; } /* review only: the switcher needs the corner */
 }
 
 /* The Ask AI trigger is site-wide and squared off; dress it to match here. */

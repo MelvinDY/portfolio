@@ -1,10 +1,10 @@
 /**
- * Renders index.html to an MP4, one exact frame at a time.
+ * Renders a film folder's index.html to an MP4, one exact frame at a time.
  *
  *   npm i --no-save puppeteer-core
- *   node motion/rate-my-accom/render.mjs out.mp4          full film
- *   node motion/rate-my-accom/render.mjs out.mp4 --square 1296x1152 cut for the portfolio panel
- *   node motion/rate-my-accom/render.mjs --stills 1,3.5   PNG stills to check (takes --square too)
+ *   node motion/render.mjs podium out.mp4            1920x1080
+ *   node motion/render.mjs podium out.mp4 --square   1296x1152 cut for the portfolio panel
+ *   node motion/render.mjs podium --stills 1,3.5     PNG stills to check (takes --square too)
  *
  * Needs Chrome and ffmpeg. CHROME overrides the browser path.
  */
@@ -17,10 +17,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const require = createRequire(process.env.PUPPETEER_FROM ?? import.meta.url)
 const puppeteer = require('puppeteer-core')
-const here = dirname(fileURLToPath(import.meta.url))
 const FPS = 60, WORKERS = 5
 const SQUARE = process.argv.includes('--square')
-const [a, b] = process.argv.slice(2).filter(x => x !== '--square')
+const [film, a, b] = process.argv.slice(2).filter(x => x !== '--square')
+const here = join(dirname(fileURLToPath(import.meta.url)), film)
 
 const open = async () => {
   const browser = await puppeteer.launch({

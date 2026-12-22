@@ -5,7 +5,7 @@ import { useTeEffects } from './lib/use-te-effects'
 import { useHomeGsap } from './lib/use-home-gsap'
 import { useSmoothScroll } from './lib/use-smooth-scroll'
 import LightHeader from './components/light-header'
-import TeHero from './components/te-hero'
+import HomeHero from './components/hero/home-hero'
 import HomeTelemetry from './components/home-telemetry'
 import ScrollProgress from './components/scroll-progress'
 
@@ -60,14 +60,14 @@ export default function HomePage() {
 
   return (
     <div className="te-home">
-      {/* The header stays on the current shared one. The rest of this page is
-          back on the pre-redesign version, where the GSAP choreography ran. */}
+      {/* The hero carries its own nav, so the shared header waits until you
+          have scrolled past it. */}
       <LightHeader overlay />
       <ScrollProgress />
 
       <main>
         {/* HERO */}
-        <TeHero />
+        <HomeHero />
 
         {/* 01 — ABOUT */}
         <section id="about" className="sec">

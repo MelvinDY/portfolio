@@ -12,11 +12,9 @@ import Link from 'next/link'
  * One line at 64px on desktop, per 4.7. Below md it collapses to a disclosure
  * rather than hiding the nav entirely.
  *
- * `overlay` is for the home page alone. That page opens on a full-bleed hero
- * whose height the scroll animation measures, so the header floats instead of
- * taking 64px out of the flow, and it stays transparent until you scroll off
- * the hero rather than laying a hairline across the artwork. Appearance once
- * scrolled is identical to the in-flow version.
+ * `overlay` is for the home page alone. That page opens on a hero (#top) with
+ * its own nav, so this one floats and stays hidden until the hero has scrolled
+ * past. Appearance once shown is identical to the in-flow version.
  */
 
 const NAV = [
@@ -35,22 +33,18 @@ export default function LightHeader({ active, overlay = false }: { active?: stri
 
   useEffect(() => {
     if (!overlay) return
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => setScrolled(window.scrollY > (document.getElementById('top')?.offsetHeight ?? 88) - 64)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [overlay])
 
-  /* Off the hero, or open on mobile, the plate is the same one every other
-     page wears. Over the hero it is invisible. */
-  const plated = !overlay || scrolled || open
+  const shown = !overlay || scrolled
 
   return (
     <header
-      className={`${overlay ? 'fixed inset-x-0 top-0' : 'sticky top-0'} z-40 border-b transition-colors duration-300 ${
-        plated
-          ? 'border-[#14120F]/12 bg-[#F3F3F1]/92 backdrop-blur-md'
-          : 'border-transparent bg-transparent'
+      className={`${overlay ? 'fixed inset-x-0 top-0' : 'sticky top-0'} z-40 border-b border-[#14120F]/12 bg-[#F3F3F1]/92 backdrop-blur-md transition-[translate,visibility] duration-300 ${
+        shown ? '' : 'invisible -translate-y-full'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-5 md:px-10">
