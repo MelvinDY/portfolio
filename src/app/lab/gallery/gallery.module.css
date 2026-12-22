@@ -1,0 +1,38 @@
+.page { position: relative; min-height: 100dvh; background: var(--paper); padding: 0 28px; display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+.rail { position: sticky; top: 0; height: 100dvh; padding-top: 26px; font-size: 15px; }
+.brand { font-weight: 600; letter-spacing: -.01em; }
+.brand :global(.mv-dgn-dot) { color: var(--accent); }
+.rail nav { display: grid; gap: 9px; justify-items: start; margin-top: 56px; color: var(--mid); }
+.rail nav a { transition: color .2s; }
+.rail nav a:hover { color: var(--accent); }
+.main { width: 100%; max-width: 1120px; padding: 84px 0 96px; }
+.main h1 { max-width: 21em; font-size: clamp(28px, 3.3vw, 46px); font-weight: 500; letter-spacing: -.035em; line-height: 1.14; text-wrap: balance; animation: lab-up .9s cubic-bezier(.16, 1, .3, 1) both; }
+.main h1 span { color: #85858b; }
+.filters { display: flex; gap: 4px; margin: 40px 0 18px -13px; font-size: 15px; }
+.filters button { padding: 6px 13px; border-radius: 99px; color: var(--mid); transition: color .2s; }
+.filters button:hover { color: var(--ink); }
+.filters button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 500; }
+.grid { columns: 2; column-gap: 18px; }
+.card { display: block; break-inside: avoid; padding-bottom: 26px; animation: lab-up .8s cubic-bezier(.16, 1, .3, 1) both; }
+.tile { position: relative; overflow: hidden; aspect-ratio: 16 / 10.5; border-radius: 18px; }
+.card[data-phone] .tile { aspect-ratio: 1 / 1.02; }
+.shot {
+  position: absolute; left: 10%; top: 14%; width: 100%; aspect-ratio: 16 / 9.4; overflow: hidden;
+  border: 7px solid #fff; border-radius: 18px; background: #fff; box-shadow: var(--lift);
+  transition: transform .6s cubic-bezier(.16, 1, .3, 1);
+}
+.shot img { object-fit: cover; object-position: 0 0; border-radius: 11px; }
+.card[data-phone] .shot { left: 50%; margin-left: -21%; top: 11%; width: 42%; aspect-ratio: 1080 / 2400; border-radius: 34px; }
+.card[data-phone] .shot img { border-radius: 27px; }
+.card:hover .shot { transform: translate(-1.5%, -3%); }
+.card p { display: flex; gap: 10px; padding: 11px 2px 0; font-size: 15px; letter-spacing: -.01em; }
+.card strong { font-weight: 600; }
+.card p span { color: var(--mid); }
+@media (max-width: 833px) {
+  .page { display: block; padding: 0 20px; }
+  .rail { position: static; height: auto; padding-top: 22px; }
+  .rail nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; }
+  .main { padding: 44px 0 110px; }
+  .grid { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .main h1, .card { animation: none; } .shot { transition: none; } }

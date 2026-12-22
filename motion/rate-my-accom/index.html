@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Rate My Accom, launch film</title>
+<style>
+@font-face { font-family: Inter; src: url(inter-latin-opsz-normal.woff2); font-weight: 100 900; }
+@font-face { font-family: Inter; src: url(inter-latin-opsz-italic.woff2); font-weight: 100 900; font-style: italic; }
+:root { --blue: #0d0df5; --ink: #0b0b10; --mid: #6b6b76; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #ddd; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff; color: var(--ink); font-family: Inter; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+.scene, #bg { position: absolute; inset: 0; }
+.scene { visibility: hidden; }
+#bg { width: 1920px; height: 1080px; opacity: 0; }
+i { font-style: italic; }
+.b { color: var(--blue); }
+.line { display: block; overflow: hidden; padding: .06em .08em .2em; margin: -.06em -.08em -.2em; white-space: nowrap; }
+.w { display: inline-block; }
+.big { font-size: 190px; font-weight: 600; letter-spacing: -.055em; line-height: 1.02; }
+.mid { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
+.star path { fill: var(--blue); }
+#stars { position: absolute; left: 0; right: 0; top: 440px; display: flex; justify-content: center; gap: 34px; }
+#stars svg { width: 200px; height: 200px; overflow: visible; }
+#why { position: absolute; left: 0; right: 0; top: 690px; text-align: center; font-size: 84px; font-weight: 600; letter-spacing: -.045em; }
+#blue { position: absolute; inset: 0; background: var(--blue); visibility: hidden; }
+#logo { color: #fff; }
+#logo .big { font-size: 210px; }
+#logo p { margin-top: 22px; font-size: 46px; font-weight: 500; letter-spacing: -.025em; }
+.panel { position: absolute; background: #fff; border-radius: 40px; box-shadow: 0 60px 120px -30px rgba(20,20,90,.42), 0 4px 14px rgba(20,20,90,.08); }
+#search { left: 300px; top: 120px; width: 1320px; height: 136px; display: flex; align-items: center; padding: 0 200px 0 52px; font-size: 52px; font-weight: 500; font-style: italic; letter-spacing: -.03em; }
+#go { position: absolute; left: 1396px; top: 148px; width: 196px; height: 80px; border-radius: 24px; color: #fff; display: grid; place-items: center; font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
+.caret { display: inline-block; width: 4px; height: 1.05em; margin-left: 6px; background: var(--blue); vertical-align: -.18em; }
+#persp { position: absolute; inset: 0; perspective: 2200px; }
+.card { width: 640px; height: 330px; padding: 44px; display: flex; flex-direction: column; }
+.card h3 { font-size: 46px; font-weight: 600; letter-spacing: -.04em; line-height: 1.1; }
+.card p { margin-top: 10px; font-size: 25px; color: var(--mid); letter-spacing: -.01em; }
+.card div { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; font-size: 54px; font-weight: 600; letter-spacing: -.04em; }
+.card small { font-size: 26px; font-weight: 500; color: var(--mid); letter-spacing: -.01em; }
+.card svg { width: 44px; height: 44px; margin-right: 10px; vertical-align: -3px; }
+#dims { left: 190px; top: 120px; width: 1540px; height: 840px; padding: 84px 90px; }
+#dims h2, #quiz h2 { font-size: 88px; font-weight: 600; letter-spacing: -.05em; line-height: 1.05; }
+#score { position: absolute; left: 80px; bottom: 62px; display: flex; align-items: center; font-size: 300px; font-weight: 600; letter-spacing: -.07em; line-height: 1; font-variant-numeric: tabular-nums; }
+#score svg { width: 150px; height: 150px; margin-right: 24px; }
+#bars { position: absolute; left: 800px; right: 90px; top: 100px; bottom: 100px; display: flex; flex-direction: column; justify-content: space-between; }
+.bar { display: grid; grid-template-columns: 1fr 80px; row-gap: 14px; font-size: 36px; font-weight: 500; letter-spacing: -.03em; }
+.bar b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar u { grid-column: span 2; height: 12px; border-radius: 12px; background: #ececf3; overflow: hidden; }
+.bar u::before { content: ""; display: block; height: 100%; width: 100%; border-radius: 12px; background: var(--blue); transform-origin: 0 50%; transform: scaleX(var(--v, 0)); }
+#quiz { left: 310px; top: 190px; width: 1300px; height: 700px; padding: 92px 100px; }
+#money { margin-top: 48px; font-size: 200px; font-weight: 600; letter-spacing: -.06em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#money em { font-style: normal; color: #b9b9c6; font-weight: 400; margin: 0 .16em; }
+#track { position: absolute; left: 100px; right: 100px; bottom: 112px; height: 14px; border-radius: 14px; background: #ececf3; }
+#fill { position: absolute; left: 0; top: 0; height: 14px; width: 1100px; border-radius: 14px; background: var(--blue); }
+.knob { position: absolute; top: -21px; left: -28px; width: 56px; height: 56px; border-radius: 99px; background: #fff; border: 12px solid var(--blue); box-shadow: 0 8px 20px rgba(13,13,245,.3); }
+#mail { left: 360px; top: 560px; width: 1200px; height: 150px; padding: 0 56px; display: flex; align-items: center; font-size: 56px; font-weight: 500; letter-spacing: -.035em; }
+#ok { position: absolute; left: 1424px; top: 583px; width: 104px; height: 104px; border-radius: 99px; background: var(--blue); display: grid; place-items: center; }
+#ok svg { width: 56px; }
+#ok path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 80; }
+#vh { position: absolute; left: 0; right: 0; top: 262px; text-align: center; font-size: 128px; font-weight: 600; letter-spacing: -.055em; line-height: 1.04; }
+#end { color: #fff; }
+#end .mark { position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 44px; font-weight: 600; letter-spacing: -.04em; }
+#end .big { font-size: 300px; line-height: .98; }
+#cta { position: absolute; left: 730px; top: 872px; width: 460px; height: 108px; border-radius: 34px; background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 42px; font-weight: 600; letter-spacing: -.035em; }
+#cursor { position: absolute; left: 0; top: 0; width: 74px; visibility: hidden; filter: drop-shadow(0 8px 12px rgba(10,10,60,.35)); }
+
+/* The panel cut: 1296 x 1152, for the near-square panel on the portfolio. Rects come from R below. */
+.sq #stage { width: 1296px; height: 1152px; }
+.sq #bg { width: 100%; height: 100%; object-fit: cover; }
+.sq #stars { top: 420px; gap: 28px; } .sq #stars svg { width: 180px; height: 180px; }
+.sq #why { top: 660px; }
+.sq #logo .big { font-size: 164px; }
+.sq .card { padding: 36px; } .sq .card h3 { font-size: 42px; } .sq .card div { font-size: 46px; } .sq .card small { font-size: 23px; } .sq .card svg { width: 38px; height: 38px; }
+.sq #dims { padding: 78px 80px; }
+.sq #score { left: auto; right: 76px; top: 78px; bottom: auto; font-size: 200px; } .sq #score svg { width: 110px; height: 110px; margin-right: 14px; }
+.sq #bars { left: 80px; right: 80px; top: 350px; bottom: 78px; }
+.sq #quiz { padding: 92px 90px; } .sq #track { left: 90px; right: 90px; } .sq #money { font-size: 164px; margin-top: 62px; }
+.sq #vh { top: 300px; }
+.sq #end .big { font-size: 214px; } .sq #end .mark { top: 190px; }
+</style></head><body>
+<div id="stage">
+  <canvas id="bg" width="480" height="270"></canvas>
+
+  <div class="scene" id="s1"><div class="mid big"><span class="line" data-t="Every listing"></span><span class="line" data-t="looks *perfect.*"></span></div></div>
+  <div class="scene" id="s2"><div id="stars"></div><div id="why"><span class="line" data-t="One rating can’t tell you why."></span></div></div>
+
+  <div class="scene" id="s4"><div class="panel" id="search"><span id="q"></span><span class="caret"></span></div><div id="persp"></div></div>
+  <div class="scene" id="s5" style="perspective:2400px"><div class="panel" id="dims">
+    <h2><span class="line" data-t="Six scores."></span><span class="line" data-t="*Not one star.*"></span></h2>
+    <div id="score"><span id="ss"></span><span id="n">0.0</span></div><div id="bars"></div></div></div>
+  <div class="scene" id="s6" style="perspective:2400px"><div class="panel" id="quiz">
+    <h2>What can you <i class="b">spend?</i></h2><div id="money">$200<em>–</em>$<span id="max">800</span></div>
+    <div id="track"><div id="fill"></div><div class="knob" id="k0" style="transform:translateX(275px)"></div><div class="knob" id="k1"></div></div></div></div>
+  <div class="scene" id="s7"><div id="vh"><span class="line" data-t="Verified by"></span><span class="line" data-t="*university email.*"></span></div>
+    <div class="panel" id="mail"><span id="m"></span><span class="caret"></span></div></div>
+
+  <div id="blue"></div>
+  <div class="scene" id="go-wrap"><div id="go">Browse</div></div>
+  <div class="scene" id="ok-wrap"><div id="ok"><svg viewBox="0 0 60 50"><path d="M6 27 L23 43 L54 8"/></svg></div></div>
+  <div class="scene" id="logo"><div class="mid"><div class="big"><span class="line" data-t="Rate *My* Accom"></span></div><p><span class="line" data-t="Student housing, rated by students."></span></p></div></div>
+  <div class="scene" id="end"><div class="mark">Rate<i>My</i>Accom</div><div class="mid big" style="margin-top:-30px"><span class="line" data-t="Where you’ll"></span><span class="line" data-t="*study.*"></span></div><div id="cta">Browse the list</div></div>
+  <svg id="cursor" viewBox="0 0 24 28"><path d="M2 1.5 L2 22 L7.4 17 L11 25.5 L15 23.8 L11.4 15.6 L18.8 15 Z" fill="#0b0b10" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+</div>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+/* Two cuts of one film. Add #square to the address for the panel cut. */
+const SQ = location.hash.includes('square')
+document.documentElement.classList.toggle('sq', SQ)
+const W = SQ ? 1296 : 1920, H = SQ ? 1152 : 1080
+// left, top, width, height
+const R = SQ ? {
+  search: [120, 178, 1056, 128], go: [962, 202, 186, 80], dims: [98, 116, 1100, 920], quiz: [98, 226, 1100, 700],
+  mail: [138, 620, 1020, 144], ok: [1034, 640, 104, 104], cta: [418, 826, 460, 108],
+  card: i => [120 + (i % 2) * 540, 332 + (i >> 1) * 324, 516, 300],
+} : {
+  search: [300, 120, 1320, 136], go: [1396, 148, 196, 80], dims: [190, 120, 1540, 840], quiz: [310, 190, 1300, 700],
+  mail: [360, 560, 1200, 150], ok: [1424, 583, 104, 104], cta: [730, 872, 460, 108],
+  card: i => [300 + (i % 2) * 680, 312 + (i >> 1) * 370, 640, 330],
+}
+const box = ([l, t, w, h]) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`
+const mid = ([l, t, w, h]) => [l + w / 2, t + h / 2]
+// the transform that makes rect b sit exactly where rect a is
+const from = (a, b) => ({ x: mid(a)[0] - mid(b)[0], y: mid(a)[1] - mid(b)[1], scaleX: a[2] / b[2], scaleY: a[3] / b[3] })
+for (const id of ['search', 'go', 'dims', 'quiz', 'mail', 'ok', 'cta']) document.getElementById(id).style.cssText += box(R[id])
+const GO = mid(R.go), OK = mid(R.ok), CTA = mid(R.cta)
+const PAD = SQ ? 90 : 100, TRACK = R.quiz[2] - PAD * 2, TRACK_Y = R.quiz[1] + R.quiz[3] - 98
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
+const STAR = '<svg class="star" viewBox="0 0 100 100"><path d="M50 3 L62.5 35.5 L97 37.6 L70.2 59.4 L79.1 93 L50 74.2 L20.9 93 L29.8 59.4 L3 37.6 L37.5 35.5 Z"/></svg>'
+$$('[data-t]').forEach(l => {
+  const onBlue = l.closest('#logo, #end')
+  // *word* marks the product's own accent: italic, and blue when not on blue
+  let on = false
+  l.innerHTML = l.dataset.t.split(' ').map(w => {
+    if (w.startsWith('*')) on = true
+    const h = `<span class="w">${on ? `<i class="${onBlue ? '' : 'b'}">${w.replaceAll('*', '')}</i>` : w}</span>`
+    if (w.endsWith('*')) on = false
+    return h
+  }).join(' ')
+})
+$('#stars').innerHTML = STAR.repeat(5); $('#ss').innerHTML = STAR
+/* names, suburbs and prices as they appear in the product's own index */
+$('#persp').innerHTML = [['UTS Yura Mudang', 'UTS, Chippendale', '4.5', 440], ['Iglu Central', 'UTS, Haymarket', '4.5', 480], ['Macquarie Uni Village', 'MQ, Macquarie Park', '4.5', 320], ['Urbanest Quay Street', 'UTS, Haymarket', '4.5', 490]]
+  .map(([n, p, r, c], i) => `<div class="panel card" style="${box(R.card(i))}"><h3>${n}</h3><p>${p}</p><div><span>${STAR}${r}</span><span><small>from</small> $${c}<small>/wk</small></span></div></div>`).join('')
+const DIMS = [['Cleanliness', 4.4], ['Location', 4.8], ['Value', 4.1], ['Amenities', 4.6], ['Management', 4.3], ['Safety', 4.8]]
+$('#bars').innerHTML = DIMS.map(([n]) => `<div class="bar"><span>${n}</span><b>0.0</b><u></u></div>`).join('')
+
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out', duration: .8 } })
+const show = (id, at, out) => { tl.set(id, { visibility: 'visible' }, at); if (out) tl.set(id, { visibility: 'hidden' }, out) }
+const rise = (sel, at, stagger = .09, d = .8) => tl.fromTo(sel, { yPercent: 118, rotate: 5 }, { yPercent: 0, rotate: 0, duration: d, stagger }, at)
+const type = (id, text, at, d) => tl.fromTo({ n: 0 }, { n: 0 }, { n: text.length, duration: d, ease: 'none', onUpdate() { $(id).textContent = text.slice(0, Math.round(this.targets()[0].n)) } }, at)
+const cur = (x, y, at, d = .7) => tl.to('#cursor', { x, y, duration: d, ease: 'power3.inOut' }, at)
+const press = at => tl.to('#cursor', { scale: .8, duration: .08, ease: 'power2.in' }, at).to('#cursor', { scale: 1, duration: .3 }, at + .08)
+
+/* 0 - 2: the claim every listing makes */
+show('#s1', 0, 2)
+rise('#s1 .line:nth-child(1) .w', .08, .12); rise('#s1 .line:nth-child(2) .w', .5, .16)
+tl.fromTo('#s1 .mid', { scale: 1 }, { scale: 1.05, duration: 2, ease: 'none' }, 0)
+tl.to('#s1 .w', { yPercent: -118, duration: .34, stagger: .025, ease: 'power3.in' }, 1.56)
+
+/* 2 - 4: five stars, four of them meaningless */
+show('#s2', 1.9, 4.3)
+tl.fromTo('#stars svg', { scale: 0, rotate: -120 }, { scale: 1, rotate: 0, duration: .6, stagger: .07, ease: 'back.out(1.9)' }, 1.95)
+rise('#why .w', 2.45, .05)
+;[[0, -1.6], [1, -.7], [3, .8], [4, 1.5]].forEach(([i, d], k) => {
+  tl.to(`#stars svg:nth-child(${i + 1})`, { y: 900, x: d * 130, rotate: d * 150, duration: .75, ease: 'power2.in' }, 2.98 + k * .05)
+})
+tl.to('#why .w', { yPercent: -118, duration: .3, stagger: .02, ease: 'power3.in' }, 3.4)
+tl.to('#stars svg:nth-child(3)', { scale: .8, duration: .25, ease: 'power2.out' }, 3.42)
+tl.to('#stars svg:nth-child(3)', { scale: 34, rotate: 72, duration: .42, ease: 'power4.in' }, 3.62)
+
+/* 4 - 6: the name */
+tl.set('#blue', { visibility: 'visible' }, 4.02)
+show('#logo', 4, 6.3)
+rise('#logo .big .w', 4, .08, .9); rise('#logo p .w', 4.4, .04)
+tl.fromTo('#logo .mid', { scale: 1.06 }, { scale: 1, duration: 1.9, ease: 'power2.out' }, 4)
+tl.to('#logo .w', { yPercent: -118, duration: .32, stagger: .02, ease: 'power3.in' }, 5.52)
+
+/* 6 - 9: the whole blue screen becomes the search button */
+// the panel cut sits on a white page, so it cannot open on white: the panel would disappear
+tl.set('#bg', { opacity: 1 }, SQ ? 0 : 5.85)
+show('#s4', 5.85, 9.5); show('#go-wrap', 6.3, 9.5)
+tl.fromTo('#blue', { clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: `inset(${R.go[1]}px ${W - R.go[0] - R.go[2]}px ${H - R.go[1] - R.go[3]}px ${R.go[0]}px round 24px)`, duration: .62, ease: 'expo.inOut' }, 5.8)
+tl.fromTo('#go', { opacity: 0 }, { opacity: 1, duration: .2 }, 6.32)
+tl.fromTo('#search', { scaleX: .5, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .6 }, 6.0)
+type('#q', 'under 500 a week', 6.42, .85)
+tl.set('#cursor', { visibility: 'visible', x: W - 220, y: H + 40 }, 6.4)
+cur(GO[0] - 4, GO[1] + 2, 6.75, .7); press(7.44)
+tl.to(['#go', '#blue'], { scale: .94, transformOrigin: `${GO[0]}px ${GO[1]}px`, duration: .08 }, 7.44).to(['#go', '#blue'], { scale: 1, duration: .3 }, 7.52)
+tl.set('#go', { transformOrigin: '50% 50%' }, 0)
+tl.fromTo('.card', { y: 620, z: -500, rotateX: -48, opacity: 0 }, { y: 0, z: 0, rotateX: 0, opacity: 1, duration: .95, stagger: .08 }, 7.52)
+cur(R.card(0)[0] + R.card(0)[2] * .62, mid(R.card(0))[1] + 30, 8.0, .75)
+tl.to('.card:nth-child(1)', { scale: 1.045, duration: .35 }, 8.45); press(8.86)
+tl.to(['.card:not(:nth-child(1))', '#search', '#go-wrap', '#blue'], { opacity: 0, y: 40, duration: .28, ease: 'power2.in' }, 8.86)
+
+/* 9 - 12: that card opens into its six scores */
+show('#s5', 9, 12.4)
+tl.fromTo('#dims', { opacity: 0 }, { opacity: 1, duration: .16, ease: 'none' }, 9)
+tl.set('.card:nth-child(1)', { opacity: 0 }, 9.17)
+tl.set('#blue', { visibility: 'hidden' }, 9.2)
+tl.fromTo('#dims', from(R.card(0).map((v, i) => i < 2 ? v - R.card(0)[i + 2] * .0225 : v * 1.045), R.dims), { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: .7, ease: 'expo.inOut' }, 8.94)
+tl.fromTo('#dims > *', { opacity: 0 }, { opacity: 1, duration: .12 }, 9.16)
+tl.to('#cursor', { x: W - 120, y: H + 60, duration: .6, ease: 'power2.in' }, 9)
+rise('#dims h2 .w', 9.14, .05)
+tl.fromTo('#score svg', { scale: 0, rotate: -140 }, { scale: 1, rotate: 0, ease: 'back.out(1.7)', duration: .6 }, 9.16)
+tl.fromTo({ v: 0 }, { v: 0 }, { v: 4.5, duration: 1.5, ease: 'power3.out', onUpdate() { $('#n').textContent = this.targets()[0].v.toFixed(1) } }, 9.14)
+DIMS.forEach(([, v], i) => {
+  const row = $$('.bar')[i], num = row.querySelector('b')
+  tl.fromTo(row, { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: .6 }, 9.18 + i * .09)
+  tl.fromTo({ v: 0 }, { v: 0 }, { v, duration: 1.05, ease: 'power3.out', onUpdate() { const n = this.targets()[0].v; num.textContent = n.toFixed(1); row.style.setProperty('--v', n / 5) } }, 9.24 + i * .09)
+})
+tl.fromTo('#s5', { rotationY: 0, scale: 1 }, { scale: 1.035, duration: 2.4, ease: 'none' }, 9.6)
+tl.to('#dims', { x: -2000, rotateY: 32, duration: .5, ease: 'power3.in' }, 11.62)
+
+/* 12 - 14.5: budget */
+show('#s6', 11.95, 14.8)
+tl.fromTo('#quiz', { x: 1900, rotateY: -34 }, { x: 0, rotateY: 0, duration: .85 }, 12)
+const money = { v: 800 }
+const setMoney = () => { const x = money.v / 800 * TRACK; $('#max').textContent = Math.round(money.v / 10) * 10; $('#fill').style.width = x + 'px'; $('#k1').style.transform = `translateX(${x}px)` }
+setMoney()
+$('#k0').style.transform = `translateX(${TRACK / 4}px)`
+tl.set('#cursor', { x: W - 160, y: H + 40 }, 12)
+const trackX = v => R.quiz[0] + PAD + v / 800 * TRACK + 8
+cur(trackX(800), TRACK_Y, 12.25, .6); press(12.85)
+tl.fromTo(money, { v: 800 }, { v: 500, duration: .85, ease: 'power3.inOut', onUpdate: setMoney }, 12.95)
+cur(trackX(500), TRACK_Y, 12.95, .85)
+tl.to('#cursor', { x: W * .68, y: H + 80, duration: .55, ease: 'power2.in' }, 13.95)
+tl.to('#quiz > *', { opacity: 0, duration: .2, ease: 'none' }, 14.26)
+tl.to('#quiz', { ...from(R.mail, R.quiz), borderRadius: 60, duration: .5, ease: 'expo.inOut' }, 14.26)
+
+/* 14.5 - 17: the panel closes into an email field */
+show('#s7', 14.7, 17.4)
+tl.set('#s6', { visibility: 'hidden' }, 14.74)
+rise('#vh .line:nth-child(1) .w', 14.75, .07); rise('#vh .line:nth-child(2) .w', 14.95, .09)
+type('#m', 'you@student.unsw.edu.au', 14.85, .95)
+show('#ok-wrap', 15.9, 17.4)
+tl.fromTo('#ok', { scale: 0 }, { scale: 1, duration: .6, ease: 'back.out(2.2)' }, 15.95)
+tl.fromTo('#ok path', { strokeDashoffset: 80 }, { strokeDashoffset: 0, duration: .4, ease: 'power2.out' }, 16.08)
+tl.set('#s7 .caret', { opacity: 0 }, 15.9)
+
+/* 17 - 20: the tick floods the screen */
+tl.set('#blue', { visibility: 'visible', opacity: 1, y: 0 }, 16.66)
+tl.fromTo('#blue', { clipPath: `circle(52px at ${OK[0]}px ${OK[1]}px)` }, { clipPath: `circle(1700px at ${OK[0]}px ${OK[1]}px)`, duration: .55, ease: 'power3.in', immediateRender: false }, 16.66)
+tl.to('#ok svg', { opacity: 0, duration: .2 }, 16.66)
+show('#end', 17.1)
+rise('#end .big .w', 17.15, .1, 1)
+tl.fromTo('#end .mark', { opacity: 0, y: -30 }, { opacity: 1, y: 0 }, 17.6)
+tl.fromTo('#cta', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .7, ease: 'back.out(1.6)' }, 17.95)
+tl.set('#cursor', { x: W * .78, y: H + 60 }, 18)
+cur(CTA[0] + 90, CTA[1], 18.2, .75); press(18.98)
+tl.to('#cta', { scale: .94, duration: .08 }, 18.98).to('#cta', { scale: 1, duration: .5, ease: 'back.out(3)' }, 19.06)
+tl.to({}, { duration: .01 }, 19.99)
+
+/* the same liquid gradient the portfolio uses, driven by the film's clock */
+const c = $('#bg'), gl = c.getContext('webgl', { preserveDrawingBuffer: true }), pr = gl.createProgram()
+for (const [k, s] of [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, `precision highp float;uniform float t;uniform vec3 c[5];
+void main(){vec2 p=(gl_FragCoord.xy/vec2(480.,270.)-.5)*vec2(1.78,1.)*1.5+3.7;
+for(float i=1.;i<5.;i++){p.x+=.52/i*sin(i*1.5*p.y+t*1.1+3.7*i);p.y+=.46/i*cos(i*1.3*p.x-t*.85+3.7);}
+float a=.5+.5*sin(p.x*1.5+p.y*.6),b=.5+.5*sin(p.y*1.7-p.x*.5+1.7),d=.5+.5*sin((p.x+p.y)*1.2+3.9);
+vec3 o=mix(c[0],c[1],smoothstep(.1,.9,a));o=mix(o,c[2],smoothstep(.35,1.,b)*.9);o=mix(o,c[3],smoothstep(.55,1.,d)*.85);o=mix(o,c[4],smoothstep(.72,1.,a*b+.18)*.9);gl_FragColor=vec4(o,1.);}`]]) {
+  const sh = gl.createShader(k); gl.shaderSource(sh, s); gl.compileShader(sh); gl.attachShader(pr, sh)
+}
+gl.linkProgram(pr); gl.useProgram(pr)
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+const pl = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0)
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
+gl.uniform3fv(gl.getUniformLocation(pr, 'c'), ['#7F92FF', '#B4C2FF', '#D9DFFF', '#F7BFD6', '#F3F4FF'].flatMap(rgb))
+const ut = gl.getUniformLocation(pr, 't')
+
+window.DURATION = 20
+window.seek = t => {
+  tl.time(t)
+  $$('.caret').forEach(e => { e.style.visibility = t % 1 < .55 ? 'inherit' : 'hidden' })
+  gl.uniform1f(ut, t); gl.drawArrays(gl.TRIANGLES, 0, 3)
+}
+seek(0)
+window.ready = document.fonts.load('600 40px Inter').then(() => document.fonts.load('italic 600 40px Inter')).then(() => document.fonts.ready).then(() => true)
+// Open this file in a browser to preview it in real time.
+if (!location.hash.includes('render')) { const s = performance.now(); (function f() { seek(((performance.now() - s) / 1000) % DURATION); requestAnimationFrame(f) })() }
+</script></body></html>

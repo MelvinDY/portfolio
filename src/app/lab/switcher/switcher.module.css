@@ -1,0 +1,36 @@
+.hero {
+  position: relative; min-height: 100vh; min-height: 100dvh; padding: 64px 14px 14px; background: #fff;
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--w); gap: 14px;
+  /* never so wide or so tall that filling the panel would crop the film's type */
+  --h: calc(100dvh - 78px); --w: min(61vw, var(--h) * 1.3);
+}
+.copy { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 34px 14px 22px; animation: lab-up .9s cubic-bezier(.16, 1, .3, 1) both; }
+.copy h1 { max-width: 13em; font-size: clamp(28px, 2.7vw, 40px); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; color: var(--ink); text-wrap: balance; }
+.copy li button {
+  width: 100%; padding: 3px 0; text-align: left; font-size: clamp(28px, min(3.7vw, 7vh), 60px); font-weight: 600; letter-spacing: -.04em; line-height: 1.14;
+  color: #8e8e93; transition: color .25s, transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+.copy li button[aria-pressed="true"] { color: var(--ink); transform: translateX(10px); }
+.panel { position: relative; overflow: hidden; border-radius: 30px; height: min(var(--h), var(--w)); min-height: 420px; }
+.film { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.film[data-on] { opacity: 1; }
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot {
+  position: absolute; left: 50%; top: 50%; width: min(84%, calc((100dvh - 200px) * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden;
+  border: 9px solid #fff; border-radius: 24px; background: #fff; box-shadow: 0 40px 80px -20px rgb(40 25 70 / .45);
+  opacity: 0; transform: translate(-50%, -46%) scale(.95); transition: opacity .3s, transform .6s cubic-bezier(.16, 1, .3, 1); pointer-events: none;
+}
+.shot[data-phone] { width: auto; height: 74%; aspect-ratio: 1080 / 2400; border-radius: 40px; }
+.shot[data-on] { opacity: 1; transform: translate(-50%, -50%); }
+.sound { position: absolute; top: 18px; right: 18px; display: flex; align-items: center; gap: 8px; padding: 9px 16px 9px 13px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; }
+.shot img { object-fit: cover; object-position: top; border-radius: 15px; }
+.shot[data-phone] img { border-radius: 31px; }
+.about p { min-height: 2.8em; max-width: 24em; margin-bottom: 20px; font-size: 18px; line-height: 1.4; letter-spacing: -.012em; color: var(--mid); }
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; padding: 64px 10px 64px; }
+  .copy { padding: 16px 14px; gap: 22px; }
+  .copy li button { font-size: 32px; padding: 5px 0; }
+  .panel { order: -1; height: auto; min-height: 0; aspect-ratio: 9 / 8; }
+  .shot { width: 88%; }
+}
+@media (prefers-reduced-motion: reduce) { .copy { animation: none; } .shot, .film, .copy li button { transition: none; } }
