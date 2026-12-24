@@ -193,8 +193,8 @@ export const projectDetails: Record<string, ProjectDetail> = {
     title: 'Podium',
     sub: 'On the Marketplace, in use at Atlassian',
     summary:
-      'Atlassian’s developer townhalls run hybrid, so questions arrive from the room and from the call and have to land in one place, ranked and moderated. Podium is that place, built as an Atlassian Forge app inside Confluence: attendees ask, vote and are moderated on one surface, and a question can arrive as speech — the recording is transcribed with Whisper, cleaned up with GPT-4o-mini and written back as structured rows. Built as the UNSW software-engineering capstone (COMP3900) by a team of six on an agile cycle, it did not stop at the demo: it was published on the Atlassian Marketplace and handed to Atlassian’s developer advocate, who still runs it for their townhalls.',
-    pull: 'A question asked out loud is not data until something writes it down properly.',
+      'Atlassian’s developer townhalls run hybrid, so questions arrive from the room and from the call and have to land in one place, ranked and moderated. Podium is that place, built as an Atlassian Forge app inside Confluence: people join a session with a code, then ask and vote on questions while moderators run the queue. When a question is answered out loud, the recording is transcribed with Whisper, cleaned up with GPT-4o-mini and written back as structured rows. Built as the UNSW software-engineering capstone (COMP3900) by a team of six on an agile cycle, it did not stop at the demo: it was published on the Atlassian Marketplace and handed to Atlassian’s developer advocate, who still runs it for their townhalls.',
+    pull: 'An answer given out loud is not data until something writes it down properly.',
     decisions: [
       {
         decision: 'Voice answers pass through a pipeline, not into a text field',

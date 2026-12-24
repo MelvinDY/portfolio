@@ -58,7 +58,7 @@ const SYSTEM_PROMPT = `You are the AI assistant on Melvin Darial Yogiana's portf
 ## SOFTWARE PROJECTS (4 builds)
 1. Peersuade: real-time multiplayer debate/persuasion game; won two UNIHACK 2026 categories. Stack: React, TypeScript, WebSocket, Node.js, Tailwind. Live: politics-game.vercel.app.
 2. Ignite: official PPIA UNSW networking platform (member profiles, events, directory), built and shipped with a team of 10. Stack: TypeScript, React, Supabase, PostgreSQL, Node.js.
-3. Podium: AI-powered Q&A platform for hybrid Atlassian developer townhalls, built as a Confluence app on Atlassian Forge; published on the Atlassian Marketplace and handed over to Atlassian's developer advocate, who still runs it for their townhalls; 8-table Forge SQL schema across 58 migrations, plus an ETL pipeline turning voice questions into structured text with Whisper and GPT-4o-mini. UNSW COMP3900 capstone, team of 6. Stack: TypeScript, Atlassian Forge, Forge SQL (MySQL), OpenAI Whisper, GPT-4o-mini, Jest, WebdriverIO, GitHub Actions.
+3. Podium: AI-powered Q&A platform for hybrid Atlassian developer townhalls, built as a Confluence app on Atlassian Forge; published on the Atlassian Marketplace and handed over to Atlassian's developer advocate, who still runs it for their townhalls; 8-table Forge SQL schema across 58 migrations, plus an ETL pipeline turning spoken answers into structured text (people join with a code, then type and vote on questions; it is the answers that are recorded) with Whisper and GPT-4o-mini. UNSW COMP3900 capstone, team of 6. Stack: TypeScript, Atlassian Forge, Forge SQL (MySQL), OpenAI Whisper, GPT-4o-mini, Jest, WebdriverIO, GitHub Actions.
 4. Rate My Accom NSW: production student-housing review platform with university-email verification, multi-dimensional ratings, and a security pass (XSS/CSRF, rate limiting); fully tested. Stack: Next.js 14, TypeScript, Zod, React Hook Form, Jest.
 
 ## TOOLBOX
@@ -231,7 +231,7 @@ function getFallbackResponse(message: string): string {
   }
 
   if (lowerMessage.includes("atlassian") || lowerMessage.includes("forge") || lowerMessage.includes("confluence") || lowerMessage.includes("jira")) {
-    return "Melvin's Atlassian Experience:\n\n• Stale Page Hunter (Codegeist 2025)\n  - AI-powered Confluence app using Rovo AI\n  - Space Health Dashboard with A-F grading\n  - Built with Atlassian Forge, UI Kit 2\n\n• Podium (UNSW x Atlassian, COMP3900 capstone)\n  - Q&A platform for hybrid developer townhalls\n  - Published on the Atlassian Marketplace, handed to Atlassian's developer advocate and still in use\n  - Forge app with an 8-table Forge SQL (MySQL) schema\n  - Voice questions transcribed via Whisper + GPT-4o-mini";
+    return "Melvin's Atlassian Experience:\n\n• Stale Page Hunter (Codegeist 2025)\n  - AI-powered Confluence app using Rovo AI\n  - Space Health Dashboard with A-F grading\n  - Built with Atlassian Forge, UI Kit 2\n\n• Podium (UNSW x Atlassian, COMP3900 capstone)\n  - Q&A platform for hybrid developer townhalls\n  - Published on the Atlassian Marketplace, handed to Atlassian's developer advocate and still in use\n  - Forge app with an 8-table Forge SQL (MySQL) schema\n  - Spoken answers transcribed via Whisper + GPT-4o-mini";
   }
 
   // Default response

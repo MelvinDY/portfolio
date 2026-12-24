@@ -9,7 +9,7 @@
  * Needs Chrome and ffmpeg. CHROME overrides the browser path.
  */
 import { spawn, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -31,6 +31,7 @@ const open = async () => {
   page.on('pageerror', e => { console.error('page error:', e.message); process.exitCode = 1 })
   await page.setViewport(SQUARE ? { width: 1296, height: 1152 } : { width: 1920, height: 1080 })
   await page.goto(pathToFileURL(join(here, 'index.html')).href + (SQUARE ? '#render-square' : '#render'))
+  await page.waitForFunction('window.ready') // a film that loads modules sets this late
   await page.evaluate('ready')
   return { browser, page }
 }
@@ -46,11 +47,12 @@ if (a === '--stills') {
 } else {
   const out = a ?? 'out.mp4'
   const dir = mkdtempSync(join(tmpdir(), 'film-'))
-  const wav = join(dir, 'music.wav')
-  spawnSync(process.execPath, [join(here, 'music.mjs'), wav], { stdio: 'inherit' })
-  const total = 20 * FPS, size = Math.ceil(total / WORKERS)
+  const wav = join(dir, 'music.wav'), music = join(here, 'music.mjs')
+  const sound = existsSync(music) // a film without a music.mjs is silent
+  if (sound) spawnSync(process.execPath, [music, wav], { stdio: 'inherit' })
   await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {
     const { browser, page } = await open()
+    const total = await page.evaluate('DURATION') * FPS, size = Math.ceil(total / WORKERS)
     const cdp = await page.createCDPSession()
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
       '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-threads', '2', join(dir, `${w}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] })
@@ -64,8 +66,8 @@ if (a === '--stills') {
   }))
   const inputs = Array.from({ length: WORKERS }, (_, w) => ['-i', join(dir, `${w}.mp4`)]).flat()
   const chain = Array.from({ length: WORKERS }, (_, w) => `[${w}:v]`).join('') + `concat=n=${WORKERS}:v=1[v]`
-  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-i', wav, '-filter_complex', chain, '-map', '[v]', '-map', `${WORKERS}:a`,
-    '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', out], { stdio: 'inherit' })
+  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, ...(sound ? ['-i', wav] : []), '-filter_complex', chain, '-map', '[v]', ...(sound ? ['-map', `${WORKERS}:a`, '-c:a', 'aac', '-b:a', '192k', '-shortest'] : []),
+    '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', out], { stdio: 'inherit' })
   rmSync(dir, { recursive: true, force: true })
   process.exitCode ||= r.status ?? 1
 }

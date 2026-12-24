@@ -136,7 +136,7 @@ export const softwareProjects: IndexedProject[] = [
   {
     id: 'confluence-qa',
     title: 'Podium',
-    blurb: 'Q&A platform for Atlassian townhalls, published on the Atlassian Marketplace and still in use there: an eight-table Forge SQL schema, and voice questions transcribed by Whisper into structured rows.',
+    blurb: 'Townhall Q&A inside Confluence, published on the Atlassian Marketplace and still in use at Atlassian. People join with a code, ask and vote on questions, and spoken answers become text through Whisper.',
     stack: ['TypeScript', 'Atlassian Forge', 'Forge SQL', 'MySQL', 'OpenAI Whisper', 'GPT-4o-mini'],
     href: 'https://github.com/unsw-cse-comp99-3900/capstone-project-25t3-3900-w18a-cherry',
     linkLabel: 'Source',

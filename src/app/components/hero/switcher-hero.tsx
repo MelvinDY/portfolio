@@ -87,7 +87,7 @@ function Film({ project, film, on }: { project: LabProject; film: NonNullable<La
       <span className={s.film} data-on={on || undefined} aria-hidden={!on}>
         <video ref={ref} src={film.src} poster={film.poster} muted loop playsInline preload="metadata" aria-label={`${project.name} launch film`} />
       </span>
-      {on && (
+      {on && !film.silent && (
         <button type="button" className={s.sound} onClick={toggleSound}>
           {muted ? <VolumeX size={17} strokeWidth={2} /> : <Volume2 size={17} strokeWidth={2} />}
           {muted ? 'Sound on' : 'Mute'}
