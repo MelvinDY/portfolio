@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Research Dashboard, launch film</title>
+<style>
+@font-face { font-family: Manrope; src: url(manrope-latin.woff2); font-weight: 200 800; } /* the product's face, OFL */
+:root { --hot: #ff8147; --accent: #c13e00; --ink: #1a1411; --mid: #746a64; --line: #efe9e5; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #ddd; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fff; color: var(--ink); font-family: Manrope; font-weight: 600; letter-spacing: -.035em; -webkit-font-smoothing: antialiased; }
+.scene, #bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene { visibility: hidden; }
+#bg { object-fit: cover; }
+.accent { color: var(--accent); }
+.line { display: block; overflow: hidden; padding: .06em .08em .24em; margin: -.06em -.08em -.24em; white-space: nowrap; }
+.w { display: inline-block; }
+.big { font-size: 190px; font-weight: 700; letter-spacing: -.06em; line-height: 1.06; }
+.mid { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
+.white { position: absolute; background: #fff; border-radius: 36px; box-shadow: 0 50px 100px -30px rgba(140,60,20,.4), 0 4px 14px rgba(140,60,20,.08); }
+svg.i { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+#which { position: absolute; left: 0; right: 0; text-align: center; font-size: 150px; font-weight: 700; letter-spacing: -.06em; line-height: 1.06; }
+.file { width: 720px; height: 168px; border-radius: 30px; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; font-size: 44px; }
+.file span:last-child { font-size: 38px; color: var(--mid); white-space: nowrap; } .file b { color: var(--accent); font-weight: 700; }
+#hot { position: absolute; inset: 0; background: var(--hot); visibility: hidden; }
+#logo p { margin-top: 26px; font-size: 48px; }
+
+#table { overflow: hidden; }
+#find { position: absolute; left: 44px; top: 44px; height: 84px; right: 280px; border: 3px solid var(--line); border-radius: 24px; display: flex; align-items: center; padding: 0 32px; font-size: 34px; font-weight: 500; color: var(--mid); }
+#chip { position: absolute; left: 14px; top: 9px; height: 60px; padding: 0 26px; border-radius: 16px; display: grid; place-items: center; background: #ffe6d8; color: var(--accent); font-size: 31px; font-weight: 700; white-space: nowrap; }
+#go { position: absolute; display: grid; place-items: center; font-size: 34px; font-weight: 700; }
+.th { position: absolute; top: 156px; font-size: 27px; font-weight: 600; letter-spacing: -.015em; color: var(--mid); }
+.th svg { width: 26px; height: 26px; vertical-align: -4px; stroke-width: 3; }
+.row { position: absolute; left: 44px; right: 44px; border-top: 3px solid var(--line); }
+.row > * { position: absolute; top: 50%; transform: translateY(-50%); }
+.row h3 { left: 0; font-size: 40px; font-weight: 700; letter-spacing: -.04em; line-height: 1.12; white-space: nowrap; }
+.row h3 small { display: block; font-size: 26px; font-weight: 500; letter-spacing: -.015em; color: var(--mid); }
+.row b { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.row em { right: 0; font-style: normal; font-size: 44px; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.row .st { font-size: 32px; font-weight: 500; color: var(--mid); }
+
+#card { overflow: hidden; visibility: hidden; }
+#card > div { position: absolute; left: 80px; right: 80px; }
+#who { top: 68px; font-size: 80px; font-weight: 700; letter-spacing: -.055em; line-height: 1.1; white-space: nowrap; }
+#who small { display: block; margin-top: 8px; font-size: 38px; font-weight: 500; letter-spacing: -.02em; color: var(--mid); }
+.duo, .trio { display: flex; justify-content: space-between; }
+.duo { top: 280px; } .trio { bottom: 66px; padding-top: 44px; border-top: 3px solid var(--line); }
+.num { font-weight: 700; letter-spacing: -.06em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.num small { display: block; margin-top: 16px; font-size: 32px; font-weight: 500; letter-spacing: -.02em; color: var(--mid); }
+.duo .num { font-size: 220px; } .trio .num { font-size: 92px; }
+
+.say { position: absolute; left: 0; right: 0; text-align: center; font-size: 142px; font-weight: 700; letter-spacing: -.06em; line-height: 1.06; }
+.src p { position: absolute; left: 56px; top: 44px; font-size: 32px; font-weight: 500; letter-spacing: -.02em; color: var(--mid); }
+.src h3 { position: absolute; left: 56px; bottom: 54px; font-size: 54px; font-weight: 700; letter-spacing: -.05em; white-space: nowrap; }
+.pill { position: absolute; border-radius: 28px; overflow: hidden; background: #f3eeea; font-size: 36px; font-weight: 700; }
+.pill u { position: absolute; inset: 0; background: var(--hot); transform-origin: 0 50%; }
+.pill span { position: absolute; inset: 0; display: grid; place-items: center; }
+#reload { position: absolute; left: 372px; top: 43px; width: 44px; height: 44px; color: var(--accent); }
+
+#end .big { font-size: 246px; line-height: 1; }
+#end .mark { position: absolute; left: 0; right: 0; top: 118px; text-align: center; font-size: 46px; font-weight: 700; }
+#cta { position: absolute; display: grid; place-items: center; border-radius: 34px; background: var(--ink); color: #fff; font-size: 42px; }
+#cursor { position: absolute; z-index: 3; left: 0; top: 0; width: 74px; visibility: hidden; filter: drop-shadow(0 8px 12px rgba(90,40,10,.35)); }
+
+/* the panel cut */
+.sq #stage { width: 1296px; height: 1152px; }
+.sq #s1 .big { font-size: 182px; } .sq #logo .big { font-size: 190px; } .sq #end .big { font-size: 196px; line-height: 1.04; } .sq #end .mark { top: 190px; }
+.sq #which { font-size: 138px; } .sq .st { display: none; }
+.sq .say { font-size: 138px; }
+</style></head><body>
+<div id="stage">
+  <canvas id="bg" width="480" height="270"></canvas>
+  <div class="scene" id="s1"><div class="mid big"><span class="line" data-t="Every copy"></span><span class="line" data-t="*goes stale.*"></span></div></div>
+  <div class="scene" id="s2"><div id="which"><span class="line" data-t="Which one"></span><span class="line" data-t="*is right?*"></span></div><div id="files"></div></div>
+
+  <div class="scene" id="s4"><div class="white" id="table"><div id="find"><span id="ph">Search by manager name</span><div id="chip">Rating 4 and above</div></div>
+    <div class="th" style="left:44px">Manager</div><div class="th" id="t-rate">Rating</div><div class="th st" id="t-st">Status</div><div class="th" style="right:44px" id="t-size"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg> Fund size</div></div></div>
+  <div class="white" id="card"><div id="who">Jarrah Infrastructure<small>Infrastructure, core unlisted</small></div>
+    <div class="duo"><div class="num accent"><span id="n-r">5</span><small>Internal rating</small></div><div class="num" style="text-align:right"><span id="n-f"></span><small>Fund size</small></div></div>
+    <div class="trio"><div class="num"><span id="n-1"></span><small>1 year</small></div><div class="num"><span id="n-3"></span><small>3 years p.a.</small></div><div class="num"><span id="n-5"></span><small>5 years p.a.</small></div></div></div>
+
+  <div class="scene" id="s6"><div class="say" id="say1"><span class="line" data-t="The library"></span><span class="line" data-t="*is the record.*"></span></div><div class="say" id="say2"><span class="line" data-t="Open it."></span><span class="line" data-t="*It’s current.*"></span></div>
+    <div class="white src" id="lib"><p>SharePoint library</p><h3>Iron Cove High Yield</h3></div><div class="white src" id="dash"><p>Research Dashboard</p><svg class="i" id="reload" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg><h3>Iron Cove High Yield</h3></div>
+    <div class="pill" id="p1"><span>Under review</span><u></u><span>Approved</span></div><div class="pill" id="p2"><span>Under review</span><u></u><span>Approved</span></div></div>
+
+  <div id="hot"></div>
+  <div class="scene" id="go-wrap"><div id="go">Filters</div></div>
+  <div class="scene" id="logo"><div class="mid"><div class="big"><span class="line" data-t="Research"></span><span class="line" data-t="Dashboard"></span></div><p><span class="line" data-t="Fund manager research, read live."></span></p></div></div>
+  <div class="scene" id="end"><div class="mark">Research Dashboard</div><div class="mid big" style="margin-top:-24px"><span class="line" data-t="One library."></span><span class="line" data-t="Read live."></span></div><div id="cta">Try the live demo</div></div>
+  <svg id="cursor" viewBox="0 0 24 28"><path d="M2 1.5 L2 22 L7.4 17 L11 25.5 L15 23.8 L11.4 15.6 L18.8 15 Z" fill="#1a1411" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+</div>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+/* Two cuts of one film. Add #square to the address for the panel cut.
+   Every manager, rating and return is from the public demo's synthetic data. Nothing here comes from a real client. */
+const SQ = location.hash.includes('square')
+document.documentElement.classList.toggle('sq', SQ)
+const W = SQ ? 1296 : 1920, H = SQ ? 1152 : 1080
+// left, top, width, height
+const R = SQ ? {
+  table: [70, 108, 1156, 960], card: [78, 140, 1140, 872], lib: [98, 470, 1100, 248], dash: [98, 770, 1100, 248], cta: [418, 846, 460, 108],
+} : {
+  table: [230, 60, 1460, 960], card: [330, 110, 1260, 860], lib: [140, 520, 790, 330], dash: [990, 520, 790, 330], cta: [730, 868, 460, 108],
+}
+R.go = [R.table[0] + R.table[2] - 44 - 216, R.table[1] + 44, 216, 84]
+const pill = ([l, t, w, h]) => SQ ? [l + w - 56 - 290, t + h / 2 - 44, 290, 88] : [l + w - 56 - 270, t + 34, 270, 80]
+R.p1 = pill(R.lib); R.p2 = pill(R.dash)
+const rect = ([left, top, width, height]) => ({ left, top, width, height })
+const mid = ([l, t, w, h]) => [l + w / 2, t + h / 2]
+const inset = ([l, t, w, h], r) => `inset(${t}px ${W - l - w}px ${H - t - h}px ${l}px round ${r}px)`
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
+$$('[data-t]').forEach(l => {
+  let on = false
+  l.innerHTML = l.dataset.t.split(' ').map(w => {
+    if (w.startsWith('*')) on = true
+    const h = `<span class="w${on ? ' accent' : ''}">${w.replaceAll('*', '')}</span>`
+    if (w.endsWith('*')) on = false
+    return h
+  }).join(' ')
+})
+for (const id of ['table', 'go', 'lib', 'dash', 'p1', 'p2', 'cta']) gsap.set('#' + id, rect(R[id]))
+gsap.set('#which', { top: SQ ? 120 : 90 }); gsap.set('.say', { top: SQ ? 116 : 130 })
+
+const FILES = [['managers.xlsx', 4, -5], ['managers_v2.xlsx', 3, 3], ['managers_final.xlsx', 5, -2], ['managers_final_2.xlsx', 4, 4]]
+$('#files').innerHTML = FILES.map(([n, r]) => `<div class="white file"><span>${n}</span><span>Rating <b>${r}</b></span></div>`).join('')
+
+// name, class, rating, status, fund size in $m
+const M = [['Barwon Bridge Credit', 'Private credit', 5, 'Approved', 1450], ['Ellerslie Income Partners', 'Australian fixed interest', 3, 'Approved', 2960], ['Grange Mortgage Trust', 'Mortgages', 4, 'Approved', 1180], ['Hollowbrook Partners', 'Long/short equity', 4, 'Approved', 612], ['Iron Cove High Yield', 'High yield', 2, 'Under review', 322], ['Jarrah Infrastructure', 'Infrastructure', 5, 'Approved', 4210], ['Kingsford Equity Partners', 'Australian equity', 5, 'Approved', 2140]]
+const money = m => m >= 1000 ? `$${(m / 1000).toFixed(2)}B` : `$${m}M`
+const X = SQ ? { rate: 640, st: 0 } : { rate: 700, st: 860 }
+$('#table').insertAdjacentHTML('beforeend', M.map(([n, c, r, s, f]) => `<div class="row"><h3>${n}<small>${c}</small></h3><b style="left:${X.rate + 24}px">${r}</b><span class="st" style="left:${X.st}px">${s}</span><em>${money(f)}</em></div>`).join(''))
+$('#t-rate').style.left = X.rate + 44 + 'px'; $('#t-st').style.left = X.st + 44 + 'px'
+const rows = $$('.row'), TOP = 206, ROOM = R.table[3] - TOP - 16
+const at7 = i => ({ top: TOP + i * ROOM / 7, height: ROOM / 7 }), at5 = i => ({ top: TOP + i * ROOM / 5, height: ROOM / 5 })
+rows.forEach((r, i) => gsap.set(r, at7(i)))
+const kept = M.map((m, i) => i).filter(i => M[i][2] >= 4), sorted = [...kept].sort((a, b) => M[b][4] - M[a][4])
+
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out', duration: .8 } })
+const show = (id, at, out) => { tl.set(id, { visibility: 'visible' }, at); if (out) tl.set(id, { visibility: 'hidden' }, out) }
+const rise = (sel, at, stagger = .09, d = .8) => tl.fromTo(sel, { yPercent: 122, rotate: 5 }, { yPercent: 0, rotate: 0, duration: d, stagger }, at)
+const drop = (sel, at, stagger = .025) => tl.to(sel, { yPercent: -122, duration: .32, stagger, ease: 'power3.in' }, at)
+const cur = (x, y, at, d = .65) => tl.to('#cursor', { x, y, duration: d, ease: 'power3.inOut' }, at)
+const press = at => tl.to('#cursor', { scale: .8, duration: .08, ease: 'power2.in' }, at).to('#cursor', { scale: 1, duration: .3 }, at + .08)
+const count = (id, to, at, d, f) => tl.fromTo({ n: 0 }, { n: 0 }, { n: to, duration: d, ease: 'power3.out', onUpdate() { $(id).textContent = f(this.targets()[0].n) } }, at)
+
+/* 0 - 2: the claim */
+show('#s1', 0, 2.05)
+rise('#s1 .line:nth-child(1) .w', .08, .1); rise('#s1 .line:nth-child(2) .w', .6, .14)
+tl.fromTo('#s1 .mid', { scale: 1 }, { scale: 1.05, duration: 2, ease: 'none' }, 0)
+drop('#s1 .w', 1.6)
+
+/* 2 - 4: four spreadsheets, three different answers */
+show('#s2', 1.9, 4.1)
+rise('#which .w', 1.95, .07)
+const FY = SQ ? 466 : 480, FX = W / 2 - 360
+$$('.file').forEach((f, i) => {
+  const x = FX + (i % 2 ? 1 : -1) * (SQ ? 130 : 390), y = FY + (SQ ? i * 158 : (i >> 1) * 210 + (i % 2) * 50)
+  tl.fromTo(f, { x, y: H + 80, rotate: FILES[i][2] * 5 }, { x, y, rotate: FILES[i][2], duration: .7, ease: 'back.out(1.2)' }, 2.2 + i * .17)
+  tl.to(f, { x: FX, y: H / 2 - 84, rotate: 0, scale: 0, duration: .42, ease: 'power3.in' }, 3.42 + i * .025)
+})
+drop('#which .w', 3.4)
+tl.set('#hot', { visibility: 'visible' }, 3.68)
+tl.fromTo('#hot', { clipPath: `circle(0px at ${W / 2}px ${H / 2}px)` }, { clipPath: `circle(1300px at ${W / 2}px ${H / 2}px)`, duration: .42, ease: 'power3.in' }, 3.68)
+
+/* 4 - 6: the name */
+show('#logo', 4, 6)
+rise('#logo .big .w', 4.02, .12, .9); rise('#logo p .w', 4.4, .05)
+tl.fromTo('#logo .mid', { scale: 1.05 }, { scale: 1, duration: 1.9, ease: 'power2.out' }, 4)
+drop('#logo .w', 5.5, .02)
+
+/* 6 - 10: the screen becomes the Filters button; filter, then sort */
+show('#s4', 5.8, 10.4); show('#go-wrap', 6.25, 10)
+tl.fromTo('#hot', { clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: inset(R.go, 24), duration: .62, ease: 'expo.inOut', immediateRender: false }, 5.8)
+tl.fromTo('#go', { opacity: 0 }, { opacity: 1, duration: .2 }, 6.3)
+tl.fromTo('#table', { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: .7 }, 5.95)
+rows.forEach((r, i) => tl.fromTo(r, { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: .6 }, 6.15 + i * .05))
+tl.set('#chip', { scale: 0 }, 0)
+tl.set('#t-size svg', { opacity: 0 }, 0)
+tl.set('#cursor', { visibility: 'visible', x: W * .6, y: H + 40 }, 6.4)
+const GO = mid(R.go)
+cur(GO[0], GO[1] + 6, 6.55); press(7.22)
+tl.to(['#go', '#hot'], { scale: .94, transformOrigin: `${GO[0]}px ${GO[1]}px`, duration: .08 }, 7.22).to(['#go', '#hot'], { scale: 1, duration: .35 }, 7.3)
+tl.set('#go', { transformOrigin: '50% 50%' }, 0)
+tl.to('#ph', { opacity: 0, duration: .1 }, 7.28)
+tl.to('#chip', { scale: 1, duration: .5, ease: 'back.out(1.8)' }, 7.3)
+M.forEach((m, i) => {
+  if (m[2] < 4) tl.to(rows[i], { x: -W, opacity: 0, duration: .45, ease: 'power3.in' }, 7.45)
+  else tl.to(rows[i], { ...at5(kept.indexOf(i)), duration: .6, ease: 'expo.inOut' }, 7.72)
+})
+const SZ = [R.table[0] + R.table[2] - 100, R.table[1] + 176]
+cur(SZ[0], SZ[1], 8.1, .55); press(8.68)
+tl.to('#t-size', { color: '#c13e00', duration: .1 }, 8.7).to('#t-size svg', { opacity: 1, duration: .1 }, 8.7)
+sorted.forEach((i, k) => tl.to(rows[i], { ...at5(k), duration: .7, ease: 'expo.inOut' }, 8.74 + k * .04))
+
+/* 10 - 12.4: the biggest one opens */
+const row0 = at5(0), start = [R.table[0], R.table[1] + row0.top, R.table[2], row0.height]
+tl.to('#cursor', { x: R.table[0] + 330, y: R.table[1] + row0.top + row0.height / 2, duration: .5, ease: 'power3.inOut' }, 9.36); press(9.88)
+tl.set('#card', { visibility: 'visible' }, 9.96)
+tl.fromTo('#card', { ...rect(start), opacity: 0 }, { opacity: 1, duration: .12, ease: 'none' }, 9.96)
+tl.to('#card', { ...rect(R.card), duration: .66, ease: 'expo.inOut' }, 9.98)
+tl.to(['#table', '#go-wrap', '#hot'], { opacity: 0, duration: .25, ease: 'none' }, 9.98)
+tl.to('#cursor', { x: W * .7, y: H + 80, duration: .5, ease: 'power2.in' }, 10)
+tl.fromTo('#card > div', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .6, stagger: .1 }, 10.2)
+count('#n-r', 5, 10.3, .7, n => Math.round(n)); count('#n-f', 4210, 10.3, 1.2, n => `$${(n / 1000).toFixed(2)}B`)
+count('#n-1', 8.54, 10.45, 1.1, n => n.toFixed(2) + '%'); count('#n-3', 10.17, 10.52, 1.1, n => n.toFixed(2) + '%'); count('#n-5', 9.73, 10.59, 1.1, n => n.toFixed(2) + '%')
+tl.to('#card', { y: -H - 100, rotate: -4, duration: .5, ease: 'power3.in' }, 12.02)
+
+/* 12.4 - 17: change it where it lives, and the dashboard shows it on the next load */
+show('#s6', 12.3, 17.2)
+rise('#say1 .w', 12.42, .08)
+tl.fromTo(['#lib', '#p1'], { y: 760 }, { y: 0, duration: .85 }, 12.5); tl.fromTo(['#dash', '#p2'], { y: 760 }, { y: 0, duration: .85 }, 12.62)
+tl.set(['.pill u'], { scaleX: 0 }, 0).set('.pill span:last-child', { opacity: 0 }, 0)
+const P1 = mid(R.p1), P2 = mid(R.p2)
+tl.set('#cursor', { x: W * .8, y: H + 40 }, 12.9)
+cur(P1[0] + 40, P1[1] + 10, 13.2, .7); press(13.96)
+const flip = (p, at) => tl.to(p + ' u', { scaleX: 1, duration: .4, ease: 'expo.inOut' }, at).to(p + ' span:first-child', { opacity: 0, duration: .15 }, at + .12).to(p + ' span:last-child', { opacity: 1, duration: .15 }, at + .2)
+flip('#p1', 14)
+const RL = [R.dash[0] + 394, R.dash[1] + 65]
+cur(RL[0] + 4, RL[1] + 4, 14.3, .55); press(14.88)
+tl.to('#reload', { rotate: 360, transformOrigin: '50% 50%', duration: .6, ease: 'power2.inOut' }, 14.92)
+flip('#p2', 15.2)
+tl.fromTo(['#dash', '#p2'], { scale: 1 }, { scale: 1.025, duration: .16, ease: 'power2.out', immediateRender: false }, 15.24).to(['#dash', '#p2'], { scale: 1, duration: .5 }, 15.4)
+tl.to('#cursor', { x: W * .5, y: H + 80, duration: .6, ease: 'power2.in' }, 15.5)
+drop('#say1 .w', 14.86); rise('#say2 .w', 15.18, .08)
+
+/* 17 - 20: the status floods the screen */
+tl.set('#hot', { visibility: 'visible', opacity: 1, scale: 1 }, 16.6)
+tl.fromTo('#hot', { clipPath: inset(R.p2, 28) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: .5, ease: 'expo.inOut', immediateRender: false }, 16.62)
+show('#end', 17.05)
+rise('#end .big .w', 17.1, .1, 1)
+tl.fromTo('#end .mark', { opacity: 0, y: -30 }, { opacity: 1, y: 0 }, 17.55)
+tl.fromTo('#cta', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .7, ease: 'back.out(1.5)' }, 17.95)
+const CTA = mid(R.cta)
+tl.set('#cursor', { x: W * .78, y: H + 60 }, 18); cur(CTA[0] + 110, CTA[1] + 6, 18.2, .75); press(18.98)
+tl.to('#cta', { scale: .94, duration: .08 }, 18.98).to('#cta', { scale: 1, duration: .5, ease: 'back.out(3)' }, 19.06)
+tl.to({}, { duration: .01 }, 19.99)
+
+/* the same liquid gradient the portfolio uses, driven by the film's clock */
+const c = $('#bg'), gl = c.getContext('webgl', { preserveDrawingBuffer: true }), pr = gl.createProgram()
+for (const [k, s] of [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, `precision highp float;uniform float t;uniform vec3 c[5];
+void main(){vec2 p=(gl_FragCoord.xy/vec2(480.,270.)-.5)*vec2(1.78,1.)*1.5+8.4;
+for(float i=1.;i<5.;i++){p.x+=.52/i*sin(i*1.5*p.y+t*1.1+8.4*i);p.y+=.46/i*cos(i*1.3*p.x-t*.85+8.4);}
+float a=.5+.5*sin(p.x*1.5+p.y*.6),b=.5+.5*sin(p.y*1.7-p.x*.5+1.7),d=.5+.5*sin((p.x+p.y)*1.2+3.9);
+vec3 o=mix(c[0],c[1],smoothstep(.1,.9,a));o=mix(o,c[2],smoothstep(.35,1.,b)*.9);o=mix(o,c[3],smoothstep(.55,1.,d)*.85);o=mix(o,c[4],smoothstep(.72,1.,a*b+.18)*.9);gl_FragColor=vec4(o,1.);}`]]) {
+  const sh = gl.createShader(k); gl.shaderSource(sh, s); gl.compileShader(sh); gl.attachShader(pr, sh)
+}
+gl.linkProgram(pr); gl.useProgram(pr)
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+const pl = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0)
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
+gl.uniform3fv(gl.getUniformLocation(pr, 'c'), ['#FFB28A', '#FFD0B2', '#FFE7CC', '#FFC4BE', '#FFF8F1'].flatMap(rgb))
+const ut = gl.getUniformLocation(pr, 't')
+
+window.DURATION = 20
+window.seek = t => { tl.time(t); gl.uniform1f(ut, t); gl.drawArrays(gl.TRIANGLES, 0, 3) }
+seek(0)
+window.ready = document.fonts.load('600 40px Manrope').then(() => document.fonts.ready).then(() => true)
+// Open this file in a browser to preview it in real time.
+if (!location.hash.includes('render')) { const s = performance.now(); (function f() { seek(((performance.now() - s) / 1000) % DURATION); requestAnimationFrame(f) })() }
+</script></body></html>
