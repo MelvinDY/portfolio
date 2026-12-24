@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Peersuade, motion loop</title>
+<style>
+@font-face { font-family: Titan; src: url(titan-one-latin.woff2); } /* the game's display face, OFL */
+@font-face { font-family: Silk; src: url(silkscreen-latin.woff2); } /* Silkscreen, OFL */
+html, body { margin: 0; background: #120b33; }
+canvas { display: block; image-rendering: pixelated; }
+</style></head><body><canvas id="c"></canvas>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="voters.js"></script>
+<script>
+/* A silent ten second loop in pixels: a wall of tiles, each on its own small loop, that one objection takes over.
+   Drawn on a grid six times coarser than the film, with no smoothing and nothing between two pixels.
+   Add #square to the address for the panel cut.
+   The topics, candidates, turn length and objection rule are the game's own; clock times and votes are made up.
+   Everything is worked out from the time alone, so any frame can be asked for in any order. */
+const SQ = location.hash.includes('square'), PX = 6, D = 10
+const W = SQ ? 216 : 320, H = SQ ? 192 : 180
+const K = { p: '#7b61ff', pd: '#5a41d8', deep: '#2a1787', dd: '#1d0f63', pale: '#e7e0ff', y: '#ffd500', yd: '#d9a800', ink: '#1e1e24', p1: '#00e2ff', p1d: '#009bcc', p2: '#ff007b', p2d: '#cc0063', red: '#ff4c4c', rd: '#c92b2b', wall: '#120b33', w: '#ffffff' }
+const cv = document.querySelector('#c'); cv.width = W; cv.height = H; cv.style.width = W * PX + 'px'
+const g = cv.getContext('2d')
+const R = Math.round, mod = (a, n) => ((a % n) + n) % n, lerp = (a, b, e) => a + (b - a) * e, clamp = gsap.utils.clamp(0, 1), TAU = 2 * Math.PI
+const eases = {}, go = (t, at, d, e = 'expo.out') => (eases[e] ??= gsap.parseEase(e))(clamp((t - at) / d))
+const bump = (t, at, d) => Math.sin(clamp((t - at) / d) * Math.PI)
+const mix = (a, b, e) => gsap.utils.interpolate(a, b, clamp(e))
+
+/* ---- drawing, whole pixels only ---- */
+const box = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(R(x), R(y), R(w), R(h)) }
+const round = (x, y, w, h, r, c) => {
+  x = R(x); y = R(y); w = R(w); h = R(h); r = Math.min(r, w >> 1, h >> 1); g.fillStyle = c
+  for (let j = 0; j < r; j++) { const i = R(r - Math.sqrt(r * r - (r - j - .5) ** 2)); g.fillRect(x + i, y + j, w - 2 * i, 1); g.fillRect(x + i, y + h - 1 - j, w - 2 * i, 1) }
+  g.fillRect(x, y + r, w, h - 2 * r)
+}
+// a button with a dark lip under it, which goes when it is pressed
+const key = (x, y, w, h, r, c, lip, down = 0) => { round(x, y + 2, w, h, r, lip); round(x, y + down, w, h, r, c) }
+const spr = (rows, x, y, pal) => { x = R(x); y = R(y); rows.forEach((row, j) => { for (let i = 0; i < row.length; i++) { const c = pal[row[i]]; if (c) { g.fillStyle = c; g.fillRect(x + i, y + j, 1, 1) } } }) }
+const clip = (x, y, w, h, f) => { g.save(); g.beginPath(); g.rect(R(x), R(y), R(w), R(h)); g.clip(); f(); g.restore() }
+// type is drawn once, then every pixel is made fully on or fully off
+const memo = new Map()
+const type = (s, font, color, rot = 0) => {
+  const id = [s, font, color, rot].join('|'); if (memo.has(id)) return memo.get(id)
+  const size = parseInt(font), n = Math.ceil(size * (s.length + 2)), hh = rot ? n : size * 2, o = new OffscreenCanvas(n, hh), q = o.getContext('2d', { willReadFrequently: true })
+  q.font = font // set in black and coloured afterwards: browsers thicken light type, which fills in small letters
+  const rgb = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16))
+  if (rot) { q.translate(n / 2, hh / 2); q.rotate(rot); q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(s, 0, 0) } else { let x = 2; for (const ch of s) { q.fillText(ch, x, R(size * 1.4)); x += R(q.measureText(ch).width) } } // each letter starts on a whole pixel
+  const d = q.getImageData(0, 0, n, hh), a = d.data; let x0 = n, x1 = 0, y0 = hh, y1 = 0
+  for (let i = 3; i < a.length; i += 4) { const on = a[i] >= 122; a[i] = on ? 255 : 0; [a[i - 3], a[i - 2], a[i - 1]] = rgb; if (on) { const k = i >> 2, x = k % n, y = k / n | 0; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y) } }
+  q.putImageData(d, 0, 0)
+  const r = { o, x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1, base: R(size * 1.4) }
+  memo.set(id, r); return r
+}
+const put = (m, x, y) => g.drawImage(m.o, m.x, m.y, m.w, m.h, R(x), R(y), m.w, m.h)
+const SM = '8px Silk'
+const say = (s, x, y, c, center) => { const m = type(s, SM, c); put(m, center ? x - m.w / 2 : x, y + m.y - m.base + 5) } // y is the top of the capitals
+
+/* ---- layout ---- */
+const HIT = 4.35, FULL = HIT + .12, BACK = 6.05, YIELD = 9.05
+// the panel cut runs its outer tiles off the frame, because the site trims the sides to fit the window
+const T = SQ
+  ? { word: [0, 0, 90, 61], press: [93, 0, 63, 61], icons: [159, 0, 57, 61], faces: [0, 64, 73, 67], timer: [76, 64, 140, 67], topics: [0, 134, 93, 58], votes: [96, 134, 120, 58] }
+  : { icons: [3, 3, 66, 85], topics: [72, 3, 96, 85], press: [171, 3, 63, 85], word: [237, 3, 80, 85], timer: [3, 91, 116, 86], faces: [122, 91, 77, 86], votes: [202, 91, 115, 86] }
+const BG = { word: K.p, press: K.deep, icons: K.pale, faces: K.pale, timer: K.y, topics: K.deep, votes: K.p }
+const dots = (w, h, t, c) => { const s = R(t * 3.2) % 16; for (let y = -16 + s; y < h; y += 8) for (let x = 3; x < w; x += 8) box(x + (mod((y - s) / 8, 2) ? 4 : 0), y, 1, 1, c) }
+
+/* ---- the tiles: each draws from its own corner ---- */
+const draw = {
+  word(t, w, h) {
+    dots(w, h, t, '#8c75ff')
+    let n = 0
+    ;['Peer', 'suade'].forEach((s, l) => {
+      const f = SQ ? '23px Titan' : '20px Titan', ms = [...s].map(c => type(c, f, K.y)), sh = [...s].map(c => type(c, f, K.dd)), tw = ms.reduce((a, m) => a + m.w + 1, -1)
+      let x = R((w - tw) / 2 + (l ? -1 : 1) * (bump(t, 8.35, .36) * -6 + bump(t, 8.62, .36) * 5))
+      const by = R(h / 2 + (l ? 20 : -3))
+      ms.forEach((m, i) => { let y = 0; for (const at of [.5, 2.7, 6.7]) y -= 7 * bump(t, at + n * .055, .42); const Y = by + R(y) + m.y - m.base; put(sh[i], x + 1, Y + 2); put(m, x, Y); x += m.w + 1; n++ })
+    })
+  },
+  icons(t, w, h) {
+    const x0 = R((w - 47) / 2) - (SQ ? 2 : 0), y0 = R((h - 47) / 2)
+    ICONS.forEach((f, i) => { g.save(); g.translate(x0 + (i % 3) * 17, y0 + (i / 3 | 0) * 17); f(t); g.restore() })
+  },
+  press(t, w, h) {
+    const y = R((h - 61) / 2), down = bump(t, YIELD - .08, .24) > .3 ? 2 : 0
+    key(12, y + 4, 39, 12, 5, K.p, K.pd, down); say('YIELD', 31.5, y + 7 + down, K.w, true)
+    const rg = mod(t, 1.25) / 1.25, r = 8 + R(rg * 4)
+    if (rg < .75) { round(31 - r, y + 48 - r, 2 * r + 1, 2 * r + 1, r, K.yd); round(32 - r, y + 49 - r, 2 * r - 1, 2 * r - 1, r - 1, K.deep) }
+    round(23, y + 40, 17, 17, 8, K.y); spr(['..###..', '..###..', '..###..', '#.###.#', '#.....#', '.#####.', '...#...', '..###..'], 28, y + 44, { '#': K.ink })
+  },
+  timer(t, w, h) {
+    const x = R((w - 108) / 2) - (SQ ? 2 : 0), y = R((h - 57) / 2), p = turn(t), c = mix(K.p1, K.p2, R(p * 4) / 4)
+    round(x, y + 2, 108, 57, 7, K.yd); round(x, y, 108, 56, 7, K.ink)
+    let a = 4, b = 8, v = 48
+    for (const [at, n] of SEC.slice(1)) { const e = go(t, at, .45, 'power3.out'); a = lerp(a, n / 10 | 0, e); b = lerp(b, n % 10, e); v = lerp(v, n, e) }
+    const F = '22px Titan', dig = (s, x, y) => { const m = type(s, F, K.w); put(m, x + (15 - m.w) / 2, y + m.y - m.base) }
+    clip(x, y + 5, 70, 24, () => { const by = y + 25; dig('0', x + 7, by); dig(':', x + 19, by); [[a, 32, 6], [b, 49, 10]].forEach(([k, dx, n]) => { for (let i = 0; i < n; i++) if (Math.abs(i - k) < 1.2) dig(String(i), x + dx, by + (i - k) * 25) }) })
+    for (let i = 0; i < 5; i++) { const hh = 2 * R(2 + 8 * Math.abs(Math.sin(t * TAU * .7 + i * 1.7) * Math.sin(t * TAU * .3 + i * .9))); box(x + 74 + i * 5, y + 17 - hh / 2, 3, hh, c) }
+    box(x + 8, y + 33, 92, 4, '#3b3a48'); box(x + 8, y + 33, 92 * v / 60, 4, c)
+    ;[0, 1].forEach(i => { const on = (i ? p : 1 - p) > .5; round(x + 8 + i * 47, y + 41, 45, 11, 3, on ? (i ? K.p2 : K.p1) : '#34333f'); say('P' + (i + 1), x + 31 + i * 47, y + 44, on ? (i ? K.w : K.ink) : '#8d8b9e', true) })
+  },
+  faces(t, w, h) {
+    const cx = w / 2 + (SQ ? 2 : 0), cy = h / 2, p = turn(t), c1 = p > .5 ? K.p2 : K.p1, c2 = p > .5 ? K.p2d : K.p1d, ph = t * TAU * .2
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x + .5 - cx, dy = y + .5 - cy, r = Math.hypot(dx, dy), k = 1 + .12 * Math.cos(4 * Math.atan2(dy, dx) + ph), k2 = 1 + .12 * Math.cos(4 * Math.atan2(dy, dx) + ph - .5); if (r < 23 * k2) box(x, y, 1, 1, c2); else if (r < 30 * k) box(x, y, 1, 1, c1) }
+    HEADS.forEach((im, i) => {
+      const inn = i ? go(t, BACK + .42, .6, 'back.out(1.5)') - go(t, YIELD + .08, .3, 'back.in(1.4)') : 1 - go(t, BACK + .16, .3, 'back.in(1.4)') + go(t, YIELD + .34, .55, 'back.out(1.5)')
+      const x = R(cx - 30), y = R(cy - 30 + (1 - inn) * 76), cut = i ? 38 : 44
+      // the jaw drops a pixel, and the row above fills the gap
+      const jaw = Math.sin(t * TAU * 2.6) * Math.sin(t * TAU * .7) > .1 ? 1 : 0
+      g.drawImage(im, 0, 0, 60, cut, x, y, 60, cut); if (jaw) g.drawImage(im, 0, cut, 60, 1, x, y + cut, 60, 1); g.drawImage(im, 0, cut, 60, 60 - cut, x, y + cut + jaw, 60, 60 - cut)
+    })
+  },
+  topics(t, w, h) {
+    const s = TURNS.reduce((n, at) => n + go(t, at, .6, 'power3.inOut'), 0), cur = mod(R(s), 5)
+    const last = [...TURNS].reverse().find(at => t >= at) ?? TURNS[4] - D, next = TURNS.find(at => t < at) ?? TURNS[0] + D
+    const x = R((w - 77) / 2) + (SQ ? 2 : 0), y = R(h / 2) - 14
+    ASK.map((q, i) => { const p = mod(i - s + 1e-9, 5); return { q, i, p, out: p > 4 ? 5 - p : 0 } }).filter(c => c.out || c.p < 3).sort((a, b) => (a.out ? -1 : a.p) < (b.out ? -1 : b.p) ? 1 : -1).forEach(({ q, i, p, out }) => {
+      const cx = x - R(out * 104), cy = y + R(out * 8) - (out ? 0 : R(Math.min(p, 2.4) * 5)), in2 = out ? 0 : R(p * 4), front = out || p < .7
+      if (!out && p > 2.4) return
+      round(cx + in2, cy + 2, 77 - 2 * in2, 36, 5, K.dd); round(cx + in2, cy, 77 - 2 * in2, 36, 5, front ? K.w : p < 1.5 ? '#c9bdff' : '#8f7be6')
+      if (!front) return
+      q.forEach((l, k) => say(l, cx + 7, cy + 6 + k * 9, K.ink))
+      box(cx + 7, cy + 27, 4, 4, TONE[i]); box(cx + 14, cy + 28, 56, 2, '#e2dcf8'); box(cx + 14, cy + 28, 56 * (i === cur ? clamp((t - last - .3) / (next - last - .3)) : out ? 1 : 0), 2, TONE[i])
+    })
+  },
+  votes(t, w, h) {
+    dots(w, h, t, '#8c75ff')
+    const x0 = R((w - 108) / 2) - (SQ ? 2 : 0), y0 = R((h - 44) / 2) + 1, sum = [0, 0], [a, z, pick] = t < 5.2 ? POLL[0] : POLL[1]
+    VOTERS.forEach((v, i) => {
+      const at = a + ORDER[i] * .4, on = go(t, at, .4, 'back.out(2)') - go(t, z + i * .04, .28, 'back.in(1.7)'), k = pick[i], x = x0 + i * 22
+      const y = y0 - R(4 * bump(t, at - .06, .36)) - (Math.sin(t * TAU * .8 + i * 1.3) > .3 ? 1 : 0)
+      sum[k] += go(t, at, .45) - go(t, z + i * .04, .3)
+      round(x, y + 2, 20, 26, 3, K.pd); round(x, y, 20, 26, 3, on > .5 ? (k ? '#ff9ccb' : '#9af2ff') : K.w)
+      const shut = mod(t + i * .9, 2.5) < .13
+      spr(v.art.map((r, j) => shut && j === v.eyes ? r.replaceAll('w', 'K') : r), x + 2, y + 2, v.pal)
+      const th = R(9 * clamp(on)); if (th > 1) { round(x + 2, y + 24 - (th >> 1), 16, th, 3, k ? K.p2 : K.p1); if (th > 7) say(k ? 'P2' : 'P1', x + 10, y + 22, k ? K.w : K.ink, true) }
+    })
+    box(x0, y0 + 36, 108, 5, K.pd); const l = R(108 * clamp(sum[0] / 5)), r = R(108 * clamp(sum[1] / 5)); box(x0, y0 + 36, l, 5, K.p1); box(x0 + 108 - r, y0 + 36, r, 5, K.p2)
+  },
+}
+const turn = t => go(t, BACK + .3, .3, 'none') - go(t, YIELD + .1, .3, 'none')
+const SEC = [[0, 48], [1, 47], [2, 46], [3, 45], [4, 44], [BACK + .3, 57], [7.35, 56], [8.35, 55], [YIELD + .1, 48]]
+const ASK = [['IS CEREAL', 'SOUP?'], ['ARE HOT DOGS', 'SANDWICHES?'], ['IS KETCHUP', 'A SMOOTHIE?'], ['IS SLEEPING', 'A SPORT?'], ['IS WATER', 'WET?']]
+const TONE = [K.p, K.p2, K.yd, K.p1d, K.p], TURNS = [1.3, 3.1, 5.2, 7.1, 8.8]
+const POLL = [[.9, 3.9, [0, 1, 0, 0, 1]], [6.75, 9.15, [1, 1, 0, 1, 0]]], ORDER = [2, 0, 4, 1, 3]
+
+/* nine icons, 13 by 13 */
+const IP = { '#': K.deep, a: K.p, y: K.y, o: K.pale }
+const ICONS = [
+  t => { spr(['....#####....', '....#####....', '....#####....', '.#..#####..#.', '.#..#####..#.', '.#..#####..#.', '.#..#####..#.', '.##..###..##.', '..##.....##..', '...#######...', '......#......', '......#......', '...#######...'], 0, 0, IP); const n = 1 + R(2.5 + 2.5 * Math.sin(t * TAU * 1.2) * Math.sin(t * TAU * .5)); box(5, 7 - n, 3, n, K.y) },
+  t => { const x = mod(t, 2.5), up = R(4 * go(x, .5, .3, 'power2.out') * (1 - go(x, .95, .1, 'none'))); spr(['a#####a......', 'a#####a......', 'a###########.', 'a###########.', 'a#####a......', 'a#####a......'], 0, 4 - up, IP); spr(['#########', '#########'], 0, 11, IP); if (x > 1.05 && x < 1.25) { box(10, 9, 2, 1, K.p); box(11, 7, 1, 1, K.p); box(12, 11, 1, 1, K.p) } },
+  t => { spr(['.###########.', '#############', '#############', '#############', '#############', '#############', '#############', '#############', '.###########.', '...###.......', '...##........', '...#.........'], 0, 0, IP); [2, 5, 8].forEach((x, i) => box(x, 4 - R(2 * bump(mod(t, 1.25), .1 + i * .14, .42)), 2, 2, K.y)) },
+  t => { spr(['.....###.....', '......#......', '....#####....', '..#########..', '.###aaaaa###.', '.##aaaaaaa##.', '##aaaaaaaaa##', '##aaaaaaaaa##', '##aaaaaaaaa##', '.##aaaaaaa##.', '.###aaaaa###.', '..#########..', '....#####....'], 0, 0, IP); const k = mod(Math.floor(t * 1.6), 8), [dx, dy] = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]][k]; for (let i = 0; i < 4 - (dx && dy ? 1 : 0); i++) box(6 + dx * i, 7 + dy * i, 1, 1, K.w) },
+  t => { const x = mod(t + 1.1, 2.5); spr(['..#########..', '####yyyyy####', '#.##yyyyy##.#', '#.##yyyyy##.#', '##.#######.##', '.#.#######.#.', '....#####....', '.....###.....', '......#......', '......#......', '....#####....', '...#######...'], 0, 1 - R(4 * bump(x, .3, .45)), IP); if (x > .5 && x < 1.1) { box(0, 0 - 1, 1, 1, K.p); box(12, -1, 1, 1, K.p) } },
+  t => { const x = mod(t + .6, 2.5), d = x < 1.7 ? go(x, .5, .5, 'power2.in') : 1 - go(x, 1.7, .35, 'power2.out'); spr(['aaaaa', 'aaaoa', 'aoaoa', 'aaoaa', 'aaaaa', 'aaaaa'], 4, R(d * 7), IP); spr(['#############', '##ooooooooo##', '#############', '#############', '#############', '#############', '#############'], 0, 6, IP) },
+  t => { spr(['........##', '......####', '....######', '##########', '##########', '##########', '....######', '..#...####', '..##....##', '..##......'], 0, 1, IP); const k = Math.floor(mod(t, 1.25) / .3125); if (k > 0) spr(['a', 'a', 'a'], 11, 4, IP); if (k > 1) spr(['a', '.', '.', '.', '.', '.', 'a'], 11, 2, IP); if (k > 1) spr(['a', 'a', 'a', 'a', 'a'], 12, 3, IP) },
+  t => { const x = mod(t, 1.25), a = R(3 * bump(x, .1, .4)), b = R(3 * bump(x, .7, .4)); [[0, a, '#'], [7, b, 'a']].forEach(([dx, u, c]) => spr(['..##..', '.####.', '.####.', '..##..', '......', '.####.', '######', '######', '######'].map(r => r.replaceAll('#', c)), dx, 4 - u, IP)) },
+  t => { const x = mod(t + 1.8, 2.5); spr(['......#......', '#....###....#', '##...###...##', '###.#####.###', '#############', '#############', '#####yyy#####', '#####yyy#####', '#############', '.............', '#############', '#############'], 0, 1 - R(4 * bump(x, .2, .42)), IP) },
+]
+
+/* the red button sits over its tile, and grows until it is the whole frame */
+const [bx, by] = [T.press[0] + 3, T.press[1] + R((T.press[3] - 61) / 2) + 19], bw = 57, bh = 16
+const objection = t => {
+  const e = go(t, FULL, .42, 'expo.inOut') - go(t, BACK, .6, 'expo.inOut'), down = bump(t, HIT - .04, .2) > .3 ? 2 : 0
+  const w = R(lerp(bw, W + 2, e)), h = R(lerp(bh, H + 2, e)), cx = lerp(bx + bw / 2, W / 2, e), cy = lerp(by + bh / 2, H / 2, e), x = R(cx - w / 2), y = R(cy - h / 2)
+  key(x, y, w, h, e > .95 ? 0 : 7, K.red, K.rd, e ? 0 : down)
+  if (e < .04) return say('OBJECTION!', bx + bw / 2, by + 5 + down, K.w, true)
+  const b = go(t, FULL + .22, .5, 'back.out(1.5)') - go(t, BACK - .08, .4, 'power3.in')
+  clip(x, y, w, h, () => {
+    if (b > .02) {
+      // the burst turns in steps, with a dark edge
+      const rx = W * .58 * b, ry = H * (SQ ? .37 : .5) * b, spin = R((t - FULL) * 8) / 8 * .22, N = 16
+      const burst = (ox, oy, c) => { g.fillStyle = c; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const u = (i + .5 - cx - ox) / rx, v = (j + .5 - cy - oy) / ry, r = Math.hypot(u, v); if (r < 1 && r < .74 + .26 * Math.abs(2 * mod((Math.atan2(v, u) + spin) / TAU * N, 1) - 1)) g.fillRect(i, j, 1, 1) } }
+      burst(0, 4, K.rd); burst(0, 0, K.y)
+    }
+    const slam = 1 + .16 * bump(t, FULL + .3, .3), full = SQ ? 30 : 40, size = Math.max(9, R(lerp(9, full, e) * slam)), dark = t > FULL + .26 && t < BACK + .26
+    const rot = -R(e * 3) * .035, sh = type('Objection!', size + 'px Titan', dark ? K.w : K.rd, rot), m = type('Objection!', size + 'px Titan', dark ? K.ink : K.w, rot), o = Math.max(1, R(size / 16))
+    put(sh, cx - m.w / 2 + o, cy - m.h / 2 + o); put(m, cx - m.w / 2, cy - m.h / 2)
+  })
+}
+
+/* the candidates: the game's own drawings, averaged down to 60 pixels and held to twelve colours */
+const HEADS = []
+const pixelate = (im, n, L) => {
+  const o = new OffscreenCanvas(n, n), q = o.getContext('2d'); q.imageSmoothingQuality = 'high'; q.filter = 'contrast(1.15) saturate(1.3)'; q.drawImage(im, 0, 0, n, n)
+  const d = q.getImageData(0, 0, n, n), a = d.data, px = []
+  for (let i = 0; i < a.length; i += 4) if (a[i + 3] > 140) px.push([a[i], a[i + 1], a[i + 2]])
+  px.sort((p, q) => p[0] + p[1] + p[2] - q[0] - q[1] - q[2])
+  let m = Array.from({ length: L }, (_, i) => px[Math.floor((i + .5) * px.length / L)])
+  const near = p => { let b = 0, bd = 1e9; m.forEach((c, i) => { const e = (c[0] - p[0]) ** 2 + (c[1] - p[1]) ** 2 + (c[2] - p[2]) ** 2; if (e < bd) { bd = e; b = i } }); return b }
+  for (let k = 0; k < 14; k++) { const s = m.map(() => [0, 0, 0, 0]); px.forEach(p => { const c = s[near(p)]; c[0] += p[0]; c[1] += p[1]; c[2] += p[2]; c[3]++ }); m = m.map((c, i) => s[i][3] ? s[i].slice(0, 3).map(v => v / s[i][3]) : c) }
+  for (let i = 0; i < a.length; i += 4) { const on = a[i + 3] > 140; if (on) [a[i], a[i + 1], a[i + 2]] = m[near([a[i], a[i + 1], a[i + 2]])]; a[i + 3] = on ? 255 : 0 }
+  q.putImageData(d, 0, 0); return o
+}
+
+window.DURATION = D
+window.seek = t => {
+  g.imageSmoothingEnabled = false; g.setTransform(1, 0, 0, 1, 0, 0); box(0, 0, W, H, K.wall)
+  const k = t > FULL + .34 ? 3 * (1 - go(t, FULL + .34, .5, 'power2.out')) : 0, sx = R(k * Math.sin(t * 95)), sy = R(k * Math.cos(t * 81))
+  // the wall is shoved outwards as the button lands, and springs back when it lets go
+  const push = go(t, FULL + .06, .4, 'power3.in') - go(t, BACK + .12, .85, 'back.out(1.6)')
+  for (const id in T) {
+    const [x, y, w, h] = T[id], s = id === 'press' ? 0 : push * .16, X = x + R((x + w / 2 - bx - bw / 2) * s) + sx, Y = y + R((y + h / 2 - by - bh / 2) * s) + sy
+    const l = x > 0 ? 0 : 10, u = y > 0 ? 0 : 10, r = x + w < W ? 0 : 10, d = y + h < H ? 0 : 10
+    round(X - l, Y - u, w + l + r, h + u + d, 5, BG[id])
+    clip(X, Y, w, h, () => { g.translate(X, Y); draw[id](t, w, h) })
+  }
+  g.save(); g.translate(sx, sy); objection(t); g.restore()
+}
+const load = s => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = s })
+window.ready = Promise.all([load('P1.png'), load('P2.png'), document.fonts.load('20px Titan'), document.fonts.load('8px Silk')]).then(([a, b]) => { HEADS.push(pixelate(a, 60, 12), pixelate(b, 60, 12))
+  // too small to survive the averaging, so Player 1's pupils are put back by hand
+  const q = HEADS[0].getContext('2d'); for (const x of [28, 38]) { q.fillStyle = '#2f7fd6'; q.fillRect(x, 25, 2, 2); q.fillStyle = K.ink; q.fillRect(x + 1, 25, 1, 2) }
+  seek(0); return true })
+// Open this file in a browser to preview it in real time.
+if (!location.hash.includes('render')) ready.then(() => { const s = performance.now(); (function f() { seek(((performance.now() - s) / 1000) % D); requestAnimationFrame(f) })() })
+</script></body></html>

@@ -157,7 +157,7 @@ export const softwareProjects: IndexedProject[] = [
   {
     id: 'peersuade',
     title: 'Peersuade',
-    blurb: 'Live multiplayer debate game where players argue random prompts and an audience swings the vote in real time.',
+    blurb: 'Live two-player debate game where players argue random topics out loud and five AI voters pick the winner.',
     stack: ['React', 'TypeScript', 'WebSocket', 'Node.js', 'Tailwind'],
     href: 'https://politics-game.vercel.app/',
     linkLabel: 'Live demo',
