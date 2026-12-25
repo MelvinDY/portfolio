@@ -104,7 +104,7 @@ export default function HomePage() {
               </article>
               <article className="mod">
                 <span className="mod-k">[ /the_goal ]</span>
-                <p>A Data Analyst / Analytics Engineer seat in Sydney, from the raw extract to the slide that changes a decision. The engineering is how I got here. The data is where I am going.</p>
+                <p>To take a number from the raw extract to the slide that changes a decision. The engineering is how I got here. The data is why I stay.</p>
               </article>
             </div>
             {/* The rendered text is the real figure, not a zero placeholder.
