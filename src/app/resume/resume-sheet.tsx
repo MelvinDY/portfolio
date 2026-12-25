@@ -85,7 +85,7 @@ export const VARIANTS = {
 
 const Rule = ({ children }: { children: string }) => (
   <h2
-    className="mb-3 mt-7 border-b border-[#14120F]/25 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#14120F] print:mt-5"
+    className="mb-3 mt-7 border-b border-[#14120F]/25 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#14120F] print:mt-4"
     style={mono}
   >
     {children}
@@ -151,9 +151,11 @@ export default function ResumeSheet({ variant }: { variant: Variant }) {
         </header>
 
         <Rule>Experience</Rule>
+        {/* A job may run over the page, between points. Kept whole, the longest
+            one left a third of a page empty and pushed the PDF to three. */}
         {work.map(e => (
-          <section key={`${e.org}-${e.year}`} className="mb-5 break-inside-avoid">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+          <section key={`${e.org}-${e.year}`} className="mb-5 print:mb-3">
+            <div className="flex break-after-avoid flex-wrap items-baseline justify-between gap-x-4">
               <h3 className="text-[14.5px] font-semibold">
                 {ascii(`${e.role}, ${e.org}`)}
               </h3>
@@ -161,7 +163,7 @@ export default function ResumeSheet({ variant }: { variant: Variant }) {
             </div>
             <ul className="mt-2 flex flex-col gap-1.5">
               {e.points.map(p => (
-                <li key={p} className="relative pl-4 text-[12.5px] leading-relaxed text-[#3F3A34]">
+                <li key={p} className="relative break-inside-avoid pl-4 text-[12.5px] leading-relaxed text-[#3F3A34] print:leading-normal">
                   <span aria-hidden="true" className="absolute left-0 top-[8px] h-px w-2 bg-[#C13E00]" />
                   {ascii(p)}
                 </li>
