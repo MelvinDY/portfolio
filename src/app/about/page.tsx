@@ -1,5 +1,10 @@
 import type { Metadata } from "next"
-import AboutTE from "./about-te"
+import { Inter } from "next/font/google"
+import About from "./about"
+import "../components/hero/lab.css"
+
+/* The optical-size axis makes Inter read like a display face at large sizes. */
+const display = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-lab" })
 
 export const metadata: Metadata = {
   title: "About",
@@ -15,5 +20,9 @@ export const metadata: Metadata = {
 }
 
 export default function AboutPage() {
-  return <AboutTE />
+  return (
+    <div className={`lab ${display.variable}`}>
+      <About />
+    </div>
+  )
 }

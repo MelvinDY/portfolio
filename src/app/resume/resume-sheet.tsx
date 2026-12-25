@@ -65,7 +65,7 @@ export const VARIANTS = {
     role: 'Data Analyst and Analytics Engineer',
     pdf: '/Melvin-Yogiana-Data-Analyst.pdf',
     summary:
-      'Data analyst in Sydney working across the whole path from vendor feed to reported number: market data from LSEG and Bloomberg transformed on Azure pipelines, modelled in SQL and dbt, and reported in tools the people who asked the question can actually run themselves.',
+      'Pricing analyst at Blackwoods in Sydney, with experience across the whole path from vendor feed to reported number: market data from LSEG and Bloomberg transformed on Azure pipelines, modelled in SQL and dbt, and reported in tools the people who asked the question can actually run themselves.',
     projects: dataProjects.filter(p => p.featured),
     /* The chip groups are already split by discipline in about.ts, so leading
        with the relevant one is a reorder rather than a second list. */

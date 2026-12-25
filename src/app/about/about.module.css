@@ -1,0 +1,61 @@
+/* Quiet on purpose: one small size of type, one accent, and colour only inside the pictures. */
+.paper { --slate: #5b6672; --deep: #2b3742; position: relative; min-height: 100dvh; background: var(--paper); color: var(--slate); font-size: 15.5px; line-height: 1.5; letter-spacing: -.008em; font-weight: 450; }
+.paper b { font-weight: 500; color: var(--deep); }
+.top, .main { padding-left: 260px; }
+.top { position: absolute; inset: 0 0 auto; padding-top: 24px; z-index: 5; }
+.top span:first-child { position: absolute; left: 24px; }
+.top :global(.mv-dgn-dot) { color: var(--accent); }
+.rail { position: fixed; left: 24px; top: 236px; z-index: 5; display: grid; gap: 4px; justify-items: start; }
+.rail a { position: relative; transition: color .2s; }
+.rail a:hover { color: var(--deep); }
+.rail a[aria-current] { color: var(--accent); }
+.rail a[aria-current]::before { content: ''; position: absolute; left: -12px; top: 50%; width: 4px; height: 4px; margin-top: -2px; background: currentColor; }
+.phoneNav { display: none; }
+.main { padding-top: 236px; padding-right: 24px; padding-bottom: 120px; }
+
+.text { max-width: 450px; display: grid; gap: 13px; align-content: start; animation: lab-up .9s cubic-bezier(.16, 1, .3, 1) both; }
+.text h1 { color: var(--deep); font-weight: 500; }
+.text p, .text h1 { text-wrap: pretty; }
+.text a { color: var(--deep); text-decoration: underline; text-decoration-color: #b9c0c7; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s, color .2s; }
+.text a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.years { margin-top: 40px; display: grid; gap: 14px; }
+.years li { display: grid; grid-template-columns: 113px 1fr; }
+.years [data-now] { color: var(--accent); }
+.years div > * { display: block; }
+
+.plate { position: relative; overflow: hidden; display: grid; place-items: center; aspect-ratio: 9 / 8; border-radius: 6px; }
+.plate > * { position: relative; }
+.plate > :global(.lab-liquid) { position: absolute; }
+.plate video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo { width: 72%; height: auto; border: 7px solid #fff; border-radius: 14px; box-shadow: var(--lift); }
+.paper figcaption { margin-top: 9px; }
+.paper figcaption i { margin: 0 7px; font-style: normal; color: #a4acb4; }
+.paper figcaption span { display: block; }
+
+/* the story stays put while the pictures go past. On a short screen it scrolls to its last line first, then stays. */
+.about { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); }
+.about .text { position: sticky; top: min(236px, calc(100dvh - 880px)); align-self: start; }
+.wall { columns: 2; column-gap: 16px; max-width: 860px; }
+.wall figure { break-inside: avoid; margin-bottom: 34px; }
+.wall a { display: block; }
+.wall a b { transition: color .2s; }
+.wall a:hover b { color: var(--accent); }
+.wall :global(.mv-purin) { width: 100%; }
+.tall { aspect-ratio: 4 / 5; }
+/* cut-outs get a white edge, like stickers */
+.cat, .drawn { filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 10px 16px rgb(60 30 60 / .2)); }
+.cat { height: auto; width: 46%; max-width: 196px; }
+.drawn { width: 64%; height: auto; }
+
+@media (max-width: 1180px) { .wall { columns: 1; max-width: 460px; } }
+@media (max-width: 900px) {
+  .top, .rail { display: none; }
+  .phoneNav { display: block; }
+  .main { padding: 108px 24px 110px; }
+  .paper { font-size: 16.5px; }
+  .about { display: flex; flex-direction: column; gap: 56px; }
+  .about .text { position: static; max-width: 520px; }
+  .wall { width: 100%; max-width: 520px; }
+  .years li { grid-template-columns: 74px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .text { animation: none; } }

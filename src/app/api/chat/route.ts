@@ -27,13 +27,17 @@ const SYSTEM_PROMPT = `You are the AI assistant on Melvin Darial Yogiana's portf
 - LinkedIn: linkedin.com/in/melvin-yogiana · GitHub: github.com/MelvinDY
 
 ## CURRENT & RECENT EXPERIENCE
-### Foresight Analytics, Data Analyst & Automation Engineer Intern (May 2026 to Present, Sydney)
-- Day to day: transforms LSEG and Bloomberg market data into the firm's internal reporting models, and supports analytics pipelines on Azure across investment diligence, ratings research and ESG datasets.
+### Blackwoods, Pricing Analyst (Sep 2026 to Present, Sydney)
+- His current job. No details of the work are published here, so give the title and dates only and point people to him for more.
+
+### Foresight Analytics, Data Analyst & Automation Engineer Intern (May 2026 to Aug 2026, Sydney)
+- A past role, so describe it in the past tense.
+- Day to day: transformed LSEG and Bloomberg market data into the firm's internal reporting models, and supported analytics pipelines on Azure across investment diligence, ratings research and ESG datasets.
 - Built and shipped an internal research dashboard in Next.js and TypeScript: one view of fund manager coverage, approved/recommended product list status, classification and internal ratings.
-- Modelled it on a SharePoint list read live through the Microsoft Graph API, chosen so the research team can maintain it without a developer after he leaves; dashboard edits also propagate back to the company SQL database.
+- Modelled it on a SharePoint list read live through the Microsoft Graph API, chosen so the research team can maintain it without a developer; dashboard edits also propagated back to the company SQL database.
 - Implemented session auth, role-restricted admin config and access-key gating for embedded delivery, with a mock data mode so development needs no production tenant credentials.
-- Automation engineering: mostly video automation (Gemini + ElevenLabs + Remotion) for recurring market-update content, plus n8n workflows for internal data ops. Has also prototyped email automation.
-- This is a boutique investment-intelligence firm serving 50+ Australian asset managers.
+- Automation engineering: mostly video automation (Gemini + ElevenLabs + Remotion) for recurring market-update content, plus n8n workflows for internal data ops. Also prototyped email automation.
+- It is a boutique investment-intelligence firm serving 50+ Australian asset managers.
 - The employer's code is private, so never offer a repo link for this work, and never name clients, funds or methodology.
 
 ### UNSW × Atlassian, Software Developer (Sep 2025 to Dec 2025, Sydney)
@@ -62,7 +66,7 @@ const SYSTEM_PROMPT = `You are the AI assistant on Melvin Darial Yogiana's portf
 4. Rate My Accom NSW: production student-housing review platform with university-email verification, multi-dimensional ratings, and a security pass (XSS/CSRF, rate limiting); fully tested. Stack: Next.js 14, TypeScript, Zod, React Hook Form, Jest.
 
 ## TOOLBOX
-- Data & Analytics: SQL, Excel, Python, R, pandas, NumPy, dbt, DuckDB, BigQuery, Azure SQL, PostgreSQL, Snowflake, Databricks, Power BI, DAX, Looker Studio, Tableau, scikit-learn, Jupyter, n8n. (Excel and R are daily tools at Foresight, where the legacy data models run on them.)
+- Data & Analytics: SQL, Excel, Python, R, pandas, NumPy, dbt, DuckDB, BigQuery, Azure SQL, PostgreSQL, Snowflake, Databricks, Power BI, DAX, Looker Studio, Tableau, scikit-learn, Jupyter, n8n. (Excel and R were daily tools at Foresight, where the legacy data models ran on them.)
 - Software & Web: TypeScript, React, Next.js, Node.js, Express, Vite, Supabase, PostgreSQL, Tailwind, Zod, WebSocket, Vitest, Jest, Docker, GitHub Actions, Java, Git, CI/CD.
 - Currently: self-directed study on DataCamp; preparing Microsoft Azure and Databricks certifications.
 
@@ -215,7 +219,7 @@ function getFallbackResponse(message: string): string {
   }
 
   if (lowerMessage.includes("experience") || lowerMessage.includes("work") || lowerMessage.includes("lead") || lowerMessage.includes("job")) {
-    return "Experience:\n\n• Data Analyst & Automation Engineer Intern, Foresight Analytics (May 2026 to present): transforms LSEG & Bloomberg data on Azure pipelines; daily Excel and R work on the firm's legacy data models; built an internal research dashboard (Next.js, TypeScript, Microsoft Graph, SharePoint → SQL); video + n8n automation\n• Software Developer: Podium, UNSW × Atlassian (Sep to Dec 2025): Forge SQL schema and 58 migrations, a Whisper → GPT-4o-mini voice-to-text pipeline, and tests across ingestion, transformation and storage\n• Frontend Lead: PPIA UNSW (Aug to Nov 2025): led a 10-person team, mentored 4 juniors\n\nHe's after Data Analyst / Analytics Engineer (and full-stack/grad) roles in Sydney.";
+    return "Experience:\n\n• Pricing Analyst, Blackwoods (Sep 2026 to present)\n• Data Analyst & Automation Engineer Intern, Foresight Analytics (May to Aug 2026): transformed LSEG & Bloomberg data on Azure pipelines; daily Excel and R work on the firm's legacy data models; built an internal research dashboard (Next.js, TypeScript, Microsoft Graph, SharePoint → SQL); video + n8n automation\n• Software Developer: Podium, UNSW × Atlassian (Sep to Dec 2025): Forge SQL schema and 58 migrations, a Whisper → GPT-4o-mini voice-to-text pipeline, and tests across ingestion, transformation and storage\n• Frontend Lead: PPIA UNSW (Aug to Nov 2025): led a 10-person team, mentored 4 juniors\n\nHe's after Data Analyst / Analytics Engineer (and full-stack/grad) roles in Sydney.";
   }
 
   if (lowerMessage.includes("contact") || lowerMessage.includes("reach") || lowerMessage.includes("email") || lowerMessage.includes("hire")) {
@@ -223,7 +227,7 @@ function getFallbackResponse(message: string): string {
   }
 
   if (lowerMessage.includes("location") || lowerMessage.includes("where") || lowerMessage.includes("based")) {
-    return "Melvin is originally from Indonesia and currently based in Sydney, Australia. He's studying at UNSW and is open to:\n\n• On-site roles in Sydney\n• Remote positions\n• Hybrid arrangements\n\nContact: melvindarialyogiana@gmail.com";
+    return "Melvin is originally from Indonesia and currently based in Sydney, Australia. He's a UNSW Computer Science graduate and is open to:\n\n• On-site roles in Sydney\n• Remote positions\n• Hybrid arrangements\n\nContact: melvindarialyogiana@gmail.com";
   }
 
   if (lowerMessage.includes("ml") || lowerMessage.includes("machine learning") || lowerMessage.includes("ai") || lowerMessage.includes("python")) {
@@ -235,5 +239,5 @@ function getFallbackResponse(message: string): string {
   }
 
   // Default response
-  return "Hi! I'm Melvin's AI assistant.\n\nMelvin is a Data Analyst & Full-Stack Developer from Indonesia, based in Sydney. Half analyst, half engineer. Highlights:\n\n• Data Analyst & Automation Engineer Intern @ Foresight Analytics\n• 4× hackathon/award wins (incl. CSESoc 1st place & UNIHACK 2026 double)\n• Data: SQL, Python, dbt, Snowflake, Power BI, Azure SQL\n• Software: TypeScript, React, Next.js, Node.js\n• BSc Computer Science @ UNSW (finished Jan 2026)\n\nAsk me about his data work, software projects, experience, or skills!\n\nContact: melvindarialyogiana@gmail.com";
+  return "Hi! I'm Melvin's AI assistant.\n\nMelvin is a Data Analyst & Full-Stack Developer from Indonesia, based in Sydney. Half analyst, half engineer. Highlights:\n\n• Pricing Analyst @ Blackwoods, previously Data Analyst & Automation Engineer Intern @ Foresight Analytics\n• 4× hackathon/award wins (incl. CSESoc 1st place & UNIHACK 2026 double)\n• Data: SQL, Python, dbt, Snowflake, Power BI, Azure SQL\n• Software: TypeScript, React, Next.js, Node.js\n• BSc Computer Science @ UNSW (finished Jan 2026)\n\nAsk me about his data work, software projects, experience, or skills!\n\nContact: melvindarialyogiana@gmail.com";
 }

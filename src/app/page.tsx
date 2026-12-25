@@ -96,7 +96,7 @@ export default function HomePage() {
             <div className="mods" data-rise-group>
               <article className="mod">
                 <span className="mod-k">[ /data ]</span>
-                <p>Every weekday I turn LSEG and Bloomberg market data into models a firm reports on, with the pipelines running on Azure. SQL, Python, dbt. I care about the boring parts: clean joins, sane definitions, and a number you can actually defend in a meeting.</p>
+                <p>I am a pricing analyst at Blackwoods. Before that I turned LSEG and Bloomberg market data into models a firm reported on, with the pipelines running on Azure. SQL, Python, dbt. I care about the boring parts: clean joins, sane definitions, and a number you can actually defend in a meeting.</p>
               </article>
               <article className="mod">
                 <span className="mod-k">[ /software ]</span>
