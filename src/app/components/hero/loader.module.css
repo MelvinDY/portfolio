@@ -1,0 +1,17 @@
+/* Shown only while <html data-load> is set. hero-boot.ts sets it, plays the exit, then removes it. */
+.loader { position: fixed; inset: 0; z-index: 70; display: none; overflow: hidden; font-family: var(--sf); }
+:global(html[data-load]) .loader { display: block; }
+
+/* The hero's own colour, full screen, which closes down to the panel */
+.pour { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(135deg, #3F5EF5, #86A4FF 55%, #C9DAFF); }
+.pour i { position: absolute; width: 90vmax; height: 90vmax; border-radius: 50%; will-change: transform; animation: drift 5s ease-in-out infinite alternate; }
+.pour i:nth-child(1) { left: -30vmax; top: -40vmax; background: radial-gradient(closest-side, #2F4BEA, transparent); }
+.pour i:nth-child(2) { right: -30vmax; top: -30vmax; background: radial-gradient(closest-side, #9ADFF5, transparent); animation-duration: 6.5s; --x: -22vmax; --y: 16vmax; }
+.pour i:nth-child(3) { left: -10vmax; bottom: -55vmax; background: radial-gradient(closest-side, #F0F6FF, transparent); animation-duration: 5.6s; --x: 26vmax; --y: -12vmax; }
+.pour i:nth-child(4) { right: -20vmax; bottom: -45vmax; background: radial-gradient(closest-side, #5B7BFF, transparent); animation-duration: 7s; --x: -18vmax; --y: -20vmax; }
+@keyframes drift { to { transform: translate(var(--x, 24vmax), var(--y, 20vmax)) scale(1.15); } }
+.word {
+  position: absolute; inset: 0; display: grid; place-items: center; color: #fff;
+  font-size: clamp(34px, 5.4vw, 84px); font-weight: 600; letter-spacing: -.04em; animation: rise .8s cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes rise { from { opacity: 0; translate: 0 18px; } }

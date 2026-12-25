@@ -26,6 +26,8 @@
 .shot img { object-fit: cover; object-position: top; border-radius: 15px; }
 .shot[data-phone] img { border-radius: 31px; }
 .about p { min-height: 2.8em; max-width: 24em; margin-bottom: 20px; font-size: 18px; line-height: 1.4; letter-spacing: -.012em; color: var(--mid); }
+:global(html[data-load="wait"]) .copy { animation-play-state: paused; }
+:global(html[data-load="go"]) .copy { animation-delay: .45s; }
 @media (max-width: 1000px) {
   .hero { grid-template-columns: 1fr; padding: 64px 10px 64px; }
   .copy { padding: 16px 14px; gap: 22px; }

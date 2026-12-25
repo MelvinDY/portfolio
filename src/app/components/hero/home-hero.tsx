@@ -9,7 +9,7 @@ const display = Inter({ subsets: ['latin'], axes: ['opsz'], variable: '--font-la
 export default function HomeHero() {
   return (
     <div className={`lab ${display.variable}`}>
-      <SwitcherHero />
+      <SwitcherHero loader />
     </div>
   )
 }
