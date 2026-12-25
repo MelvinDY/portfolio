@@ -3,11 +3,11 @@
 <style>*{margin:0}html,body{background:#ddd}canvas{display:block}</style></head><body>
 <canvas id="c"></canvas>
 <script>
-/* A silent loop: the logo, a wall of UNSW, the logo again. It opens and closes on the same frame, so there is no seam.
+/* A silent loop: the logo, the logo in six materials, a wall of UNSW, the logo again. It opens and closes on the same frame, so there is no seam.
    The rows drift slowly on purpose. A fine pattern moving fast strobes, and large areas must not flash more than three times a second (WCAG 2.3.1). */
 const SQ = location.hash.includes('square'), W = SQ ? 1296 : 1920, H = SQ ? 1152 : 1080, CX = W / 2, CY = H / 2
 const cv = document.getElementById('c'), g = cv.getContext('2d'); cv.width = W; cv.height = H
-const I = {}, load = n => new Promise((ok, no) => { const i = I[n] = new Image(); i.onload = ok; i.onerror = no; i.src = n + '.png' })
+const I = {}, load = n => new Promise((ok, no) => { const i = I[n] = new Image(); i.onload = ok; i.onerror = no; i.src = n.includes('.') ? n : n + '.png' })
 const put = (i, x, y, w) => { const h = w * i.height / i.width; g.drawImage(i, x - w / 2, y - h / 2, w, h) }
 function lockup(s) {
   g.save(); g.translate(CX, CY); g.scale(s, s)
@@ -16,16 +16,22 @@ function lockup(s) {
 function wall(f) { // neighbouring rows slide opposite ways
   for (let r = -4; r <= 4; r++) for (let c = -3; c <= 3; c++) put(I.word, CX + c * 530 + (r % 2 ? 1 : -1) * (f * .9 - 30), CY + r * 150, 480)
 }
-const F = 60, OPEN = 40, WALL = 84, HOLD = 76, TOTAL = OPEN + WALL + HOLD
+const MADE = ['print', 'bricks', 'sticker', 'chalk', 'enamel', 'balloon'].map(n => `variants/${n}.webp`) // see variants.mjs
+const F = 60, OPEN = 40, EACH = 12, RUN = EACH * MADE.length, WALL = 84, HOLD = 76, TOTAL = OPEN + RUN + WALL + HOLD
+function made(f) { // same place, same size: only the material changes, and the whole run leans in a little
+  const s = 1 + .05 * f / RUN
+  g.drawImage(I[MADE[f / EACH | 0]], CX - 648 * s, CY - 576 * s, 1296 * s, 1152 * s)
+}
 window.DURATION = TOTAL / F
 window.seek = t => {
   const f = Math.min(Math.round(t * F), TOTAL - 1)
   g.fillStyle = '#ffdc00'; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = 'high'
-  if (f < OPEN) lockup(1 - .06 * Math.max(0, (f - OPEN + 12) / 12) ** 2) // a breath in before it goes
-  else if (f < OPEN + WALL) wall(f - OPEN)
-  else lockup(1 + .16 * (1 - Math.min(1, (f - OPEN - WALL) / 26)) ** 4)
+  if (f < OPEN) lockup(1)
+  else if (f < OPEN + RUN) made(f - OPEN)
+  else if (f < OPEN + RUN + WALL) wall(f - OPEN - RUN)
+  else lockup(1 + .16 * (1 - Math.min(1, (f - OPEN - RUN - WALL) / 26)) ** 4)
 }
-window.ready = Promise.all(['word', 'sydney', 'crest'].map(load)).then(() => {
+window.ready = Promise.all(['word', 'sydney', 'crest', ...MADE].map(load)).then(() => {
   if (location.hash.includes('render')) return true // the renderer waits for a truthy answer
   const go = now => { seek(now / 1000 % DURATION); requestAnimationFrame(go) }; requestAnimationFrame(go)
 })
