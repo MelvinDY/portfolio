@@ -20,7 +20,7 @@ const STORAGE_KEY = 'utm_banner_dismissed_v1'
 const VARIANTS: Record<string, { label: string; message: string; cta?: { text: string; href: string } }> = {
   linkedin: {
     label: 'linkedin',
-    message: "Came from LinkedIn? Good. This site is built to show exactly what I’d bring to a data or analytics engineering role.",
+    message: "Came from LinkedIn? Good. This is the work behind the profile, data projects first.",
     cta: { text: 'Jump to Data Projects ↗', href: '/projects/data' },
   },
   github: {

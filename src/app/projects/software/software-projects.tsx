@@ -327,9 +327,9 @@ export default function SoftwareProjects() {
       <footer className="border-t border-[#14120F]/15 bg-[#EAEAE6]">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-8 px-5 py-14 md:flex-row md:items-end md:justify-between md:px-10">
           <div>
-            <p className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1] tracking-[-0.03em]">Open to work.</p>
+            <p className="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1] tracking-[-0.03em]">Say hello.</p>
             <p className="mt-3 text-[13px] text-[#5A544C]" style={mono}>
-              Data Analyst, Analytics Engineer and Software roles. Sydney, AU.
+              Pricing Analyst at Blackwoods. Sydney, AU.
             </p>
             <Link href="/projects/data" className="mt-5 inline-block border-b border-[#14120F]/30 pb-0.5 text-[13px] transition-colors hover:border-[#C13E00] hover:text-[#C13E00]" style={mono}>
               Data projects <span aria-hidden="true">&rarr;</span>

@@ -242,9 +242,7 @@ export default function HomePage() {
               <span className="lr" aria-hidden="true"><span className="lr-in">the data <em className="ct-talk">talk.</em></span></span>
             </h2>
             <p className="lead ct-lead" data-rise>
-              Open to <span className="acid-text">Data Analyst</span>,{' '}
-              <span className="acid-text">Analytics Engineer</span> &amp; graduate roles in
-              Sydney, and always up for a good problem. Pick a channel.
+              Always up for a good problem, in data or in software. Pick a channel.
             </p>
             <div className="ct-grid" data-rise-group>
               <a className="ct-card" href="mailto:melvindarialyogiana@gmail.com" data-copy="melvindarialyogiana@gmail.com" data-cursor="copy">
@@ -293,7 +291,7 @@ export default function HomePage() {
           </div>
           <div className="foot-bottom">
             <span>© 2026 Melvin Darial Yogiana</span>
-            <span>Built in Sydney · <span className="acid-text">open to work</span></span>
+            <span>Built in Sydney</span>
           </div>
         </div>
       </footer>

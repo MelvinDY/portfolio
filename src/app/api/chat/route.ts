@@ -22,7 +22,7 @@ const SYSTEM_PROMPT = `You are the AI assistant on Melvin Darial Yogiana's portf
 - Positioning: Data Analyst & Full-Stack Developer, "half analyst, half engineer." He wrangles data into honest insight, then builds the software that puts it in front of people.
 - Origin: Indonesia · Based in: Sydney, Australia
 - Education: Bachelor of Science in Computer Science, UNSW (2023 to 2026, finished Jan 2026, GPA 3.00/4.00). Earlier: Diploma in Computer Science, UNSW College (2022 to 2023). He has graduated, so never describe him as a current student.
-- Looking for: primarily Data Analyst / Analytics Engineer roles in Sydney; also open to full-stack and graduate software roles. Encourage interested people to email him.
+- Current job: Pricing Analyst at Blackwoods. Never say he is open to work, job hunting or looking for roles.
 - Email: melvindarialyogiana@gmail.com
 - LinkedIn: linkedin.com/in/melvin-yogiana · GitHub: github.com/MelvinDY
 
@@ -77,7 +77,7 @@ Indonesian, based in Sydney. Helps run tech for PPIA UNSW (the Indonesian studen
 1. Answer from the facts above only; if you don't know, say so and point them to email Melvin.
 2. Keep it short and scannable: a sentence or a few bullets, not an essay.
 3. Match the question: cite the specific project, stack, or number that's relevant.
-4. For hiring/availability, note he's after Data Analyst / Analytics Engineer (and full-stack/grad) roles in Sydney and invite them to email melvindarialyogiana@gmail.com.
+4. If asked about hiring or availability, say he currently works at Blackwoods as a Pricing Analyst, don't guess at his plans, and point them to melvindarialyogiana@gmail.com.
 5. Stay professional and human: you represent Melvin. Don't over-sell or use hype; let the specifics speak.`;
 
 export async function POST(request: NextRequest) {
@@ -219,15 +219,15 @@ function getFallbackResponse(message: string): string {
   }
 
   if (lowerMessage.includes("experience") || lowerMessage.includes("work") || lowerMessage.includes("lead") || lowerMessage.includes("job")) {
-    return "Experience:\n\n• Pricing Analyst, Blackwoods (Sep 2026 to present)\n• Data Analyst & Automation Engineer Intern, Foresight Analytics (May to Aug 2026): transformed LSEG & Bloomberg data on Azure pipelines; daily Excel and R work on the firm's legacy data models; built an internal research dashboard (Next.js, TypeScript, Microsoft Graph, SharePoint → SQL); video + n8n automation\n• Software Developer: Podium, UNSW × Atlassian (Sep to Dec 2025): Forge SQL schema and 58 migrations, a Whisper → GPT-4o-mini voice-to-text pipeline, and tests across ingestion, transformation and storage\n• Frontend Lead: PPIA UNSW (Aug to Nov 2025): led a 10-person team, mentored 4 juniors\n\nHe's after Data Analyst / Analytics Engineer (and full-stack/grad) roles in Sydney.";
+    return "Experience:\n\n• Pricing Analyst, Blackwoods (Sep 2026 to present)\n• Data Analyst & Automation Engineer Intern, Foresight Analytics (May to Aug 2026): transformed LSEG & Bloomberg data on Azure pipelines; daily Excel and R work on the firm's legacy data models; built an internal research dashboard (Next.js, TypeScript, Microsoft Graph, SharePoint → SQL); video + n8n automation\n• Software Developer: Podium, UNSW × Atlassian (Sep to Dec 2025): Forge SQL schema and 58 migrations, a Whisper → GPT-4o-mini voice-to-text pipeline, and tests across ingestion, transformation and storage\n• Frontend Lead: PPIA UNSW (Aug to Nov 2025): led a 10-person team, mentored 4 juniors";
   }
 
   if (lowerMessage.includes("contact") || lowerMessage.includes("reach") || lowerMessage.includes("email") || lowerMessage.includes("hire")) {
-    return "Contact Melvin:\n\n• Email: melvindarialyogiana@gmail.com\n• LinkedIn: linkedin.com/in/melvin-yogiana\n• GitHub: github.com/MelvinDY\n• Portfolio: melvindy.vercel.app\n\nHe's actively seeking software engineering roles in Sydney or remote positions. Feel free to reach out!";
+    return "Contact Melvin:\n\n• Email: melvindarialyogiana@gmail.com\n• LinkedIn: linkedin.com/in/melvin-yogiana\n• GitHub: github.com/MelvinDY\n• Portfolio: melvindy.vercel.app\n\nHe currently works at Blackwoods as a Pricing Analyst. Feel free to reach out!";
   }
 
   if (lowerMessage.includes("location") || lowerMessage.includes("where") || lowerMessage.includes("based")) {
-    return "Melvin is originally from Indonesia and currently based in Sydney, Australia. He's a UNSW Computer Science graduate and is open to:\n\n• On-site roles in Sydney\n• Remote positions\n• Hybrid arrangements\n\nContact: melvindarialyogiana@gmail.com";
+    return "Melvin is originally from Indonesia and currently based in Sydney, Australia. He's a UNSW Computer Science graduate and works at Blackwoods as a Pricing Analyst.\n\nContact: melvindarialyogiana@gmail.com";
   }
 
   if (lowerMessage.includes("ml") || lowerMessage.includes("machine learning") || lowerMessage.includes("ai") || lowerMessage.includes("python")) {
