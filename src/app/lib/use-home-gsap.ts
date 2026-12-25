@@ -3,7 +3,6 @@
 import { useEffect, useLayoutEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { fillToken } from './theme-tokens'
 
 const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect
@@ -15,12 +14,10 @@ const useIsomorphicLayoutEffect =
  *  - data-rise        — element rises in once when scrolled into view
  *  - data-rise-group  — direct children rise in with a stagger
  *  - data-lines       — .lr-in line wrappers reveal through clip masks
- *  - data-ink         — .iw word spans ink up, scrubbed to scroll position
  */
 export function useHomeGsap() {
   useIsomorphicLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('[data-ink]').forEach((p) => p.classList.add('ink-done'))
       document.querySelector('.hz')?.classList.add('hz-static')
       return
     }
@@ -61,14 +58,6 @@ export function useHomeGsap() {
       gsap.utils.toArray<HTMLElement>('[data-lines]').forEach((el) => {
         const lines = Array.from(el.querySelectorAll<HTMLElement>('.lr-in'))
         ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: reveal(lines, 'gs-prep-line') })
-      })
-
-      gsap.utils.toArray<HTMLElement>('[data-ink]').forEach((p) => {
-        gsap.to(p.querySelectorAll<HTMLElement>('.iw'), {
-          color: (i, t) => fillToken((t as HTMLElement).dataset.fill),
-          stagger: 0.2, ease: 'none',
-          scrollTrigger: { trigger: p, start: 'top 75%', end: 'top 25%', scrub: true },
-        })
       })
 
       // work shelf — pinned horizontal scrub; the run ends with the last

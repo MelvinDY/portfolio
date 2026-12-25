@@ -6,37 +6,9 @@ import { useHomeGsap } from './lib/use-home-gsap'
 import { useSmoothScroll } from './lib/use-smooth-scroll'
 import LightHeader from './components/light-header'
 import HomeHero from './components/hero/home-hero'
+import HomeAbout from './components/home-about'
 import HomeTelemetry from './components/home-telemetry'
 import ScrollProgress from './components/scroll-progress'
-
-type InkWord = { t: string; acid?: boolean }
-
-const ABOUT_INK: InkWord[] = [
-  { t: 'I’m' }, { t: 'a' }, { t: 'Computer' }, { t: 'Science' }, { t: 'graduate' },
-  { t: 'from' }, { t: 'UNSW' }, { t: 'who' }, { t: 'got' }, { t: 'hooked' }, { t: 'on' },
-  { t: 'the' }, { t: 'moment' }, { t: 'a' }, { t: 'chart' }, { t: 'makes' }, { t: 'a' },
-  { t: 'room' }, { t: 'go' }, { t: '“oh”,', acid: true }, { t: 'so' },
-  { t: 'I' }, { t: 'wrangle' }, { t: 'data' }, { t: 'into' },
-  { t: 'honest', acid: true }, { t: 'insight,', acid: true }, { t: 'and' },
-  { t: 'build' }, { t: 'the' }, { t: 'software' }, { t: 'that' }, { t: 'puts' },
-  { t: 'it' }, { t: 'in' }, { t: 'front' }, { t: 'of' }, { t: 'people.' },
-]
-
-const Ink = ({ words }: { words: InkWord[] }) => (
-  <p className="ink" data-ink>
-    {words.map((w, i) => (
-      <span
-        key={i}
-        className={`iw${w.acid ? ' iw-acid' : ''}`}
-        /* A marker, not a colour: useHomeGsap resolves it against the live
-           theme when the scrub runs, so a hex cannot be baked in here. */
-        data-fill={w.acid ? 'acid' : undefined}
-      >
-        {w.t}{' '}
-      </span>
-    ))}
-  </p>
-)
 
 /* Section marks carried a number, a name and a slash comment. The numbers
    asserted a sequence that does not exist, since nobody reads a portfolio in
@@ -70,74 +42,7 @@ export default function HomePage() {
         <HomeHero />
 
         {/* 01 — ABOUT */}
-        <section id="about" className="sec">
-          <div className="wrap">
-            <SecHead name="about" />
-            <div className="ab2-grid">
-              {/* The third line used to be "Fully curious.", which said nothing
-                  about direction. Both halves are still true and both stay; the
-                  line that follows them now says which one is the destination.
-                  Every visible span here is aria-hidden for the clip reveal, so
-                  the aria-label is the only copy a screen reader gets and has to
-                  move with them. */}
-              <h2 className="ab2-head" data-lines aria-label="Half analyst. Half engineer. Pointed at data.">
-                <span className="lr" aria-hidden="true"><span className="lr-in">Half analyst.</span></span>
-                <span className="lr" aria-hidden="true"><span className="lr-in">Half engineer.</span></span>
-                <span className="lr" aria-hidden="true"><span className="lr-in ab2-it">Pointed at data.</span></span>
-              </h2>
-              <Ink words={ABOUT_INK} />
-            </div>
-            {/* The commercial analytics work used to live four paragraphs deep
-                on /about, which meant the only paid data experience on the site
-                was invisible on the page most readers stop at. It leads /data
-                now. Scope stays inside what /about already publishes: vendor
-                names and the cloud, no client, fund, methodology or internal
-                product. */}
-            <div className="mods" data-rise-group>
-              <article className="mod">
-                <span className="mod-k">[ /data ]</span>
-                <p>I am a pricing analyst at Blackwoods. Before that I turned LSEG and Bloomberg market data into models a firm reported on, with the pipelines running on Azure. SQL, Python, dbt. I care about the boring parts: clean joins, sane definitions, and a number you can actually defend in a meeting.</p>
-              </article>
-              <article className="mod">
-                <span className="mod-k">[ /software ]</span>
-                <p>TypeScript, React, Next.js, Node and Postgres. This is the half that lets me build the pipeline and then build the thing people read it in, instead of handing over an extract and hoping. Five hackathons taught me to ship.</p>
-              </article>
-              <article className="mod">
-                <span className="mod-k">[ /the_goal ]</span>
-                <p>To take a number from the raw extract to the slide that changes a decision. The engineering is how I got here. The data is why I stay.</p>
-              </article>
-            </div>
-            {/* The rendered text is the real figure, not a zero placeholder.
-                use-te-effects derives the count-up target from data-count and
-                overwrites textContent on enter, so it never reads what ships
-                here. That means the animation is unchanged, and every state
-                before it fires — no JS, pre-hydration, print, a screenshot, a
-                scraper — now prints the number instead of four zeros.
-
-                Rows analysed is the figure this page can actually defend:
-                40,000 trending videos, 12,500 invoices, 1,147 subscriptions
-                and 128 matched pairs, all of them published on the case study
-                pages. The number it replaced could not be pointed at. */}
-            <div className="rdout" data-rise>
-              <div className="rd">
-                <span className="rd-v"><span data-count="8" data-suf="+">8+</span></span>
-                <span className="rd-l mono">Projects shipped</span>
-              </div>
-              <div className="rd">
-                <span className="rd-v"><span data-count="4" data-suf="×">4×</span></span>
-                <span className="rd-l mono">Hackathon awards</span>
-              </div>
-              <div className="rd">
-                <span className="rd-v"><span data-count="50" data-suf="k+">50k+</span></span>
-                <span className="rd-l mono">Rows analysed</span>
-              </div>
-              <div className="rd">
-                <span className="rd-v"><span data-count="26" data-pre="’">’26</span></span>
-                <span className="rd-l mono">Grad year</span>
-              </div>
-            </div>
-          </div>
-        </section>
+        <HomeAbout />
 
         {/* 02 — WORK: horizontal shelf */}
         <section className="hz" id="work">

@@ -1221,34 +1221,6 @@ body.te-home-page::-webkit-scrollbar-thumb:hover { background: #3a3028; }
 .te-home .gs-prep-line { transform: translateY(115%); transition: transform 1.05s var(--ease); }
 .te-home .gs-prep.gs-in, .te-home .gs-prep-line.gs-in { opacity: 1; transform: none; }
 
-/* 01 — about */
-.te-home .ab2-grid { display: grid; grid-template-columns: auto 1fr; gap: clamp(32px, 6vw, 90px); align-items: end; }
-.te-home .ab2-head { font-size: clamp(38px, 5.4vw, 72px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.02; margin: 0; }
-.te-home .ab2-it { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--acid); }
-@media (max-width: 900px) { .te-home .ab2-grid { grid-template-columns: 1fr; gap: 28px; } }
-
-.te-home .ink { font-size: clamp(19px, 2.4vw, 32px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.5; max-width: 36ch; margin: 0; }
-/* Rest state before the words ink up. Was a hardcoded cream, which on the
-   light ground is near-white on near-white, so the sentence was invisible
-   until it animated. Same token .h3-w already uses. */
-.te-home .iw { color: var(--ink-ghost); }
-.te-home .iw-acid { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
-.te-home .ink-done .iw { color: var(--ink); }
-.te-home .ink-done .iw-acid { color: var(--acid); }
-
-/* Two disciplines pair, the ask spans. Three equal columns made the goal read
-   as a third skill rather than what it is, and equal weight was the wrong
-   shape as much as the banned one. */
-.te-home .mods { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: clamp(40px, 6vw, 72px); }
-.te-home .mods .mod:last-child { grid-column: 1 / -1; }
-.te-home .mod { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px; background: var(--surface); transition: border-color 0.35s, transform 0.35s var(--ease); }
-.te-home .mod::before { content: ""; position: absolute; top: 10px; right: 12px; width: 10px; height: 10px; border-top: 1px solid var(--line-2); border-right: 1px solid var(--line-2); transition: border-color 0.35s; }
-.te-home .mod:hover { border-color: var(--line-2); transform: translateY(-4px); }
-.te-home .mod:hover::before { border-color: var(--acid); }
-.te-home .mod-k { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acid); display: block; margin-bottom: 14px; }
-.te-home .mod p { margin: 0; color: var(--ink-dim); font-size: 15px; line-height: 1.62; }
-@media (max-width: 760px) { .te-home .mods { grid-template-columns: 1fr; } }
-
 /* instrument readout strip */
 .te-home .rdout { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(44px, 6vw, 80px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .te-home .rd { padding: clamp(22px, 3vw, 34px) 20px; border-left: 1px solid var(--line); }
