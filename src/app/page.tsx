@@ -4,9 +4,10 @@ import Link from 'next/link'
 import { useTeEffects } from './lib/use-te-effects'
 import { useHomeGsap } from './lib/use-home-gsap'
 import { useSmoothScroll } from './lib/use-smooth-scroll'
-import LightHeader from './components/light-header'
+import HomeBar from './components/home-bar'
 import HomeHero from './components/hero/home-hero'
 import HomeAbout from './components/home-about'
+import HomeWork from './components/home-work'
 import HomeTelemetry from './components/home-telemetry'
 import ScrollProgress from './components/scroll-progress'
 
@@ -34,7 +35,7 @@ export default function HomePage() {
     <div className="te-home">
       {/* The hero carries its own nav, so the shared header waits until you
           have scrolled past it. */}
-      <LightHeader overlay />
+      <HomeBar />
       <ScrollProgress />
 
       <main>
@@ -44,46 +45,8 @@ export default function HomePage() {
         {/* 01 — ABOUT */}
         <HomeAbout />
 
-        {/* 02 — WORK: horizontal shelf */}
-        <section className="hz" id="work">
-          <div className="hz-fade" aria-hidden="true" />
-          <div className="hz-pin">
-            <div className="wrap">
-              <SecHead name="work" />
-            </div>
-            <div className="hz-track" data-cursor="read →">
-              <article className="hz-panel hz-intro">
-                <p className="hz-kick">[ the spread ]</p>
-                <h3 className="hz-state">Two desks,<br /><em>one brain.</em></h3>
-                <p className="hz-note">One desk asks the questions, the other ships the answers. The shelf reads sideways.</p>
-              </article>
-              <Link className="hz-panel wk-card" href="/projects/data" data-cursor="open ↗">
-                <div className="wk-top mono">
-                  <span className="acid-text">[ /data ]</span>
-                  <span>4 case studies</span>
-                </div>
-                <h3>Data<br />Projects</h3>
-                <p>Dashboards, pricing wars, trending-video forensics and a revenue pipeline, each written as a data story, not a README.</p>
-                <span className="cardlink mono">enter the data desk <span className="arrow">↗</span></span>
-              </Link>
-              <Link className="hz-panel wk-card" href="/projects/software" data-cursor="open ↗">
-                <div className="wk-top mono">
-                  <span className="acid-text">[ /software ]</span>
-                  <span>4 builds</span>
-                </div>
-                <h3>Software<br />Projects</h3>
-                <p>Networking platforms, an award-winning hackathon app, an AI Q&amp;A helper and a student-housing review site. Stacks &amp; source included.</p>
-                <span className="cardlink mono">see what i&apos;ve built <span className="arrow">↗</span></span>
-              </Link>
-              <Link className="hz-panel hz-end" href="/blog" data-cursor="read ↗">
-                <p className="hz-kick">[ field notes ]</p>
-                <h3 className="hz-state">I also <em>write</em><br />about it.</h3>
-                <p className="hz-note">Build logs, data stories and the occasional hackathon post-mortem.</p>
-                <span className="cardlink mono">read the blog <span className="arrow">↗</span></span>
-              </Link>
-            </div>
-          </div>
-        </section>
+        {/* 02: WORK */}
+        <HomeWork />
 
         {/* 03 — RECOGNITION */}
         <section id="awards" className="sec">

@@ -2,10 +2,6 @@
 .about { --ease: cubic-bezier(.16, 1, .3, 1); min-height: 100dvh; padding: 96px 28px; background: linear-gradient(#fff 70%, #F3F3F1); display: grid; align-content: center; justify-items: center; gap: 52px; }
 .about p { max-width: 21em; margin: 0; font-size: clamp(29px, 4.1vw, 62px); font-weight: 500; letter-spacing: -.038em; line-height: 1.36; text-align: center; text-wrap: pretty; }
 .fig { position: relative; display: inline-block; height: 1.24em; margin: 0 .05em; vertical-align: -.3em; scale: 0; transition: scale .8s cubic-bezier(.34, 1.56, .64, 1); }
-.fig img { object-fit: contain; transform-origin: 50% 90%; }
-.fig [data-part="unsw"], .fig [data-part="laptop"] { transform-origin: 50% 50%; }
-.fig [data-part="donut"] { transform-origin: 73.4% 74.1%; }
-.fig [data-part="cursor"] { transform-origin: 68% 38.5%; } /* the tip */
 [data-seen] .fig { scale: 1; }
 [data-seen] .fig:nth-of-type(2) { transition-delay: .12s; }
 [data-seen] .fig:nth-of-type(3) { transition-delay: .24s; }

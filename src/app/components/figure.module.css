@@ -1,0 +1,5 @@
+.fig { position: relative; display: inline-block; }
+.fig img { object-fit: contain; transform-origin: 50% 90%; }
+.fig [data-part="unsw"], .fig [data-part="laptop"] { transform-origin: 50% 50%; }
+.fig [data-part="donut"] { transform-origin: 73.4% 74.1%; }
+.fig [data-part="cursor"] { transform-origin: 68% 38.5%; } /* the tip */
