@@ -7,9 +7,9 @@
 .col h3 svg { width: .72em; height: .72em; margin-top: .08em; color: #8e8e93; transition: translate .4s var(--ease); }
 .col h3 a:hover svg { translate: 4px 0; }
 .tile { display: block; min-width: 0; }
-.tile > svg { display: block; width: 100%; height: auto; border-radius: 30px; overflow: hidden; font-family: var(--sf); transition: scale .6s var(--ease); }
-.tile:hover > svg { scale: .985; }
-.tile:active > svg { scale: .97; }
+.tile > :first-child { display: block; width: 100%; height: auto; border-radius: 30px; overflow: hidden; font-family: var(--sf); transition: scale .6s var(--ease); }
+.tile:hover > :first-child { scale: .985; }
+.tile:active > :first-child { scale: .97; }
 .cap { display: block; margin-top: 12px; font-size: 16px; line-height: 1.4; letter-spacing: -.008em; color: #5b6672; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cap b { font-weight: 500; color: var(--ink); transition: color .2s; }
 .cap i { margin: 0 7px; font-style: normal; color: #a4acb4; }
@@ -17,7 +17,7 @@
 @media (max-width: 760px) {
   .work { padding: 80px 12px 56px; }
   .wall { gap: 10px; } .col { gap: 20px; }
-  .tile > svg { border-radius: 18px; }
+  .tile > :first-child { border-radius: 18px; }
   .cap { margin-top: 8px; font-size: 14px; white-space: normal; } .cap i { display: none; } .cap b, .cap > span { display: block; }
 }
-@media (prefers-reduced-motion: reduce) { .tile > svg, .col h3 svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tile > :first-child, .col h3 svg { transition: none; } }

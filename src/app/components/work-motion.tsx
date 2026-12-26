@@ -177,31 +177,6 @@ const podium: Piece = {
   },
 }
 
-/* Research Dashboard: a loose pile of papers deals itself into a sheet, then sorts by rating. */
-const TAGS = [2, 0, 1, 0, 2, 1, 1, 2, 0, 2, 1, 0], TAG = ['#5140D6', '#F0672F', '#B9B4F2']
-const SORTED = [0, 1, 2].flatMap(t => TAGS.flatMap((x, i) => x === t ? [i] : []))
-const cell = (n: number) => ({ x: 64 + (n % 4) * 176, y: 60 + Math.floor(n / 4) * 236 })
-const research: Piece = {
-  h: 800, bg: 'linear-gradient(150deg, #FFDCC4, #FFB996)', pose: .8,
-  art: TAGS.map((t, n) => (
-    <g key={n} className="paper" transform={`translate(${cell(n).x} ${cell(n).y})`}>
-      <rect width="144" height="206" rx="18" fill="#fff" /><rect x="18" y="20" width="60" height="60" rx="14" fill={TAG[t]} />
-      <rect x="18" y="104" width="108" height="13" rx="6.5" fill="#E4E1E6" /><rect x="18" y="132" width="86" height="13" rx="6.5" fill="#E4E1E6" /><rect x="18" y="160" width="98" height="13" rx="6.5" fill="#E4E1E6" />
-    </g>
-  )),
-  play: (tl, q) => {
-    const p = q('.paper'), pile = (n: number) => ({ x: 328 + Math.sin(n * 2.4) * 30, y: 297 + Math.cos(n * 1.7) * 24, rotation: Math.sin(n * 5.1) * 22 })
-    p.forEach((el, n) => {
-      tl.set(el, { ...pile(n), scale: 1.25, transformOrigin: '50% 50%' }, 0)
-        .to(el, { ...cell(n), rotation: 0, scale: 1, duration: .75, ease: 'back.out(1.2)' }, .7 + (11 - n) * .07)
-      const to = SORTED.indexOf(n)
-      tl.to(el, { ...cell(to), duration: .8, ease: 'expo.inOut' }, 3 + to * .04).to(el, { scale: .86, duration: .4, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 3 + to * .04)
-        .to(el, { ...pile(n), scale: 1.25, duration: .7, ease: 'expo.inOut' }, 6.2 + n * .03)
-    })
-    q('.paper > rect:nth-child(2)').forEach((r, n) => tl.to(r, { scale: 1.22, transformOrigin: '50% 50%', duration: .2, yoyo: true, repeat: 1 }, 4.5 + SORTED.indexOf(n) * .06))
-  },
-}
-
 /* Peersuade: two sides argue in pixels, five voters pick one. */
 const U = 18
 const Pixels = ({ map, x, y, fill, u = U, className }: { map: string[]; x: number; y: number; fill: string; u?: number; className?: string }) => (
@@ -233,4 +208,4 @@ const peersuade: Piece = {
   },
 }
 
-export const PIECES = { labour, youtube, grocery, saas, accom, podium, research, peersuade }
+export const PIECES = { labour, youtube, grocery, saas, accom, podium, peersuade }

@@ -10,7 +10,7 @@ import s from './home-work.module.css'
 
 const display = Inter({ subsets: ['latin'], axes: ['opsz'], variable: '--font-lab' })
 
-type Work = { id: keyof typeof PIECES; name: string; note: string; href: string }
+type Work = { id: keyof typeof PIECES | 'research'; name: string; note: string; href: string }
 
 const COLUMNS: { title: string; href: string; items: Work[] }[] = [
   { title: 'Data', href: '/projects/data', items: [
@@ -28,7 +28,7 @@ const COLUMNS: { title: string; href: string; items: Work[] }[] = [
 ]
 
 /** One project as a short looping animation. It runs only while it is on screen. */
-function Tile({ id, name, note, href }: Work) {
+function Piece({ id }: { id: keyof typeof PIECES }) {
   const ref = useRef<SVGSVGElement>(null)
   const { h, bg, art } = PIECES[id]
   useEffect(() => {
@@ -43,9 +43,26 @@ function Tile({ id, name, note, href }: Work) {
     io.observe(svg)
     return () => { io.disconnect(); tl.kill(); ctx.revert() }
   }, [id])
+  return <svg ref={ref} viewBox={`0 0 800 ${h}`} style={{ background: bg }} aria-hidden="true" data-piece={id}>{art}</svg>
+}
+
+/** The one piece that is real 3D, so it is a rendered loop. The poster is its finished picture. */
+function Film() {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause() }, { threshold: .15 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  return <video ref={ref} src="/projects/research-dashboard/rings.mp4" poster="/projects/research-dashboard/rings.jpg" width={960} height={960} muted loop playsInline preload="none" aria-hidden="true" data-piece="research" />
+}
+
+function Tile({ id, name, note, href }: Work) {
   return (
     <Link href={href} className={s.tile}>
-      <svg ref={ref} viewBox={`0 0 800 ${h}`} style={{ background: bg }} aria-hidden="true" data-piece={id}>{art}</svg>
+      {id === 'research' ? <Film /> : <Piece id={id} />}
       <span className={s.cap}><b>{name}</b><i>/</i><span>{note}</span></span>
     </Link>
   )
