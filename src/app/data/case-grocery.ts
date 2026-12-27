@@ -91,7 +91,7 @@ export const grocery: CaseStudyProps = {
       items: [
         { figure: '7.1%', caption: 'Parity rate in household, against 62.5% in pantry. Same two retailers, same morning.' },
         { figure: '100%', caption: 'Reference-price integrity: every advertised “was” price tested against a price observed beforehand.' },
-        { figure: '39 of 44', caption: 'Promotions that ended returned to baseline. Median depth 41%, median run 7 days.' },
+        { figure: '87 of 93', caption: 'Promotions that ended returned to baseline. Median depth 38%, median run 7 days.' },
       ],
     },
 
@@ -129,7 +129,7 @@ export const grocery: CaseStudyProps = {
         'Parity rate. The share of matched pairs priced identically to the cent at both chains on the same day. Not within a tolerance: equal.',
         'Mean absolute gap. The mean of the absolute dollar difference across matched pairs in an aisle. It weights every pair equally, so it describes the shelf rather than the till, and a dear line nobody buys counts as much as milk.',
         'Promotion episode. A run of consecutive collected days on which the retailer’s own promotion flag is set for a product. Depth is measured against the price this collector observed before the run began, not against the advertised was-price.',
-        'Reference-price integrity. The share of advertised was-prices that match a price this collector actually observed on an earlier day. Only episodes with an earlier observation of my own can be tested, so the denominator is 100, not 203.',
+        'Reference-price integrity. The share of advertised was-prices that match a price this collector actually observed on an earlier day. Only episodes with an earlier observation of my own can be tested, so the denominator is 157, not 319.',
         'Repricing rate. Over the backfilled year, the share of pair-days on which either chain moved its price by at least half a cent. This is the effective sample size for the brand-tier comparison: a price sitting still for nine days is one event, not nine.',
         'Gap episode. A run of consecutive days on which the two prices differ by more than 5% of their mean, in the same direction. It closes when the gap narrows to 5% or less while both prices are still being observed; a run reaching the last observed day is open, and its length is a lower bound rather than a measurement.',
       ],
@@ -420,8 +420,8 @@ export const grocery: CaseStudyProps = {
       t: 'list',
       items: [
         'The average hides the finding. Parity runs from 62.5% in pantry to 7.1% in household on the same morning, and the mean household gap is six times pantry’s. The two chains compete hard where a shopper can price from memory and barely at all where they cannot.',
-        'A promotion flag is not a price cut. Of 121 promotion starts with an observable baseline, 17 moved the price the wrong way or not at all, including four mineral waters going from $3.00 to $3.30 while flagged. All 17 were at one chain. The advertised was-prices themselves check out, 100 of 100, so this is the badge and the shelf price being managed apart rather than fake discounting.',
-        'Nine in ten promotions are a cycle, not a price change. Of 44 promotions observed on both sides, 39 returned to exactly the price they started at, median 41% off over a 7-day run. That is the difference between timing your shop and switching your shop.',
+        'A promotion flag is not a price cut. Of 186 promotion starts with an observable baseline, 25 moved the price the wrong way or not at all, including four mineral waters going from $3.00 to $3.30 while flagged. All 25 were at Coles. The advertised was-prices themselves check out, 157 of 157, so this is the badge and the shelf price being managed apart rather than fake discounting.',
+        'Nine in ten promotions are a cycle, not a price change. Of 93 promotions observed on both sides, 87 returned to exactly the price they started at, median 38% off over a 7-day run. That is the difference between timing your shop and switching your shop.',
         'Store brands are priced to hold still and name brands are the promotional vehicle. Across three years a store-brand packaged staple reprices nearly nine times less often than its name-brand equivalent, and the two chains’ name-brand prices barely correlate day to day because their promotional cycles run out of phase.',
       ],
     },
