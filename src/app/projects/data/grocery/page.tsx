@@ -4,11 +4,11 @@ import GroceryCaseStudy from "./grocery-case-study"
 export const metadata: Metadata = {
   title: "Grocery Price Analysis",
   description:
-    "Is Woolworths actually cheaper than Coles? A data analysis case study by Melvin Darial Yogiana matching Australian supermarket products to compare real basket prices.",
+    "Matching identical products at Woolworths and Coles to see where the two chains price the same, and where they don't.",
   alternates: { canonical: "/projects/data/grocery" },
   openGraph: {
     title: "Grocery Price Analysis, Melvin Darial Yogiana",
-    description: "Matching Australian supermarket products to compare real basket prices.",
+    description: "Matching identical products at Woolworths and Coles to see where the two chains price the same, and where they don't.",
     url: "/projects/data/grocery",
   },
 }
