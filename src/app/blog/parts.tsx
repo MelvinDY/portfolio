@@ -1,6 +1,6 @@
 "use client"
 
-import { useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import DungeonDot from '../components/dungeon-dot'
@@ -10,12 +10,12 @@ import PostArt from './art'
 import type { Look } from './posts'
 import s from './blog.module.css'
 
-export function Page({ children }: { children: React.ReactNode }) {
+export function Page({ current = '/blog', children }: { current?: string; children: React.ReactNode }) {
   return (
     <div className={`${s.paper} lab-paper`}>
       <div className={s.phoneNav}><LabNav tone="light" /></div>
       <span className={s.name}><Link href="/">Melvin Yogiana</Link><DungeonDot /></span>
-      <nav className={s.rail} aria-label="Main">{NAV.map(l => <Link key={l.href} href={l.href} aria-current={l.href === '/blog' ? 'page' : undefined}>{l.label}</Link>)}</nav>
+      <nav className={s.rail} aria-label="Main">{NAV.map(l => <Link key={l.href} href={l.href} aria-current={l.href === current ? 'page' : undefined}>{l.label}</Link>)}</nav>
       <main className={`${s.main} ${s.columns}`}>{children}</main>
     </div>
   )
@@ -24,6 +24,23 @@ export function Page({ children }: { children: React.ReactNode }) {
 export const Picture = ({ look, className, style }: { look: Look; className: string; style?: React.CSSProperties }) => (
   <div data-cover className={`${s.panel} ${className}`} style={style}><LiquidGradient palette={look.on} seed={look.seed} scale={1.3} /><PostArt id={look.art} /></div>
 )
+
+/** Which section is being read. The end of the page counts as the last one, which can be too short to reach the top. */
+export function useReading(ids: string[]) {
+  const [now, setNow] = useState<string>()
+  const [ended, setEnded] = useState(false)
+  const key = ids.join()
+  useEffect(() => {
+    if (!key) return
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setNow(e.target.id) }), { rootMargin: '-10% 0px -75% 0px' })
+    key.split(',').forEach(id => { const el = document.getElementById(id); if (el) io.observe(el) })
+    const end = new IntersectionObserver(([e]) => setEnded(e.isIntersecting))
+    const foot = document.getElementById('the-end')
+    if (foot) end.observe(foot)
+    return () => { io.disconnect(); end.disconnect() }
+  }, [key])
+  return ended ? ids.at(-1) : now
+}
 
 let landed: (() => void) | null = null
 /** Tells the link that was pressed that its post is on the page. */

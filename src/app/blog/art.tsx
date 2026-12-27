@@ -77,6 +77,15 @@ const ART = {
     play: (tl, q) => { const from = [[-60, -80], [70, -80], [130, 0], [-120, 70], [90, 90]]; q('.b').forEach((b, i) => tl.from(b, { x: from[i][0], y: from[i][1], opacity: 0, duration: .9, ease: out }, .3 + i * .2)); tl.to(q('.b'), { opacity: 0, duration: .5 }, 5) },
     pose: .7,
   },
+  /* A day goes round. At midnight whoever was in the middle is someone new. */
+  midnight: {
+    art: <><circle cx="200" cy="200" r="134" fill="none" stroke="#fff" strokeWidth="10" /><path d="M200 48v36" stroke={INK} strokeWidth="8" strokeLinecap="round" /><circle className="h" cx="200" cy="66" r="19" fill={INK} stroke="#fff" strokeWidth="7" />
+      <rect className="a" x="146" y="146" width="108" height="108" rx="54" fill={INK} /><rect className="b" x="146" y="146" width="108" height="108" rx="20" fill="#fff" /></>,
+    play: (tl, q) => { tl.set(q('.a'), { scale: 1, transformOrigin: '50% 50%' }, 0).set(q('.b'), { scale: 0, transformOrigin: '50% 50%' }, 0)
+      ;['.a', '.b'].forEach((now, i) => { const next = i ? '.a' : '.b', at = i * 3.6
+        tl.fromTo(q('.h'), { rotation: 0, svgOrigin: '200 200' }, { rotation: 360, svgOrigin: '200 200', duration: 3, ease: 'power1.inOut', immediateRender: false }, at).to(q(now), { scale: 0, transformOrigin: '50% 50%', duration: .3, ease: 'power2.in' }, at + 2.95).fromTo(q(next), { scale: 0 }, { scale: 1, transformOrigin: '50% 50%', duration: .5, ease: out, immediateRender: false }, at + 3.25) }) },
+    pose: .25,
+  },
   hello: {
     art: <><text x="200" y="228" textAnchor="middle" fontSize="92" fontWeight="600" letterSpacing="-5" fill={INK}>{'Hello'.split('').map((c, i) => <tspan key={i} className="c">{c}</tspan>)}</text><rect className="p" x="318" y="150" width="6" height="92" rx="3" fill="#fff" /></>,
     play: (tl, q) => tl.set(q('.c'), { opacity: 0 }, 0).to(q('.c'), { opacity: 1, duration: .01, stagger: .2 }, .6).fromTo(q('.p'), { x: -242 }, { x: 0, duration: 1, ease: 'steps(5)' }, .6).to(q('.p'), { opacity: 0, duration: .01, repeat: 5, yoyo: true, repeatDelay: .45 }, 2),

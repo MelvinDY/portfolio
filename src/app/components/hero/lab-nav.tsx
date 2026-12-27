@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import DungeonDot from '../dungeon-dot'
 
-/* Same destinations, order and labels as LightHeader. */
 export const NAV = [
   { href: '/projects/data', label: 'Data' },
   { href: '/projects/software', label: 'Software' },

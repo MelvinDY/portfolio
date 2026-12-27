@@ -18,7 +18,7 @@
  * template.
  */
 
-export const LAST_UPDATED = '4 August 2026'
+export const LAST_UPDATED = '27 December 2026'
 
 export const summary = [
   { k: 'Cookies', v: 'None. Not one, not even a "functional" one.' },
@@ -50,7 +50,7 @@ export const identity = {
 
 export const processors = [
   { name: 'Vercel', role: 'Hosts the site and serves every request.', data: 'Standard server logs, plus the country header the tracker reads.' },
-  { name: 'Neon', role: 'Runs the Postgres database.', data: 'The nine fields listed above, nothing else.' },
+  { name: 'Neon', role: 'Runs the Postgres database.', data: 'The nine fields listed above and the time of each visit. If you use the chat or contact form, also a count of how often, stored against a scrambled version of your IP address that does not reset at midnight. Old counts are cleared out from time to time.' },
   { name: 'Resend', role: 'Delivers contact-form messages to my inbox.', data: 'Your name, email and message, in transit.' },
   { name: 'Google Gemini', role: 'Answers the chat box on the site.', data: 'Whatever you type into it, sent to the model to get a reply.' },
 ]
@@ -85,7 +85,7 @@ export const sections = [
     id: 'storage',
     title: 'What is stored on your device',
     body: [
-      'One thing, and only if you find the hidden game: whether you muted its sound. That is a localStorage flag called mv-dgn-muted. Clearing your site data removes it and nothing else breaks.',
+      'Up to four small notes, and none of them identify you. Three disappear when you close the tab: that you have seen the opening animation, that you closed a welcome banner, and that you just left the hidden game. One stays: whether you muted the game’s sound. Clearing your site data removes them all and nothing else breaks.',
     ],
   },
   {
