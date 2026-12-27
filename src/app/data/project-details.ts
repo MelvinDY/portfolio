@@ -1,6 +1,6 @@
 /**
- * The long version of each featured software build — what opens behind the
- * "See more" button on /projects/software.
+ * The facts behind each software build. /projects/software shows the choices,
+ * facts, links and screens; its short stories live next to it in builds.ts.
  *
  * Every claim here is carried over from copy that was already on the site or
  * from the repos themselves. Nothing is inferred: where a fact isn't known
@@ -69,15 +69,10 @@ export const projectDetails: Record<string, ProjectDetail> = {
     title: 'Research Dashboard',
     sub: 'Fund manager research, embedded',
     summary:
-      'An investment research team keeps its fund managers in a SharePoint document library — approved-list status, asset classification, an internal rating, and whatever columns they have added since. They needed it readable inside another product’s page: not as a site of its own, and not as a second copy someone would have to keep current. This is that dashboard — one row per manager, with search, multi-column sorting, filters built from the data itself and a drill-down into each manager’s documents.',
+      'An investment research team keeps its fund managers in a SharePoint document library: approved-list status, asset classification, an internal rating, and whatever columns they have added since. They needed it readable inside another product’s page: not as a site of its own, and not as a second copy someone would have to keep current. This is that dashboard, one row per manager, with search, multi-column sorting, filters built from the data itself and a drill-down into each manager’s documents.',
     pull:
       'The library is the record. It is read at the moment you look at it, never copied into something that can drift.',
     decisions: [
-      {
-        decision: 'No application database',
-        why: 'The team already maintains the folders; a copy would drift from them',
-        bought: 'One expanded Microsoft Graph query per load, and nothing to sync',
-      },
       {
         decision: 'A header token, not a cookie',
         why: 'The page renders in a cross-site iframe, where its own cookies are third-party',
@@ -118,7 +113,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       {
         src: '/projects/research-dashboard/dashboard.jpg',
         caption:
-          'The dashboard on synthetic data. The table is the scrolling surface, not the page — headers and footer stay put while rows move.',
+          'The dashboard on synthetic data. The table is the scrolling surface, not the page. Headers and footer stay put while rows move.',
         alt: 'Research Dashboard demo: a table of fund managers with columns for asset class, watchlist, approved-list flags, internal rating, research status, strategy and fund size, above a footer reading “Showing 1–26 of 26 managers · 2 exited hidden”.',
       },
     ],
@@ -129,7 +124,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     title: 'Peersuade',
     sub: 'Real-time debate & persuasion game',
     summary:
-      'A live two-player game where players are handed random topics, from public policy to whether cereal is soup, and argue them out loud. Either side can shout an objection to steal the floor. After each round, five AI voters with their own backgrounds and biases read the transcript, pick a winner and say why. Built over the UNIHACK 2026 weekend and judged across the whole field on fun and on design — it took both categories.',
+      'A live two-player game where players are handed random topics, from public policy to whether cereal is soup, and argue them out loud. Either side can shout an objection to steal the floor. After each round, five AI voters with their own backgrounds and biases read the transcript, pick a winner and say why. Built over the UNIHACK 2026 weekend and judged across the whole field on fun and on design, it took both categories.',
     pull: 'The best argument does not always win. You have to persuade the five voters you were dealt.',
     decisions: [
       {
@@ -247,7 +242,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       },
       {
         src: '/projects/podium/events.jpg',
-        caption: 'Every session in the workspace — live, scheduled and ended — each with its code and question volume.',
+        caption: 'Every session in the workspace (live, scheduled and ended), each with its code and question volume.',
         alt: 'Podium events table listing five sessions with their space, time, six-character code, a question-volume sparkline, attendance and a status lozenge reading live, scheduled or ended.',
       },
       {
@@ -263,7 +258,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     title: 'Haven',
     sub: 'Consent-first sharing, enforced in the schema',
     summary:
-      'Two people who both want to share where they are, whether they got home safely and how they are feeling — without either of them being able to turn that into surveillance of the other. Haven is an Android app for exactly that pair, over a period of openness they both choose. The interesting part is not the feature list: the consent rules are structural, so the architecture cannot express a one-way share and the app cannot be turned into a monitoring tool by someone who wants one.',
+      'Two people who both want to share where they are, whether they got home safely and how they are feeling, without either of them being able to turn that into surveillance of the other. Haven is an Android app for exactly that pair, over a period of openness they both choose. The interesting part is not the feature list: the consent rules are structural, so the architecture cannot express a one-way share and the app cannot be turned into a monitoring tool by someone who wants one.',
     pull: 'The strongest privacy guarantee is the table you decided not to create.',
     decisions: [
       {
@@ -274,7 +269,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       {
         decision: 'No locations table anywhere',
         why: 'Stored history is what a breach or a subpoena reaches for',
-        bought: 'Live position sits in an in-memory TTL store, overwritten in place — one current point, never a trail',
+        bought: 'Live position sits in an in-memory TTL store, overwritten in place: one current point, never a trail',
       },
       {
         decision: 'Consent checked on every read',
@@ -303,7 +298,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     shots: [
       {
         src: '/projects/haven/pairing.png',
-        caption: 'Pairing. One partner sends the code, the other enters it — there is no third path in.',
+        caption: 'Pairing. One partner sends the code, the other enters it. There is no third path in.',
         alt: 'Haven pairing screen on a dark purple ground, headed “Sekarang, kalian.”, offering two cards: invite your partner by sending a code, or enter a code you were sent.',
       },
       {
@@ -318,7 +313,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       },
       {
         src: '/projects/haven/mood.png',
-        caption: 'Setting a mood. Ten to choose from, one tap to send, and only the current one exists — the screen says so itself.',
+        caption: 'Setting a mood. Ten to choose from, one tap to send, and only the current one exists. The screen says so itself.',
         alt: 'Haven mood picker offering ten coloured options — happy, relaxed, calm, energetic, missing you, nervous, hungry, tired, annoyed and sad — with one selected, above an optional note field and a line explaining that only the current mood is shown and none of it is kept as history.',
       },
       {
@@ -339,7 +334,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     title: 'DORA',
     sub: 'Engineering-delivery warehouse with an analytics agent',
     summary:
-      'The four DORA metrics — deployment frequency, lead time for changes, change failure rate, time to restore — are easy to name and hard to compute honestly from the events an engineering organisation actually emits. This is a Snowflake warehouse that does it end to end: ingest delivery events, enrich them in-warehouse with Cortex, and put a Claude analytics agent in front of a curated semantic layer so the questions can be asked in plain English. It runs on a synthetic event generator rather than any real organisation’s delivery data, which is what makes the whole pipeline shareable.',
+      'The four DORA metrics (deployment frequency, lead time for changes, change failure rate and time to restore) are easy to name and hard to compute honestly from the events an engineering organisation actually emits. This is a Snowflake warehouse that does it end to end: ingest delivery events, enrich them in-warehouse with Cortex, and put a Claude analytics agent in front of a curated semantic layer so the questions can be asked in plain English. It runs on a synthetic event generator rather than any real organisation’s delivery data, which is what makes the whole pipeline shareable.',
     pull: 'The agent never sees the schema. It sees the semantic model someone chose to give it.',
     decisions: [
       {
@@ -365,7 +360,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       {
         decision: 'Delivery events are generated, not scraped',
         why: 'Real delivery data belongs to the organisation that produced it',
-        bought: 'A payload-accurate, story-seeded simulator, so every number on screen is the generator’s — and a deterministic twin runs the same pipeline on DuckDB with no Snowflake account',
+        bought: 'A payload-accurate, story-seeded simulator, so every number on screen is the generator’s, and a deterministic twin runs the same pipeline on DuckDB with no Snowflake account',
       },
     ],
     year: '2026',
@@ -429,7 +424,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
        anyone as a real tenant. */
     shots: [
       {
-        src: '/projects/ratemyaccom/home.jpg',
+        src: '/projects/ratemyaccom/front.jpg',
         caption: 'The front page. An editorial layout carrying the live review counts.',
         alt: 'Rate My Accom home page: the headline “Where you’ll study” beside a browse call to action and counters reading 32 properties, 160 reviews and a 4.5 average.',
       },
