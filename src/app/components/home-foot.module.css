@@ -1,5 +1,13 @@
-.foot { position: relative; z-index: 30; padding: 0 28px 92px; background: #F3F3F1; font-size: 15px; letter-spacing: -.01em; }
-.foot > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 40px; max-width: 1500px; margin: 0 auto; padding: 0 10px; }
-.foot p { margin: 0; color: #5c5c63; }
+.foot { position: relative; z-index: 30; margin-top: -40px; min-height: 890px; display: flex; background: #F3F3F1; font-size: 15px; letter-spacing: -.01em; transition: color .6s; }
+.sky { position: absolute; inset: 0; -webkit-mask: linear-gradient(#0000, #000 46%); mask: linear-gradient(#0000, #000 46%); }
+.clock { position: absolute; left: 0; top: 56px; width: 100%; height: 600px; pointer-events: none; }
+.plain { position: absolute; inset: 200px 0 auto; text-align: center; font-size: 26vw; font-weight: 700; letter-spacing: -.05em; line-height: 1; }
+.foot[data-night] { color: #fff; }
+.in { position: relative; flex: 1; max-width: 1556px; margin: 0 auto; padding: 0 38px 104px; display: flex; flex-direction: column; justify-content: flex-end; gap: 64px; }
+.foot h2 { margin: 0; font-size: 44px; font-weight: 500; letter-spacing: -.04em; line-height: 1.1; } .foot p { margin: 0; text-wrap: balance; }
+.hi { opacity: 0; transition: opacity .6s; } .hi[data-in] { opacity: 1; } .hi p { margin-top: 10px; font-size: 18px; letter-spacing: -.012em; }
+.end { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 40px; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 10px 26px; font-weight: 500; } .foot nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 833px) { .foot { padding: 0 14px 96px; } .foot > div { flex-direction: column-reverse; gap: 22px; } .foot nav { gap: 14px 24px; } }
+@media (max-width: 1100px) { .in { gap: 44px; } .end { flex-direction: column-reverse; gap: 22px; } }
+@media (max-width: 833px) { .clock { top: 60px; height: 320px; } .plain { top: 150px; } .foot { min-height: 680px; } .in { padding: 0 24px 104px; gap: 44px; } .foot h2 { font-size: 34px; } .hi p { font-size: 16px; } .foot nav { gap: 14px 24px; } }
+@media (prefers-reduced-motion: reduce) { .foot, .hi { transition: none; } }
