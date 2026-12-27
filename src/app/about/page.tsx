@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { sharePicture } from "@/app/lib/site"
 import { Inter } from "next/font/google"
 import About from "./about"
 import "../components/hero/lab.css"
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description:
       "An Indonesian Computer Science graduate from UNSW Sydney, equal parts data analyst and full-stack developer.",
     url: "/about",
+    images: sharePicture("about", "About Melvin Yogiana"),
   },
 }
 

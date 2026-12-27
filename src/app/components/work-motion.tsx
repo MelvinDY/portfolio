@@ -44,7 +44,7 @@ const labour: Piece = {
 /* YouTube Trending: one video climbs the board, holds first place, and drops off at 38 hours. */
 const VW = 224, VH = 138, slot = (n: number) => ({ x: 44 + (n % 3) * (VW + 20), y: 48 + Math.floor(n / 3) * (VH + 20) })
 const youtube: Piece = {
-  h: 864, bg: 'linear-gradient(160deg, #F9D5DC, #F0A3B5)', pose: .69,
+  h: 864, bg: 'linear-gradient(160deg, #F9D5DC, #F0A3B5)', pose: .705,
   art: <>
     {range(9).map(n => (
       <g key={n} className={n === 8 ? 'vid star' : 'vid'} transform={`translate(${slot(n).x} ${slot(n).y})`}>

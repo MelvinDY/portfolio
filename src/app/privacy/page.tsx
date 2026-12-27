@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { sharePicture } from '@/app/lib/site'
 import { sections, identity } from '../data/privacy'
 import Privacy from './privacy'
 
@@ -7,12 +8,12 @@ export const metadata: Metadata = {
   description:
     'How this site handles analytics and contact data: no cookies, nine stored fields, a visitor id that rotates daily, and a public dashboard showing the result.',
   alternates: { canonical: '/privacy' },
-  twitter: {
-    card: 'summary_large_image',
+  openGraph: {
     title: 'Privacy, Melvin Darial Yogiana',
     description:
       'How this site handles analytics and contact data: no cookies, nine stored fields, a visitor id that rotates daily, and a public dashboard showing the result.',
-    images: ['/melvin.jpg'],
+    url: '/privacy',
+    images: sharePicture('privacy', 'Privacy on Melvin Yogiana’s site'),
   },
 }
 

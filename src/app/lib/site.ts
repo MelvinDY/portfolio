@@ -26,6 +26,9 @@ export const TAGLINE = `${FULL_NAME}, ${JOB_TITLE} based in Sydney. UNSW Compute
  * name already, so it is worth claiming. Do not guess it: a `sameAs` pointing
  * at a 404 is worse than an absent one.
  */
+/** The picture an app shows beside a shared link. Each one is drawn at /lab/cards/<id> and saved in public/share. */
+export const sharePicture = (id: string, alt: string) => [{ url: `/share/${id}.jpg`, width: 1200, height: 630, alt }]
+
 export const PROFILES = {
   github: "https://github.com/MelvinDY",
   linkedin: "https://www.linkedin.com/in/melvin-yogiana/",

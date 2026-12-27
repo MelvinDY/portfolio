@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { sharePicture } from '@/app/lib/site'
 import ResumeSheet, { VARIANTS, type Variant } from './resume-sheet'
 
 /* Next 16 hands searchParams over as a promise, the same shape blog/[slug]
@@ -23,6 +24,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       title: `Melvin Darial Yogiana, ${v.label} resume`,
       description: v.summary,
       url: v.href,
+    images: sharePicture('resume', 'Resume of Melvin Yogiana'),
     },
   }
 }

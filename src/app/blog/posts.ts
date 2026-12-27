@@ -20,4 +20,7 @@ const LOOK: Record<string, Look> = {
 /** A post with no picture of its own yet gets the plain page and its own excerpt. */
 export const lookOf = (id: string, excerpt: string): Look => LOOK[id] ?? { ...LOOK['portfolio-live'], line: excerpt }
 
+/** A new post shares the Blog's picture until it has one of its own. */
+export const shareId = (id: string) => (id in LOOK ? `blog-${id}` : 'blog')
+
 export const TOPICS = [['all', 'Everything'], ['data-analysis', 'Data analysis'], ['data-engineering', 'Data engineering'], ['software-engineering', 'Software engineering'], ['hackathon', 'Hackathons'], ['random', 'Random']] as const

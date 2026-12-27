@@ -9,7 +9,7 @@ import TeCursor from "./components/te-cursor"
 import UtmBanner from "./components/utm-banner"
 import AnalyticsTracker from "./components/analytics-tracker"
 import PersonJsonLd from "./components/person-jsonld"
-import { FULL_NAME, JOB_TITLE, SHORT_NAME, SITE_URL, TAGLINE } from "./lib/site"
+import { FULL_NAME, JOB_TITLE, SHORT_NAME, SITE_URL, TAGLINE, sharePicture } from "./lib/site"
 
 const inter = Inter({ subsets: ["latin"] })
 const jetbrainsMono = JetBrains_Mono({
@@ -59,13 +59,12 @@ export const metadata: Metadata = {
     siteName: `${FULL_NAME}, Portfolio`,
     title: `${FULL_NAME}, ${JOB_TITLE}`,
     description: TAGLINE,
-    images: [{ url: "/melvin.jpg", width: 1200, height: 630, alt: FULL_NAME }],
+    images: sharePicture("home", FULL_NAME),
   },
-  // No title or description here: Next fills them from each page's openGraph.
+  // Nothing but the size here: Next fills the words and picture from each page's openGraph.
   // Set here, they would override every page that has no twitter block.
   twitter: {
     card: "summary_large_image",
-    images: ["/melvin.jpg"],
   },
   robots: {
     index: true,

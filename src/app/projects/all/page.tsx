@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { sharePicture } from "@/app/lib/site"
 import { Inter } from "next/font/google"
 import AllProjects from "./all-projects"
 import "../../components/hero/lab.css"
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     title: "All Projects, Melvin Darial Yogiana",
     description: "Every data analysis and software build in one index.",
     url: "/projects/all",
+    images: sharePicture("all", "All projects by Melvin Yogiana"),
   },
 }
 

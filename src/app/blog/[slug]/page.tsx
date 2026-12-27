@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPostById, getAllPosts } from '../../lib/blog'
-import { FULL_NAME, SITE_URL, jsonLd } from '../../lib/site'
+import { FULL_NAME, SITE_URL, jsonLd, sharePicture } from '../../lib/site'
+import { shareId } from '../posts'
 import Post from './post'
 
 interface BlogPostPageProps {
@@ -77,6 +78,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       authors: [FULL_NAME],
       ...(isNaN(published.getTime()) ? {} : { publishedTime: published.toISOString() }),
       tags: post.tags,
+      images: sharePicture(shareId(post.id), post.title),
     },
     twitter: {
       card: 'summary_large_image',

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { sharePicture } from '@/app/lib/site'
 import { getPostCards } from '../lib/blog'
 import BlogIndex from './blog-index'
 
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     title: 'Blog, Melvin Darial Yogiana',
     description: 'Writing on data engineering, analytics, and full-stack development.',
     url: '/blog',
+    images: sharePicture('blog', 'Blog by Melvin Yogiana'),
   },
 }
 
