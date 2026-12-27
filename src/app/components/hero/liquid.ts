@@ -14,6 +14,7 @@ interface Tile {
   ctx: CanvasRenderingContext2D
   now: number[]
   goal: number[]
+  drawn: number
   seed: number
   scale: number
   visible: boolean
@@ -49,6 +50,8 @@ let engine: ReturnType<typeof start> | null | undefined
 
 function start() {
   const canvas = document.createElement('canvas')
+  // One surface for every size. Resizing it per tile would rebuild it many times a frame.
+  canvas.width = canvas.height = MAX_SIDE
   const gl = canvas.getContext('webgl', { antialias: false, preserveDrawingBuffer: true })
   if (!gl) return null
   const prog = gl.createProgram()!
@@ -75,28 +78,24 @@ function start() {
   const tiles = new Set<Tile>()
   const still = window.matchMedia('(prefers-reduced-motion: reduce)')
   let frame = 0
-  let last = 0
-
   const loop = (ms: number) => {
     frame = 0
-    // 30fps is plenty for something this slow
-    if (ms - last > 30) {
-      last = ms
-      for (const tile of tiles) {
-        if (!tile.visible || (still.matches && !tile.dirty)) continue
-        const { width: w, height: h } = tile.canvas
-        tile.now.forEach((v, i) => { tile.now[i] = still.matches ? tile.goal[i] : v + (tile.goal[i] - v) * 0.09 })
-        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
-        gl.viewport(0, 0, w, h)
-        gl.uniform2f(loc.size, w, h)
-        gl.uniform1f(loc.t, still.matches ? 4 : ms / 1000)
-        gl.uniform1f(loc.seed, tile.seed)
-        gl.uniform1f(loc.scale, tile.scale)
-        gl.uniform3fv(loc.c, tile.now)
-        gl.drawArrays(gl.TRIANGLES, 0, 3)
-        tile.ctx.drawImage(canvas, 0, 0)
-        tile.dirty = false
-      }
+    // 30fps is plenty for something this slow, and only two are drawn in any one frame, longest wait first
+    const due = [...tiles].filter(t => t.visible && (still.matches ? t.dirty : t.dirty || ms - t.drawn > 30)).sort((a, b) => a.drawn - b.drawn)
+    for (const tile of still.matches ? due : due.slice(0, 2)) {
+      const ease = 1 - Math.pow(0.91, Math.min(ms - tile.drawn, 200) / 33)
+      tile.drawn = ms
+      const { width: w, height: h } = tile.canvas
+      tile.now.forEach((v, i) => { tile.now[i] = still.matches ? tile.goal[i] : v + (tile.goal[i] - v) * ease })
+      gl.viewport(0, 0, w, h)
+      gl.uniform2f(loc.size, w, h)
+      gl.uniform1f(loc.t, still.matches ? 4 : ms / 1000)
+      gl.uniform1f(loc.seed, tile.seed)
+      gl.uniform1f(loc.scale, tile.scale)
+      gl.uniform3fv(loc.c, tile.now)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+      tile.ctx.drawImage(canvas, 0, MAX_SIDE - h, w, h, 0, 0, w, h)
+      tile.dirty = false
     }
     wake()
   }
@@ -115,7 +114,7 @@ export function pour(canvas: HTMLCanvasElement, palette: Palette, seed: number, 
   if (!engine || !ctx) return null
   const { tiles, wake } = engine
   const colours = palette.flatMap(rgb)
-  const tile: Tile = { canvas, ctx, now: [...colours], goal: colours, seed, scale, visible: false, dirty: true }
+  const tile: Tile = { canvas, ctx, now: [...colours], goal: colours, drawn: 0, seed, scale, visible: false, dirty: true }
 
   const ro = new ResizeObserver(() => {
     const { clientWidth: w, clientHeight: h } = canvas

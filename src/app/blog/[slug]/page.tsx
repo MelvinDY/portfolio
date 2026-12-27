@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPostById, getAllPosts } from '../../lib/blog'
 import { FULL_NAME, SITE_URL, jsonLd } from '../../lib/site'
-import BlogPostTE from './blog-post-te'
+import Post from './post'
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>
@@ -16,10 +16,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound()
   }
 
-  // sorted newest-first; "next" nav goes toward newer post (lower index)
+  // Sorted newest first. The next post is the one before it in time, and the oldest leads back to the newest.
   const allPosts = getAllPosts()
   const idx = allPosts.findIndex(p => p.id === slug)
-  const next = idx > 0 ? allPosts[idx - 1] : null
+  const next = allPosts[(idx + 1) % allPosts.length]
 
   const published = new Date(post.date)
   const articleLd = {
@@ -44,7 +44,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(articleLd) }}
       />
-      <BlogPostTE post={post} next={next} />
+      <Post post={post} next={{ id: next.id, title: next.title, excerpt: next.excerpt }} />
     </>
   )
 }
