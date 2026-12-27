@@ -61,10 +61,10 @@ export const metadata: Metadata = {
     description: TAGLINE,
     images: [{ url: "/melvin.jpg", width: 1200, height: 630, alt: FULL_NAME }],
   },
+  // No title or description here: Next fills them from each page's openGraph.
+  // Set here, they would override every page that has no twitter block.
   twitter: {
     card: "summary_large_image",
-    title: `${FULL_NAME}, ${JOB_TITLE}`,
-    description: TAGLINE,
     images: ["/melvin.jpg"],
   },
   robots: {

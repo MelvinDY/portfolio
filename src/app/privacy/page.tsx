@@ -7,6 +7,13 @@ export const metadata: Metadata = {
   description:
     'How this site handles analytics and contact data: no cookies, nine stored fields, a visitor id that rotates daily, and a public dashboard showing the result.',
   alternates: { canonical: '/privacy' },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy, Melvin Darial Yogiana',
+    description:
+      'How this site handles analytics and contact data: no cookies, nine stored fields, a visitor id that rotates daily, and a public dashboard showing the result.',
+    images: ['/melvin.jpg'],
+  },
 }
 
 /**
