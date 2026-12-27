@@ -684,24 +684,6 @@ body.te-home-page::-webkit-scrollbar-thumb:hover { background: #3a3028; }
   .te-home [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
 
-.te-home .site-foot { border-top: 1px solid var(--line); margin-top: clamp(80px,12vw,160px); padding: clamp(48px,7vw,96px) 0 40px; }
-.te-home .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
-.te-home .foot-cta { font-family: var(--font-display); font-size: clamp(32px,5vw,64px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
-.te-home .foot-col h4 { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 18px; }
-.te-home .foot-col a { display: flex; align-items: center; gap: 8px; padding: 7px 0; color: var(--ink-dim); font-size: 15px; transition: color .25s, padding .25s; }
-.te-home .foot-col a:hover { color: var(--acid); padding-left: 6px; }
-.te-home .foot-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); flex-wrap: wrap; gap: 12px; }
-/* On a phone the single column stacked the wordmark, five Navigate links and
-   three Elsewhere links into one long run, so the footer took most of a screen
-   to say very little. The two link lists are short and narrow, and they read
-   fine side by side. The wordmark keeps the full width above them, because it
-   is the one thing here that wants to be large. */
-@media (max-width: 760px) {
-  .te-home .foot-grid { grid-template-columns: 1fr 1fr; gap: 34px 20px; }
-  .te-home .foot-grid > :first-child { grid-column: 1 / -1; }
-  /* Tighter rows: at two columns the list is the content, not the spacing. */
-  .te-home .foot-col a { padding: 5px 0; font-size: 14.5px; }
-}
 
 .te-home .mt-s { margin-top: 12px; }
 .te-home .mt-m { margin-top: 24px; }
@@ -1199,13 +1181,6 @@ body.te-home-page::-webkit-scrollbar-thumb:hover { background: #3a3028; }
 
 .te-home .sec { padding-top: clamp(80px, 11vw, 150px); }
 
-/* section header strip */
-.te-home .sh { display: flex; align-items: center; gap: 14px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: clamp(36px, 5vw, 64px); }
-/* Name then rule. The bracketed number and the slash comment are gone, along
-   with the short second rule that separated them, so the mark is one label and
-   one line running to the margin. */
-.te-home .sh-name { color: var(--ink); letter-spacing: 0.3em; white-space: nowrap; }
-.te-home .sh-rule { flex: 1; height: 1px; background: var(--line); }
 
 /* line-reveal wrappers */
 .te-home .lr { display: block; overflow: hidden; padding-block: 0.04em; }
@@ -1217,16 +1192,8 @@ body.te-home-page::-webkit-scrollbar-thumb:hover { background: #3a3028; }
 .te-home .gs-prep.gs-in, .te-home .gs-prep-line.gs-in { opacity: 1; transform: none; }
 
 /* 04 — contact */
-.te-home .ct-head { font-size: clamp(46px, 8vw, 112px); font-weight: 600; letter-spacing: -0.035em; line-height: 0.96; margin: 0; }
-.te-home .ct-talk { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--acid); }
-.te-home .ct-lead { margin-top: clamp(22px, 3vw, 34px); }
-.te-home .ct-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: clamp(40px, 6vw, 64px); }
-.te-home .ct-card { position: relative; display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px; background: var(--surface); transition: transform 0.4s var(--ease), border-color 0.4s, background 0.4s; }
-.te-home .ct-card:hover { transform: translateY(-5px); border-color: var(--acid); background: var(--surface-2); }
 .te-home .ct-lab { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--acid); }
-.te-home .ct-val { font-size: clamp(15px, 1.8vw, 20px); font-weight: 600; letter-spacing: -0.01em; word-break: break-word; }
 .te-home .ct-note { font-size: 11px; color: var(--ink-faint); margin-top: 4px; }
-@media (max-width: 760px) { .te-home .ct-grid { grid-template-columns: 1fr; } }
 
 /* 04b — contact form */
 .te-home .ct-form { margin-top: 20px; border: 1px solid var(--line); border-radius: 14px; padding: clamp(22px, 3vw, 32px); background: var(--surface); }
@@ -2052,7 +2019,6 @@ html.dark {
 /* A — BROADSHEET: contained column, editorial rhythm, one idea per band. */
 .te-home.home-broadsheet .wrap { max-width: 1080px; }
 .te-home.home-broadsheet .sec { padding-top: clamp(110px, 15vw, 210px); }
-.te-home.home-broadsheet .sh { gap: 18px; margin-bottom: clamp(48px, 6vw, 80px); }
 .te-home.home-broadsheet .ab2-grid { grid-template-columns: 1fr; gap: clamp(36px, 5vw, 64px); align-items: start; }
 .te-home.home-broadsheet .ab2-head { font-size: clamp(44px, 7.5vw, 96px); line-height: 0.98; }
 .te-home.home-broadsheet .ink { font-size: clamp(21px, 2.6vw, 34px); max-width: 30ch; line-height: 1.45; }

@@ -1,0 +1,5 @@
+.foot { position: relative; z-index: 30; padding: 0 28px 92px; background: #F3F3F1; font-size: 15px; letter-spacing: -.01em; }
+.foot > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 40px; max-width: 1500px; margin: 0 auto; padding: 0 10px; }
+.foot p { margin: 0; color: #5c5c63; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 10px 26px; font-weight: 500; } .foot nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 833px) { .foot { padding: 0 14px 96px; } .foot > div { flex-direction: column-reverse; gap: 22px; } .foot nav { gap: 14px 24px; } }

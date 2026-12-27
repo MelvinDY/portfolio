@@ -1,6 +1,5 @@
 "use client"
 
-import Link from 'next/link'
 import { useTeEffects } from './lib/use-te-effects'
 import { useHomeGsap } from './lib/use-home-gsap'
 import { useSmoothScroll } from './lib/use-smooth-scroll'
@@ -10,19 +9,9 @@ import HomeAbout from './components/home-about'
 import HomeWork from './components/home-work'
 import HomeAwards from './components/home-awards'
 import HomeTicket from './components/home-ticket'
+import HomeContact from './components/home-contact'
+import HomeFoot from './components/home-foot'
 import ScrollProgress from './components/scroll-progress'
-
-/* Section marks carried a number, a name and a slash comment. The numbers
-   asserted a sequence that does not exist, since nobody reads a portfolio in
-   order and section four is not a consequence of section three, and five
-   labelled eyebrows on a five-section page is four more than the page can
-   carry. Name and rule only. */
-const SecHead = ({ name }: { name: string }) => (
-  <div className="sh mono" data-rise>
-    <span className="sh-name">{name}</span>
-    <i className="sh-rule" />
-  </div>
-)
 
 export default function HomePage() {
   useTeEffects()
@@ -55,68 +44,11 @@ export default function HomePage() {
         {/* 04: TELEMETRY */}
         <HomeTicket />
 
-        {/* 05 — CONTACT */}
-        <section id="contact" className="sec">
-          <div className="wrap">
-            <SecHead name="contact" />
-            <h2 className="ct-head" data-lines aria-label="Let's make the data talk.">
-              <span className="lr" aria-hidden="true"><span className="lr-in">Let&apos;s make</span></span>
-              <span className="lr" aria-hidden="true"><span className="lr-in">the data <em className="ct-talk">talk.</em></span></span>
-            </h2>
-            <p className="lead ct-lead" data-rise>
-              Always up for a good problem, in data or in software. Pick a channel.
-            </p>
-            <div className="ct-grid" data-rise-group>
-              <a className="ct-card" href="mailto:melvindarialyogiana@gmail.com" data-copy="melvindarialyogiana@gmail.com" data-cursor="copy">
-                <span className="ct-lab">[ email ]</span>
-                <span className="ct-val" data-copy-label>melvindarialyogiana@gmail.com</span>
-                <span className="ct-note mono">click to copy</span>
-              </a>
-              <a className="ct-card" href="https://github.com/MelvinDY" target="_blank" rel="noopener noreferrer" data-cursor="open ↗">
-                <span className="ct-lab">[ github ]</span>
-                <span className="ct-val">@MelvinDY</span>
-                <span className="ct-note mono">repositories ↗</span>
-              </a>
-              <a className="ct-card" href="https://www.linkedin.com/in/melvin-yogiana/" target="_blank" rel="noopener noreferrer" data-cursor="open ↗">
-                <span className="ct-lab">[ linkedin ]</span>
-                <span className="ct-val">in/melvin-yogiana</span>
-                <span className="ct-note mono">let&apos;s connect ↗</span>
-              </a>
-            </div>
-          </div>
-        </section>
+        {/* 05: CONTACT */}
+        <HomeContact />
       </main>
 
-      <footer className="site-foot">
-        <div className="wrap">
-          <div className="foot-grid">
-            <div>
-              <div className="foot-cta">Melvin<br /><span className="dim">Yogiana</span></div>
-              <p className="mono faint" style={{ marginTop: '18px', fontSize: '12px', letterSpacing: '0.05em' }}>
-                Data Analyst &amp; Full-Stack Developer<br />UNSW Computer Science · Sydney, AU
-              </p>
-            </div>
-            <div className="foot-col">
-              <h4>Navigate</h4>
-              <Link href="/projects/data">Data Projects</Link>
-              <Link href="/projects/software">Software Projects</Link>
-              <Link href="/blog">Blog</Link>
-              <Link href="/about">About</Link>
-              <Link href="/stats">Site Analytics ↗</Link>
-            </div>
-            <div className="foot-col">
-              <h4>Elsewhere</h4>
-              <a href="https://github.com/MelvinDY" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="https://www.linkedin.com/in/melvin-yogiana/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              <a href="mailto:melvindarialyogiana@gmail.com">Email ↗</a>
-            </div>
-          </div>
-          <div className="foot-bottom">
-            <span>© 2026 Melvin Darial Yogiana</span>
-            <span>Built in Sydney</span>
-          </div>
-        </div>
-      </footer>
+      <HomeFoot />
     </div>
   )
 }
