@@ -9,7 +9,7 @@ import HomeHero from './components/hero/home-hero'
 import HomeAbout from './components/home-about'
 import HomeWork from './components/home-work'
 import HomeAwards from './components/home-awards'
-import HomeTelemetry from './components/home-telemetry'
+import HomeTicket from './components/home-ticket'
 import ScrollProgress from './components/scroll-progress'
 
 /* Section marks carried a number, a name and a slash comment. The numbers
@@ -52,13 +52,8 @@ export default function HomePage() {
         {/* 03: AWARDS */}
         <HomeAwards />
 
-        {/* 04 — TELEMETRY */}
-        <section id="telemetry" className="sec">
-          <div className="wrap">
-            <SecHead name="telemetry" />
-            <HomeTelemetry />
-          </div>
-        </section>
+        {/* 04: TELEMETRY */}
+        <HomeTicket />
 
         {/* 05 — CONTACT */}
         <section id="contact" className="sec">

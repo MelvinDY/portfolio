@@ -1216,39 +1216,6 @@ body.te-home-page::-webkit-scrollbar-thumb:hover { background: #3a3028; }
 .te-home .gs-prep-line { transform: translateY(115%); transition: transform 1.05s var(--ease); }
 .te-home .gs-prep.gs-in, .te-home .gs-prep-line.gs-in { opacity: 1; transform: none; }
 
-/* instrument readout strip */
-.te-home .rdout { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(44px, 6vw, 80px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.te-home .rd { padding: clamp(22px, 3vw, 34px) 20px; border-left: 1px solid var(--line); }
-.te-home .rd:first-child { border-left: 0; padding-left: 2px; }
-.te-home .rd-v { font-family: var(--font-display); font-size: clamp(30px, 4vw, 54px); font-weight: 600; letter-spacing: -0.02em; line-height: 1; display: block; }
-.te-home .rd-l { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); display: block; margin-top: 10px; }
-@media (max-width: 680px) {
-  .te-home .rdout { grid-template-columns: 1fr 1fr; }
-  .te-home .rd:nth-child(3) { border-left: 0; padding-left: 2px; }
-  .te-home .rd:nth-child(n+3) { border-top: 1px solid var(--line); }
-}
-
-/* telemetry band — live numbers from the site's own analytics pipeline */
-.te-home .tm-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 4vw, 64px); align-items: start; }
-.te-home .tm-head { font-size: clamp(38px, 5.4vw, 72px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.02; margin: 0; }
-.te-home .tm-it { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--acid); }
-.te-home .tm-lead { margin: 0; }
-.te-home .tm-pipe { margin: 24px 0 0; font-size: 12px; letter-spacing: 0.08em; color: var(--ink-faint); }
-.te-home .tm-cta { margin-top: 30px; display: inline-flex; }
-.te-home .tm-cta:hover { color: var(--acid); }
-.te-home .tm-cta:hover .arrow { transform: translate(3px, -3px); }
-.te-home .tm-pulse { margin-top: clamp(36px, 5vw, 64px); }
-.te-home .tm-pulse-head { display: flex; justify-content: space-between; gap: 16px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px; }
-.te-home .tm-pulse-head span:first-child { color: var(--acid); }
-.te-home .tm-pulse-read { text-transform: none; letter-spacing: 0.08em; }
-.te-home .tm-pulse-axis { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 0.1em; color: var(--ink-faint); margin-top: 8px; text-transform: uppercase; }
-.te-home .tm-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
-.te-home .tm-live-v { display: flex; align-items: center; gap: 12px; }
-.te-home .tm-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--acid); animation: tm-pulse 2s ease-in-out infinite; }
-@keyframes tm-pulse { 0%, 100% { opacity: 1 } 50% { opacity: 0.3 } }
-@media (max-width: 860px) { .te-home .tm-grid { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .te-home .tm-dot { animation: none; } }
-
 /* 04 — contact */
 .te-home .ct-head { font-size: clamp(46px, 8vw, 112px); font-weight: 600; letter-spacing: -0.035em; line-height: 0.96; margin: 0; }
 .te-home .ct-talk { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--acid); }
@@ -2093,9 +2060,6 @@ html.dark {
 .te-home.home-broadsheet .mod { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 30px 0; background: none; }
 .te-home.home-broadsheet .mod:last-child { border-bottom: 1px solid var(--line); }
 .te-home.home-broadsheet .mod p { font-size: 17px; max-width: 62ch; }
-.te-home.home-broadsheet .rdout { display: flex; flex-wrap: wrap; gap: clamp(32px, 6vw, 80px); border: 0; padding: clamp(48px,6vw,72px) 0 0; }
-.te-home.home-broadsheet .rd { border: 0; padding: 0; }
-.te-home.home-broadsheet .rd-v { font-size: clamp(40px, 6vw, 72px); }
 
 
 /* ─── the hero plate on a light ground ───
