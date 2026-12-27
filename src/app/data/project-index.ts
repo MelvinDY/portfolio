@@ -21,7 +21,7 @@ export interface IndexedProject {
   href: string
   /** What the destination actually is, so a row says where it sends you
    *  instead of making everything a nondescript arrow. */
-  linkLabel: 'Case study' | 'Live demo' | 'Source'
+  linkLabel: 'Case study' | 'Live demo' | 'Source' | 'Details'
   featured?: boolean
   /** A short, true marker — an award, a status. Rendered in the accent, so it
    *  should be worth spending the accent on. */
@@ -86,6 +86,8 @@ export const dataProjects: IndexedProject[] = [
    repos, so they sit in the index row rather than holding a full card.
    Ignite sits there too: it is real and live, but a ten-person student
    platform is the weakest of the five candidates for a full card. */
+/* Haven, DORA and Podium live in private repositories, so a source link is a
+   404 for a visitor. Theirs open the write-up on /projects/software instead. */
 export const softwareProjects: IndexedProject[] = [
   {
     id: 'research-dashboard',
@@ -116,8 +118,8 @@ export const softwareProjects: IndexedProject[] = [
     title: 'Haven',
     blurb: 'Consent-first Android app for couples where the sharing rules are enforced by the schema: symmetric grants, and one current location in place of a history.',
     stack: ['Kotlin', 'Jetpack Compose', 'Ktor', 'PostgreSQL', 'WebSockets'],
-    href: 'https://github.com/MelvinDY/Haven',
-    linkLabel: 'Source',
+    href: '/projects/software#haven',
+    linkLabel: 'Details',
     featured: true,
     note: 'private repo',
     solo: true,
@@ -127,8 +129,8 @@ export const softwareProjects: IndexedProject[] = [
     title: 'DORA',
     blurb: 'Snowflake warehouse computing the four DORA delivery metrics, enriched in-warehouse with Cortex and fronted by an agent that answers plain-English questions over a curated semantic layer.',
     stack: ['Python', 'Snowflake', 'dbt', 'DuckDB', 'Streamlit', 'Claude'],
-    href: 'https://github.com/MelvinDY/DORA',
-    linkLabel: 'Source',
+    href: '/projects/software#dora',
+    linkLabel: 'Details',
     featured: true,
     note: 'data platform',
     solo: true,
@@ -138,8 +140,8 @@ export const softwareProjects: IndexedProject[] = [
     title: 'Podium',
     blurb: 'Townhall Q&A inside Confluence, published on the Atlassian Marketplace and still in use at Atlassian. People join with a code, ask and vote on questions, and spoken answers become text through Whisper.',
     stack: ['TypeScript', 'Atlassian Forge', 'Forge SQL', 'MySQL', 'OpenAI Whisper', 'GPT-4o-mini'],
-    href: 'https://github.com/unsw-cse-comp99-3900/capstone-project-25t3-3900-w18a-cherry',
-    linkLabel: 'Source',
+    href: '/projects/software#confluence-qa',
+    linkLabel: 'Details',
     featured: true,
     note: 'COMP3900 capstone · team of 6',
     live: true,

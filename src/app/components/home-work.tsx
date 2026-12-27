@@ -1,11 +1,8 @@
-"use client"
-
-import { useEffect, useRef } from 'react'
 import { Inter } from 'next/font/google'
 import Link from 'next/link'
-import gsap from 'gsap'
 import { ChevronRight } from 'lucide-react'
-import { PIECES } from './work-motion'
+import { Film, Piece } from './work-art'
+import type { PIECES } from './work-motion'
 import s from './home-work.module.css'
 
 const display = Inter({ subsets: ['latin'], axes: ['opsz'], variable: '--font-lab' })
@@ -26,38 +23,6 @@ const COLUMNS: { title: string; href: string; items: Work[] }[] = [
     { id: 'peersuade', name: 'Peersuade', note: 'UNIHACK 2026', href: '/projects/software' },
   ] },
 ]
-
-/** One project as a short looping animation. It runs only while it is on screen. */
-function Piece({ id }: { id: keyof typeof PIECES }) {
-  const ref = useRef<SVGSVGElement>(null)
-  const { h, bg, art } = PIECES[id]
-  useEffect(() => {
-    const svg = ref.current
-    if (!svg) return
-    const { play, pose } = PIECES[id], tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: .4 })
-    const ctx = gsap.context(() => play(tl, sel => [...svg.querySelectorAll<SVGElement>(sel)]))
-    tl.progress(pose) // the still, for anyone who asked for less motion
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => { tl.kill(); ctx.revert() }
-    tl.progress(0)
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) tl.play(); else tl.pause() }, { threshold: .15 })
-    io.observe(svg)
-    return () => { io.disconnect(); tl.kill(); ctx.revert() }
-  }, [id])
-  return <svg ref={ref} viewBox={`0 0 800 ${h}`} style={{ background: bg }} aria-hidden="true" data-piece={id}>{art}</svg>
-}
-
-/** The one piece that is real 3D, so it is a rendered loop. The poster is its finished picture. */
-function Film() {
-  const ref = useRef<HTMLVideoElement>(null)
-  useEffect(() => {
-    const v = ref.current
-    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause() }, { threshold: .15 })
-    io.observe(v)
-    return () => io.disconnect()
-  }, [])
-  return <video ref={ref} src="/projects/research-dashboard/rings.mp4" poster="/projects/research-dashboard/rings.jpg" width={960} height={960} muted loop playsInline preload="none" aria-hidden="true" data-piece="research" />
-}
 
 function Tile({ id, name, note, href }: Work) {
   return (

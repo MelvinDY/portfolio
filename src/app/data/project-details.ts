@@ -221,9 +221,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     team: '6 students',
     status: 'Published, in use at Atlassian',
     stack: ['TypeScript', 'Atlassian Forge', 'Forge SQL', 'MySQL', 'OpenAI Whisper', 'GPT-4o-mini', 'Jest', 'WebdriverIO'],
-    links: [
-      { label: 'GitHub', href: 'https://github.com/unsw-cse-comp99-3900/capstone-project-25t3-3900-w18a-cherry', primary: true },
-    ],
+    links: [], // private repository
     /* Every session, code and name in these shots is seeded demo data. The
        product is real; the townhall in the screenshots is not. */
     shots: [
@@ -297,9 +295,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     year: '2026',
     status: 'In development',
     stack: ['Kotlin', 'Jetpack Compose', 'Ktor', 'Exposed', 'PostgreSQL', 'WebSockets', 'Docker'],
-    links: [
-      { label: 'GitHub', href: 'https://github.com/MelvinDY/Haven', primary: true },
-    ],
+    links: [], // private repository
     /* Three of the twenty screenshots the repo keeps under docs/screenshots,
        copied across as-is. The app's interface language is Indonesian, so the
        captions say what the screen does rather than transliterating it. */
@@ -376,7 +372,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     status: 'Built end to end',
     role: 'Solo',
     stack: ['Python', 'Snowflake', 'dbt', 'DuckDB', 'Streamlit', 'Claude', 'sqlglot', 'FastAPI'],
-    links: [{ label: 'GitHub', href: 'https://github.com/MelvinDY/DORA', primary: true }],
+    links: [], // private repository
     shots: [
       {
         src: '/projects/dora/dashboard.png',

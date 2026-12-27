@@ -1,0 +1,54 @@
+/* Quiet on purpose: small type, one accent, and colour only inside the pictures. Pictures 20px round, buttons fully round. */
+.paper { --slate: #5b6672; --deep: #2b3742; --ease: cubic-bezier(.16, 1, .3, 1); position: relative; min-height: 100dvh; background: var(--paper); color: var(--slate); font-size: 15.5px; line-height: 1.5; letter-spacing: -.008em; font-weight: 450; }
+.paper b { font-weight: 500; color: var(--deep); }
+.name { position: absolute; left: 24px; top: 24px; z-index: 5; }
+.name :global(.mv-dgn-dot) { color: var(--accent); }
+.rail { position: fixed; left: 24px; top: 164px; z-index: 5; display: grid; gap: 4px; justify-items: start; }
+.rail a { position: relative; transition: color .2s; }
+.rail a:hover { color: var(--deep); }
+.rail a[aria-current] { color: var(--accent); }
+.rail a[aria-current]::before { content: ''; position: absolute; left: -12px; top: 50%; width: 4px; height: 4px; margin-top: -2px; background: currentColor; }
+.phoneNav { display: none; }
+
+/* pictures */
+.art { position: relative; display: block; width: 100%; height: auto; border-radius: 20px; overflow: hidden; font-family: var(--sf); }
+.liquid { display: grid; place-items: center; }
+.liquid > * { position: relative; }
+.liquid > :global(.lab-liquid) { position: absolute; }
+.phone, .screen { height: auto; border: 6px solid #fff; border-radius: 14px; box-shadow: var(--lift); }
+.phone { border-radius: 30px; align-self: start; margin-top: 11%; }
+.sticker { height: auto; rotate: -4deg; filter: drop-shadow(0 10px 16px rgb(60 30 60 / .22)); }
+.paper .word { color: #fff; font-size: 92px; line-height: 1.2; letter-spacing: -.055em; }
+
+/* wall */
+.main { padding: 24px 24px 120px 220px; }
+.kinds { display: flex; gap: 22px; margin-bottom: 26px; }
+.kinds button { display: inline-flex; gap: 5px; padding: 8px 0; margin: -8px 0; cursor: pointer; transition: color .2s; }
+.kinds button span { font-size: 12px; line-height: 18px; }
+.kinds button:hover { color: var(--deep); }
+.kinds button[aria-pressed='true'] { color: var(--accent); }
+/* one copy of every picture, filled down each column in turn. Two copies would share ids inside the drawings. */
+.wall { columns: 3; column-gap: 16px; }
+.tile { display: block; break-inside: avoid; padding-bottom: 30px; }
+.tile .art { transition: scale .6s var(--ease); }
+.tile:hover .art { scale: .985; }
+.tile:active .art { scale: .97; }
+.cap { display: block; margin-top: 10px; }
+.cap b { display: flex; align-items: center; gap: 4px; transition: color .2s; }
+.cap > span { display: block; }
+.tile:hover .cap b { color: var(--accent); }
+@media (max-width: 1180px) { .main { padding-left: 170px; } .wall { columns: 2; } }
+@media (max-width: 900px) {
+  .name, .rail { display: none; }
+  .phoneNav { display: block; }
+  .main { padding: 88px 12px 90px; }
+  .kinds { padding: 0 8px; }
+  .wall { column-gap: 10px; }
+  .tile { padding-bottom: 22px; }
+  .art { border-radius: 16px; }
+  .cap { font-size: 14px; line-height: 1.4; }
+  .phone, .screen { border-width: 3px; }
+  .phone { border-radius: 15px; } .screen { border-radius: 8px; }
+  .paper .word { font-size: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .tile .art { transition: none; } }

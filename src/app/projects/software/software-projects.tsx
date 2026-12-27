@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import LightHeader from '../../components/light-header'
@@ -44,11 +44,11 @@ const restProjects = softwareProjects.filter(p => !p.featured)
    there were four. Copy that counts things should read the things. */
 const WORD = ['no', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
 
-/* 18 words. Section 4.7 caps hero subtext at 20.
+/* Section 4.7 caps hero subtext at 20.
    It used to promise "source and live demos on every one", which stopped being
    true the moment a private repo and an in-development build joined the set. */
 const HERO_SUB =
-  `${WORD[featuredProjects.length]} builds up close, plus ${WORD[restProjects.length].toLowerCase()} more in the index. Every one lists its stack and links out.`
+  `${WORD[featuredProjects.length]} builds up close, plus ${WORD[restProjects.length].toLowerCase()} more in the index. Every one lists its stack.`
 
 /* The masthead figures. Every one of these reads the catalogue rather than
    restating it from memory, and each has a definition sitting on the field it
@@ -70,6 +70,21 @@ const SPEC: [string, string][] = [
 
 export default function SoftwareProjects() {
   const [open, setOpen] = useState<{ id: string; shot: number } | null>(null)
+
+  /* /projects/software#haven opens that record, so other pages can link to one. */
+  useEffect(() => {
+    const read = () => {
+      const id = window.location.hash.slice(1)
+      if (id && projectDetails[id]) setOpen({ id, shot: 0 })
+    }
+    read()
+    window.addEventListener('hashchange', read)
+    return () => window.removeEventListener('hashchange', read)
+  }, [])
+  const close = useCallback(() => {
+    setOpen(null)
+    if (window.location.hash) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
+  }, [])
 
   const featured = featuredProjects
   const rest = restProjects
@@ -263,15 +278,17 @@ export default function SoftwareProjects() {
                           See more
                         </button>
                       )}
-                      <a
-                        href={p.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-cursor={`${p.linkLabel.toLowerCase()} ↗`}
-                        className="border-b border-[#14120F]/30 pb-0.5 text-[13px] transition-colors hover:border-[#C13E00] hover:text-[#C13E00]"
-                      >
-                        {p.linkLabel} <span aria-hidden="true">&rarr;</span>
-                      </a>
+                      {!p.href.startsWith('/') && (
+                        <a
+                          href={p.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor={`${p.linkLabel.toLowerCase()} ↗`}
+                          className="border-b border-[#14120F]/30 pb-0.5 text-[13px] transition-colors hover:border-[#C13E00] hover:text-[#C13E00]"
+                        >
+                          {p.linkLabel} <span aria-hidden="true">&rarr;</span>
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -354,7 +371,7 @@ export default function SoftwareProjects() {
         <SoftwareDetail
           detail={projectDetails[open.id]}
           initialShot={open.shot}
-          onClose={() => setOpen(null)}
+          onClose={close}
         />
       )}
     </div>
