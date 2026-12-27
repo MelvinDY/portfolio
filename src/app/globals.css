@@ -1192,11 +1192,6 @@ body.te-home-page::-webkit-scrollbar-thumb:hover { background: #3a3028; }
 .te-home .cardlink { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink); margin-top: 20px; }
 .te-home .cardlink .arrow { transition: transform .3s var(--ease); }
 
-.te-home .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; margin: clamp(20px,3vw,40px) 0 clamp(48px,7vw,80px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.te-home .marquee-track { display: inline-flex; align-items: center; gap: 28px; white-space: nowrap; animation: te-scrollx 34s linear infinite; }
-.te-home .marquee-track span { font-family: var(--font-mono); font-size: clamp(16px,2.4vw,30px); font-weight: 500; letter-spacing: 0.02em; color: var(--ink); }
-.te-home .marquee-track .m-dot { color: var(--acid); }
-@keyframes te-scrollx { to { transform: translateX(-50%); } }
 
 /* ============================================================
    HOMEPAGE SECTIONS — decoded records (paired with hero3)
@@ -1253,21 +1248,6 @@ body.te-home-page::-webkit-scrollbar-thumb:hover { background: #3a3028; }
 @keyframes tm-pulse { 0%, 100% { opacity: 1 } 50% { opacity: 0.3 } }
 @media (max-width: 860px) { .te-home .tm-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .te-home .tm-dot { animation: none; } }
-
-/* 03 — recognition rows */
-.te-home .aw-list { list-style: none; margin: 0; padding: 0; }
-.te-home .aw-row { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 24px; padding: 24px 4px; border-top: 1px solid var(--line); transition: padding 0.35s var(--ease); }
-.te-home .aw-row:last-child { border-bottom: 1px solid var(--line); }
-.te-home .aw-row:hover { padding-left: 16px; }
-.te-home .aw-yr2 { font-size: 12px; color: var(--acid); letter-spacing: 0.06em; }
-.te-home .aw-t h4 { margin: 0 0 5px; font-size: clamp(19px, 2.3vw, 27px); font-weight: 600; letter-spacing: -0.01em; }
-.te-home .aw-t p { margin: 0; color: var(--ink-dim); font-size: 14.5px; }
-.te-home .aw-tag2 { font-size: 11.5px; color: var(--ink-dim); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; white-space: nowrap; transition: color 0.3s, border-color 0.3s; }
-.te-home .aw-row:hover .aw-tag2 { color: var(--acid); border-color: var(--acid); }
-@media (max-width: 680px) {
-  .te-home .aw-row { grid-template-columns: 1fr; gap: 8px; }
-  .te-home .aw-tag2 { justify-self: start; }
-}
 
 /* 04 — contact */
 .te-home .ct-head { font-size: clamp(46px, 8vw, 112px); font-weight: 600; letter-spacing: -0.035em; line-height: 0.96; margin: 0; }
@@ -2116,8 +2096,6 @@ html.dark {
 .te-home.home-broadsheet .rdout { display: flex; flex-wrap: wrap; gap: clamp(32px, 6vw, 80px); border: 0; padding: clamp(48px,6vw,72px) 0 0; }
 .te-home.home-broadsheet .rd { border: 0; padding: 0; }
 .te-home.home-broadsheet .rd-v { font-size: clamp(40px, 6vw, 72px); }
-.te-home.home-broadsheet .aw-row { padding: 28px 0; }
-.te-home.home-broadsheet .aw-t { font-size: clamp(20px, 2.6vw, 30px); }
 
 
 /* ─── the hero plate on a light ground ───

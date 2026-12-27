@@ -8,6 +8,7 @@ import HomeBar from './components/home-bar'
 import HomeHero from './components/hero/home-hero'
 import HomeAbout from './components/home-about'
 import HomeWork from './components/home-work'
+import HomeAwards from './components/home-awards'
 import HomeTelemetry from './components/home-telemetry'
 import ScrollProgress from './components/scroll-progress'
 
@@ -48,50 +49,8 @@ export default function HomePage() {
         {/* 02: WORK */}
         <HomeWork />
 
-        {/* 03 — RECOGNITION */}
-        <section id="awards" className="sec">
-          <div className="wrap">
-            <SecHead name="recognition" />
-          </div>
-          <div className="marquee" aria-hidden="true">
-            <div className="marquee-track">
-              <span>FIRST PLACE, CSESOC HACKATHON 2025</span><span className="m-dot">✶</span>
-              <span>UNIHACK 2026, MOST FUN IDEA</span><span className="m-dot">✶</span>
-              <span>UNIHACK 2026, BEST DESIGN</span><span className="m-dot">✶</span>
-              <span>UNSW INTERNATIONAL STUDENT AWARD</span><span className="m-dot">✶</span>
-              <span>GOLDEN RUBBISH BIN AWARD</span><span className="m-dot">✶</span>
-              <span>FIRST PLACE, CSESOC HACKATHON 2025</span><span className="m-dot">✶</span>
-              <span>UNIHACK 2026, MOST FUN IDEA</span><span className="m-dot">✶</span>
-              <span>UNIHACK 2026, BEST DESIGN</span><span className="m-dot">✶</span>
-              <span>UNSW INTERNATIONAL STUDENT AWARD</span><span className="m-dot">✶</span>
-              <span>GOLDEN RUBBISH BIN AWARD</span><span className="m-dot">✶</span>
-            </div>
-          </div>
-          <div className="wrap">
-            <ul className="aw-list" data-rise-group>
-              <li className="aw-row">
-                <span className="aw-yr2 mono">[ 2025 ]</span>
-                <div className="aw-t"><h4>First Place</h4><p>CSESoc Flagship Hackathon · gamified peer-to-peer coding platform</p></div>
-                <span className="aw-tag2 mono">🏆 winner</span>
-              </li>
-              <li className="aw-row">
-                <span className="aw-yr2 mono">[ 2026 ]</span>
-                <div className="aw-t"><h4>Most Fun Idea &amp; Best Design</h4><p>UNIHACK 2026 · Peersuade, two category wins</p></div>
-                <span className="aw-tag2 mono">✶ double</span>
-              </li>
-              <li className="aw-row">
-                <span className="aw-yr2 mono">[ 2025 ]</span>
-                <div className="aw-t"><h4>UNSW International Student Award</h4><p>Recognition for academic &amp; community contribution</p></div>
-                <span className="aw-tag2 mono">★ honour</span>
-              </li>
-              <li className="aw-row">
-                <span className="aw-yr2 mono">[ 2025 ]</span>
-                <div className="aw-t"><h4>Golden Rubbish Bin Award, Most Absurd Idea with Best Execution</h4><p>Terrible Ideas Hackathon · Stall Wars · the prize nobody plans for</p></div>
-                <span className="aw-tag2 mono">🗑 legend</span>
-              </li>
-            </ul>
-          </div>
-        </section>
+        {/* 03: AWARDS */}
+        <HomeAwards />
 
         {/* 04 — TELEMETRY */}
         <section id="telemetry" className="sec">
