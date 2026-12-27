@@ -11,7 +11,7 @@ import HomeAwards from './components/home-awards'
 import HomeTicket from './components/home-ticket'
 import HomeContact from './components/home-contact'
 import HomeFoot from './components/home-foot'
-import ScrollProgress from './components/scroll-progress'
+import ScrollThread from './components/scroll-thread'
 
 export default function HomePage() {
   useTeEffects()
@@ -26,7 +26,7 @@ export default function HomePage() {
       {/* The hero carries its own nav, so the shared header waits until you
           have scrolled past it. */}
       <HomeBar />
-      <ScrollProgress />
+      <ScrollThread />
 
       <main>
         {/* HERO */}

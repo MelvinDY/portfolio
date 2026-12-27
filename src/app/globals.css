@@ -830,15 +830,6 @@ body.te-home-page::-webkit-scrollbar-thumb:hover { background: #3a3028; }
 .te-home .h3-hud-bl { bottom: 20px; left: var(--pad); }
 .te-home .h3-pct { font-weight: 600; color: var(--ink); }
 
-/* fixed page-scroll instruments — HUD counter + right-edge rail dot */
-.te-home .scroll-progress { position: fixed; top: 84px; right: var(--pad); z-index: 20; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); pointer-events: none; opacity: 0; transition: opacity 0.4s; }
-.te-home .scroll-progress b { font-weight: 600; color: var(--ink); }
-.te-home .scroll-progress.sp-on { opacity: 1; }
-.te-home .sp-rail { position: fixed; right: 28px; top: 50%; transform: translateY(-50%); width: 1px; height: 34vh; background: var(--line-2); }
-.te-home .sp-rail-dot { position: absolute; left: -2.5px; top: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 12px rgba(255,94,31,0.55); }
-@media (max-width: 760px) { .te-home .sp-rail { display: none; } }
-@media (prefers-reduced-motion: reduce) { .te-home .scroll-progress { transition: none; } }
-
 /* the three acts */
 .te-home .h3-stage { position: absolute; inset: 0; }
 .te-home .h3-scene {
