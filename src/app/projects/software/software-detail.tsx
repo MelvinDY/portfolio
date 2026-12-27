@@ -121,6 +121,7 @@ export default function SoftwareDetail({
 
   return (
     <div
+      data-dock
       className={`fixed inset-0 z-50 flex flex-col bg-[#F3F3F1] text-[#14120F] antialiased ${
         locked ? 'overflow-hidden' : 'overflow-y-auto'
       }`}

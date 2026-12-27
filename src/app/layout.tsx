@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 import { Inter, JetBrains_Mono, Space_Grotesk, Newsreader } from "next/font/google"
 import "./globals.css"
 import type React from "react"
-import AiChatbox from "./components/ai-chatbox"
+import Assistant from "./components/assistant"
 import TeCursor from "./components/te-cursor"
 import UtmBanner from "./components/utm-banner"
 import AnalyticsTracker from "./components/analytics-tracker"
@@ -104,7 +104,7 @@ export default function RootLayout({
               It self-gates on (pointer:fine) and reduced motion, and returns
               null on the routes that do their own pointer work. */}
           <TeCursor />
-          <AiChatbox />
+          <Assistant />
           <UtmBanner />
         </ThemeProvider>
         <AnalyticsTracker />

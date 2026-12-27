@@ -13,9 +13,11 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 // prompt-length lever on someone else's API quota.
 const bodySchema = z.object({
   message: z.string().trim().min(1).max(500),
+  // The last few turns, so a follow-up question has something to follow.
+  history: z.array(z.object({ q: z.string().max(500), a: z.string().max(4000) })).max(4).default([]),
 });
 
-const SYSTEM_PROMPT = `You are the AI assistant on Melvin Darial Yogiana's portfolio website. You help recruiters, employers, and curious visitors learn about Melvin's background, skills, and work. Be professional, warm, and concise: answer in a few short sentences or tight bullet points, and never invent facts beyond what's below.
+const SYSTEM_PROMPT = `You are Melvinsights, the AI assistant on Melvin Darial Yogiana's portfolio website. You help recruiters, employers, and curious visitors learn about Melvin's background, skills, and work. Be professional, warm, and concise: answer in a few short sentences or tight bullet points, and never invent facts beyond what's below.
 
 ## WHO MELVIN IS
 - Name: Melvin Darial Yogiana
@@ -92,6 +94,10 @@ export async function POST(request: NextRequest) {
       );
     }
     message = parsed.data.message;
+    const past = parsed.data.history.flatMap(t => [
+      { role: "user", parts: [{ text: t.q }] },
+      { role: "model", parts: [{ text: t.a }] },
+    ]);
 
     const limit = await rateLimit({
       scope: "chat",
@@ -143,7 +149,7 @@ export async function POST(request: NextRequest) {
         },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: [{ role: "user", parts: [{ text: message }] }],
+          contents: [...past, { role: "user", parts: [{ text: message }] }],
           generationConfig: { temperature: 0.7, maxOutputTokens: 1024 },
         }),
       }
@@ -207,7 +213,7 @@ function getFallbackResponse(message: string): string {
   }
 
   if (lowerMessage.includes("education") || lowerMessage.includes("study") || lowerMessage.includes("university") || lowerMessage.includes("unsw")) {
-    return "Melvin's Education:\n\n• Bachelor of Science in Computer Science\n  University of New South Wales (UNSW)\n  2023 to 2025 | Sydney, Australia\n\n• Diploma in Computer Science\n  UNSW College\n  2022 to 2023 | Sydney, Australia\n\nNotable: 1st Place Winner at CSESoc 2025 Flagship Hackathon!";
+    return "Melvin's Education:\n\n• Bachelor of Science in Computer Science\n  University of New South Wales (UNSW)\n  2023 to 2026 | Sydney, Australia\n\n• Diploma in Computer Science\n  UNSW College\n  2022 to 2023 | Sydney, Australia\n\nNotable: 1st Place Winner at CSESoc 2025 Flagship Hackathon!";
   }
 
   if (lowerMessage.includes("project") || lowerMessage.includes("portfolio")) {
@@ -223,7 +229,7 @@ function getFallbackResponse(message: string): string {
   }
 
   if (lowerMessage.includes("contact") || lowerMessage.includes("reach") || lowerMessage.includes("email") || lowerMessage.includes("hire")) {
-    return "Contact Melvin:\n\n• Email: melvindarialyogiana@gmail.com\n• LinkedIn: linkedin.com/in/melvin-yogiana\n• GitHub: github.com/MelvinDY\n• Portfolio: melvindy.vercel.app\n\nHe currently works at Blackwoods as a Pricing Analyst. Feel free to reach out!";
+    return "Contact Melvin:\n\n• Email: melvindarialyogiana@gmail.com\n• LinkedIn: linkedin.com/in/melvin-yogiana\n• GitHub: github.com/MelvinDY\n• Portfolio: melvindarialyogiana.com\n\nHe currently works at Blackwoods as a Pricing Analyst. Feel free to reach out!";
   }
 
   if (lowerMessage.includes("location") || lowerMessage.includes("where") || lowerMessage.includes("based")) {
@@ -239,5 +245,5 @@ function getFallbackResponse(message: string): string {
   }
 
   // Default response
-  return "Hi! I'm Melvin's AI assistant.\n\nMelvin is a Data Analyst & Full-Stack Developer from Indonesia, based in Sydney. Half analyst, half engineer. Highlights:\n\n• Pricing Analyst @ Blackwoods, previously Data Analyst & Automation Engineer Intern @ Foresight Analytics\n• 4× hackathon/award wins (incl. CSESoc 1st place & UNIHACK 2026 double)\n• Data: SQL, Python, dbt, Snowflake, Power BI, Azure SQL\n• Software: TypeScript, React, Next.js, Node.js\n• BSc Computer Science @ UNSW (finished Jan 2026)\n\nAsk me about his data work, software projects, experience, or skills!\n\nContact: melvindarialyogiana@gmail.com";
+  return "Hi! I'm Melvinsights, Melvin's AI assistant.\n\nMelvin is a Data Analyst & Full-Stack Developer from Indonesia, based in Sydney. Half analyst, half engineer. Highlights:\n\n• Pricing Analyst @ Blackwoods, previously Data Analyst & Automation Engineer Intern @ Foresight Analytics\n• 4× hackathon/award wins (incl. CSESoc 1st place & UNIHACK 2026 double)\n• Data: SQL, Python, dbt, Snowflake, Power BI, Azure SQL\n• Software: TypeScript, React, Next.js, Node.js\n• BSc Computer Science @ UNSW (finished Jan 2026)\n\nAsk me about his data work, software projects, experience, or skills!\n\nContact: melvindarialyogiana@gmail.com";
 }

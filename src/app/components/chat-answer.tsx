@@ -7,17 +7,17 @@ import remarkGfm from "remark-gfm";
  * The assistant's reply.
  *
  * The system prompt asks the model for "tight bullet points", so it answers in
- * markdown. The palette used to print that source straight into a pre-wrap
+ * markdown. The chat used to print that source straight into a pre-wrap
  * div, which meant a **bolded** phrase reached the reader still wearing its
  * asterisks and a `-` list stayed a column of hyphens. This parses it.
  *
- * Imported through next/dynamic from ai-chatbox.tsx rather than statically.
+ * Imported through next/dynamic from assistant.tsx rather than statically.
  * The launcher is mounted in the root layout, so a static import would put the
  * markdown parser in the first-load bundle of every page on the site for a
- * feature most visitors never open. The chunk is fetched when the palette
+ * feature most visitors never open. The chunk is fetched when the panel
  * opens, which is at least one network round trip before any answer exists.
  *
- * All of the styling lives in the `.cmdk-a` rules in globals.css, which reach
+ * All of the styling lives in the `.prose` rules in assistant.module.css, which reach
  * these elements as plain descendants. The only thing CSS cannot supply is the
  * link's target and rel, so that is the one override here.
  */

@@ -78,7 +78,7 @@ export const sections = [
     id: 'chat',
     title: 'If you use the chat box',
     body: [
-      'What you type is sent to Google Gemini to generate a reply, the same way any chat assistant works. Do not paste anything into it you would not want leaving this site, because it does leave this site.',
+      'What you type is sent to Google Gemini to generate a reply, the same way any chat assistant works. Your last few questions and their answers go with it, so a follow-up makes sense. Do not paste anything into it you would not want leaving this site, because it does leave this site.',
     ],
   },
   {

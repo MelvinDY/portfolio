@@ -2,7 +2,7 @@
 .work { --ease: cubic-bezier(.16, 1, .3, 1); z-index: 30 !important; background: #F3F3F1; padding: 110px 28px 90px; }
 .wall { display: grid; grid-template-columns: 7fr 6fr; gap: 20px; max-width: 1500px; margin: 0 auto; }
 .col { display: grid; gap: 30px; align-content: start; min-width: 0; }
-.col h3 { font-size: clamp(28px, 2.7vw, 40px); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; }
+.col h3 { font-size: clamp(28px, 2.7 * var(--vw, 1vw), 40px); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; }
 .col h3 a { display: inline-flex; align-items: center; gap: 4px; }
 .col h3 svg { width: .72em; height: .72em; margin-top: .08em; color: #8e8e93; transition: translate .4s var(--ease); }
 .col h3 a:hover svg { translate: 4px 0; }
